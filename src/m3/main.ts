@@ -1220,13 +1220,13 @@ function renderOverview(state: WorkbenchState): void {
     ]),
     el('div', { className: 'overview-counts tabular' }, [
       el('span', { className: 'count-chip' }, ['Affected: ', String(res.affected.length)]),
-      el('span', { className: 'count-chip count-chip-high' }, ['High: ', String(res.counts.High)]),
+      el('span', { className: 'count-chip count-chip-high' }, ['Will break: ', String(res.counts.High)]),
       el('span', { className: 'count-chip count-chip-degraded' }, [
-        'Degraded: ',
+        'Check these: ',
         String(res.counts.Degraded),
       ]),
       el('span', { className: 'count-chip count-chip-uncertain' }, [
-        'Uncertain: ',
+        'Not sure - check: ',
         String(res.counts.Uncertain),
       ]),
     ]),
@@ -1467,7 +1467,7 @@ function renderWhatIfComparisonBlock(): HTMLElement | null {
     el('div', { className: 'whatif-col' }, [
       el('strong', {}, [title]),
       el('div', { className: 'whatif-counts tabular' }, [
-        `Total: ${res.affected.length} · High: ${res.counts.High} · Degraded: ${res.counts.Degraded} · Uncertain: ${res.counts.Uncertain}`,
+        `Total: ${res.affected.length} · Will break: ${res.counts.High} · Check these: ${res.counts.Degraded} · Not sure - check: ${res.counts.Uncertain}`,
       ]),
       res.affected.length === 0
         ? el('p', { className: 'verify-note' }, ['No consumers found under the current rules.'])
