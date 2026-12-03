@@ -1,0 +1,54 @@
+{
+  "name": "faultline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Faultline - read-only change maps for services and codebases. See what a change can break before you make it.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "tsc",
+    "build:web": "vite build",
+    "build:landing": "vite build -c landing/vite.config.ts",
+    "dev:web": "vite",
+    "verify": "node scripts/verify.mjs",
+    "test": "npm run build && npm run build:web && node --test dist/tests/*.test.js",
+    "snapshot": "node dist/src/m1/cli.js",
+    "analyze": "node dist/src/m2/cli.js",
+    "mcp": "node dist/src/m4/cli.js",
+    "serve": "node dist/src/server/cli.js",
+    "scan": "node dist/src/code/cli.js scan",
+    "code:reach": "node dist/src/code/cli.js reach",
+    "code:overview": "node dist/src/code/cli.js overview",
+    "build:plugin": "node scripts/build-plugin.mjs",
+    "build:standalone": "node scripts/build-standalone.mjs",
+    "prepare": "node scripts/prepare.mjs"
+  },
+  "bin": {
+    "faultline": "dist/src/cli/standalone.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@neondatabase/serverless": "1.2.2",
+    "cytoscape": "^3.35.0",
+    "jszip": "^3.10.1",
+    "typescript": "5.9.3",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cytoscape": "^3.21.9",
+    "@types/node": "^20.17.0",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "exceljs": "^4.4.0",
+    "lenis": "^1.3.30",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tsx": "^4.19.0",
+    "vite": "^8.4.0",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

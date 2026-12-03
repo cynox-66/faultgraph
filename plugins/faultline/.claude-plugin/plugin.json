@@ -1,0 +1,18 @@
+{
+  "name": "faultline",
+  "version": "0.1.0",
+  "description": "See what a change could affect before you hand it to an AI. Read-only service and codebase maps that show paths and what is uncertain.",
+  "author": {
+    "name": "Faultline",
+    "url": "https://github.com/cynox-66/faultline"
+  },
+  "homepage": "https://faultline-team-spd.vercel.app",
+  "repository": "https://github.com/cynox-66/faultline",
+  "keywords": [
+    "change-impact",
+    "dependencies",
+    "mcp",
+    "read-only"
+  ],
+  "mcpServers": "./claude-mcp.json"
+}

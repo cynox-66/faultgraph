@@ -1,0 +1,14 @@
+{
+  "name": "faultline",
+  "description": "Faultline: see what a change could affect before you hand it to an AI.",
+  "owner": {
+    "name": "Faultline"
+  },
+  "plugins": [
+    {
+      "name": "faultline",
+      "source": "./plugins/faultline",
+      "description": "Read-only service and codebase change maps with paths, uncertainty and what to test next."
+    }
+  ]
+}

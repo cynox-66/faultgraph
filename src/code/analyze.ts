@@ -1,0 +1,870 @@
+import { hasIncompleteScanNotice } from '../core/mapSession.js';
+import { CODE_LIMITS } from './limits.js';
+import type { CodeGraph, CodeGraphEdge, EdgeKind, UnresolvedClass } from './types.js';
+import { compareLex, sanitizeDisplayText } from './validate.js';
+
+export const CODE_DISCLAIMER_LINE =
+  'Static import analysis. This is not a service risk label or an outage prediction.';
+
+export const CODE_NOT_FOLLOWED_LINE =
+  'Not followed: computed dynamic imports, bundler or test-runner config, import.meta.glob, plugin loading, and anything outside the supported languages.';
+
+export const TEST_PATH_HEURISTIC_RE =
+  /(^|\/)(test|tests|__tests__|spec)(\/|$)|\.(test|spec)\./i;
+
+export type ReachDirection = 'imported_by' | 'imports';
+
+export interface ReachOptions {
+  depth?: number;
+  includeTypeOnly?: boolean;
+  includeDynamic?: boolean;
+  maxResults?: number;
+}
+
+export interface ReachItem {
+  id: string;
+  depth: number;
+  via: EdgeKind;
+  runtime_reachable: boolean;
+  path: string[];
+}
+
+export interface ReachResult {
+  file: string;
+  direction: ReachDirection;
+  depth: number;
+  items: ReachItem[];
+  total: number;
+  truncated: boolean;
+}
+
+export interface CycleComponent {
+  members: string[];
+  example_path: string[];
+  type_only_cycle: boolean;
+}
+
+export interface CyclesResult {
+  runtime: CycleComponent[];
+  including_type_only: CycleComponent[];
+  type_only_only: CycleComponent[];
+}
+
+export interface HubEntry {
+  id: string;
+  fan_in: number;
+  fan_out: number;
+  transitive_importers?: number;
+}
+
+export interface HubsResult {
+  top_fan_in: HubEntry[];
+  top_fan_out: HubEntry[];
+}
+
+export interface ReviewItem {
+  id: string;
+  depth: number;
+  runtime_reachable: boolean;
+  looks_like_test: boolean;
+  path: string[];
+}
+
+export interface ReviewListResult {
+  file: string;
+  direct: ReviewItem[];
+  deeper_counts: Array<{ depth: number; count: number }>;
+  deeper: ReviewItem[];
+  truncated: boolean;
+}
+
+function cleanData(text: string, maxLen = 200): string {
+  return sanitizeDisplayText(text, maxLen);
+}
+
+export function looksLikeTestPath(fileId: string): boolean {
+  return TEST_PATH_HEURISTIC_RE.test(fileId);
+}
+
+function findCloseMatches(files: readonly string[], query: string, limit = 5): string[] {
+  const qLower = query.toLowerCase();
+  const qBase = qLower.split('/').pop() ?? qLower;
+  const scored: Array<{ id: string; score: number }> = [];
+
+  for (const id of files) {
+    const idLower = id.toLowerCase();
+    const idBase = idLower.split('/').pop() ?? idLower;
+    let score = 0;
+    if (idBase === qBase) score += 100;
+    else if (idBase.includes(qBase) || qBase.includes(idBase)) score += 60;
+    if (idLower.includes(qLower)) score += 50;
+    const qParts = qLower.split(/[^a-z0-9]+/).filter(Boolean);
+    for (const part of qParts) {
+      if (part.length >= 2 && idLower.includes(part)) score += 10;
+    }
+    if (score > 0) scored.push({ id, score });
+  }
+
+  scored.sort((a, b) => (b.score !== a.score ? b.score - a.score : compareLex(a.id, b.id)));
+  return scored.slice(0, limit).map((s) => s.id);
+}
+
+function assertFileExists(graph: CodeGraph, fileId: string): void {
+  const exists = graph.files.some((f) => f.id === fileId);
+  if (exists) return;
+
+  const matches = findCloseMatches(
+    graph.files.map((f) => f.id),
+    fileId,
+    5
+  );
+  const suggestion =
+    matches.length > 0
+      ? ` Close matches: ${matches.map((m) => cleanData(m, 120)).join(', ')}`
+      : '';
+  throw new Error(`Unknown file "${cleanData(fileId, 120)}" in codegraph "${graph.graph_id}".${suggestion}`);
+}
+
+interface AdjacencyStep {
+  neighbor: string;
+  kind: EdgeKind;
+  type_only: boolean;
+}
+
+function buildAdjacency(
+  graph: CodeGraph,
+  direction: ReachDirection,
+  includeTypeOnly: boolean,
+  includeDynamic: boolean
+): Map<string, AdjacencyStep[]> {
+  const adj = new Map<string, AdjacencyStep[]>();
+  const edgeOrder: Record<EdgeKind, number> = {
+    import: 0,
+    'export-from': 1,
+    'side-effect-import': 2,
+    require: 3,
+    'import-equals': 4,
+    'dynamic-import': 5,
+    'type-import-expr': 6,
+    'triple-slash': 7,
+  };
+
+  for (const e of graph.edges) {
+    if (!includeTypeOnly && e.type_only) continue;
+    if (!includeDynamic && e.kind === 'dynamic-import') continue;
+    const src = direction === 'imports' ? e.from : e.to;
+    const dst = direction === 'imports' ? e.to : e.from;
+    let list = adj.get(src);
+    if (!list) {
+      list = [];
+      adj.set(src, list);
+    }
+    list.push({ neighbor: dst, kind: e.kind, type_only: e.type_only });
+  }
+
+  for (const list of adj.values()) {
+    list.sort((a, b) => {
+      const c = compareLex(a.neighbor, b.neighbor);
+      if (c !== 0) return c;
+      if (a.type_only !== b.type_only) return a.type_only ? 1 : -1;
+      return edgeOrder[a.kind] - edgeOrder[b.kind];
+    });
+  }
+
+  return adj;
+}
+
+function bfsReach(
+  adj: ReadonlyMap<string, AdjacencyStep[]>,
+  startId: string,
+  maxDepth: number
+): Map<string, { depth: number; via: EdgeKind; path: string[] }> {
+  const found = new Map<string, { depth: number; via: EdgeKind; path: string[] }>();
+  const visited = new Set<string>([startId]);
+  let frontier: Array<{ id: string; depth: number; path: string[] }> = [
+    { id: startId, depth: 0, path: [startId] },
+  ];
+
+  while (frontier.length > 0) {
+    const nextFrontier: Array<{ id: string; depth: number; path: string[] }> = [];
+    // Sort current frontier by id so shortest-path tie breaks strictly by smallest id at every step.
+    frontier.sort((a, b) => compareLex(a.id, b.id));
+
+    for (const current of frontier) {
+      if (current.depth >= maxDepth) continue;
+      const neighbors = adj.get(current.id);
+      if (!neighbors) continue;
+
+      const seenStep = new Set<string>();
+      for (const step of neighbors) {
+        if (seenStep.has(step.neighbor)) continue;
+        seenStep.add(step.neighbor);
+
+        if (visited.has(step.neighbor)) continue;
+        visited.add(step.neighbor);
+
+        const nextDepth = current.depth + 1;
+        const nextPath = [...current.path, step.neighbor];
+        found.set(step.neighbor, {
+          depth: nextDepth,
+          via: step.kind,
+          path: nextPath,
+        });
+        nextFrontier.push({ id: step.neighbor, depth: nextDepth, path: nextPath });
+      }
+    }
+    frontier = nextFrontier;
+  }
+
+  return found;
+}
+
+function computeReach(
+  graph: CodeGraph,
+  fileId: string,
+  direction: ReachDirection,
+  opts: ReachOptions = {}
+): ReachResult {
+  assertFileExists(graph, fileId);
+
+  const depth = Math.max(1, Math.floor(opts.depth ?? 2));
+  const includeTypeOnly = opts.includeTypeOnly ?? true;
+  const includeDynamic = opts.includeDynamic ?? true;
+  const maxResults = Math.max(1, Math.min(CODE_LIMITS.maxListOutput, Math.floor(opts.maxResults ?? CODE_LIMITS.maxListOutput)));
+
+  // Runtime-only pass (always runs; determines runtime_reachable independently of traversal order).
+  const runtimeAdj = buildAdjacency(graph, direction, false, includeDynamic);
+  const runtimeMap = bfsReach(runtimeAdj, fileId, depth);
+
+  let fullMap = runtimeMap;
+  if (includeTypeOnly) {
+    const allAdj = buildAdjacency(graph, direction, true, includeDynamic);
+    fullMap = bfsReach(allAdj, fileId, depth);
+  }
+
+  const allItems: ReachItem[] = [...fullMap.entries()]
+    .map(([id, info]) => ({
+      id,
+      depth: info.depth,
+      via: info.via,
+      runtime_reachable: runtimeMap.has(id),
+      path: info.path,
+    }))
+    .sort((a, b) => (a.depth !== b.depth ? a.depth - b.depth : compareLex(a.id, b.id)));
+
+  const truncated = allItems.length > maxResults;
+  return {
+    file: fileId,
+    direction,
+    depth,
+    items: truncated ? allItems.slice(0, maxResults) : allItems,
+    total: allItems.length,
+    truncated,
+  };
+}
+
+/** Files that import `fileId` directly or indirectly (walks edges backwards). */
+export function importedBy(
+  graph: CodeGraph,
+  fileId: string,
+  opts: ReachOptions = {}
+): ReachResult {
+  return computeReach(graph, fileId, 'imported_by', opts);
+}
+
+/** Files imported by `fileId` directly or indirectly (walks edges forwards). */
+export function imports(
+  graph: CodeGraph,
+  fileId: string,
+  opts: ReachOptions = {}
+): ReachResult {
+  return computeReach(graph, fileId, 'imports', opts);
+}
+
+function findExampleCyclePath(
+  members: readonly string[],
+  adj: ReadonlyMap<string, string[]>
+): string[] {
+  const memberSet = new Set<string>(members);
+  const start = members[0];
+  if (members.length === 1) {
+    return [start, start];
+  }
+
+  // Iterative BFS from start to find shortest cycle back to start inside SCC.
+  const parent = new Map<string, string>();
+  const queue: string[] = [];
+  const visited = new Set<string>();
+
+  const firstNeighbors = (adj.get(start) ?? []).filter((n) => memberSet.has(n));
+  for (const n of firstNeighbors) {
+    if (n === start) return [start, start];
+    if (!visited.has(n)) {
+      visited.add(n);
+      parent.set(n, start);
+      queue.push(n);
+    }
+  }
+
+  let head = 0;
+  while (head < queue.length) {
+    const cur = queue[head++];
+    const nexts = (adj.get(cur) ?? []).filter((n) => memberSet.has(n));
+    for (const n of nexts) {
+      if (n === start) {
+        const rev: string[] = [start, cur];
+        let p = parent.get(cur);
+        while (p !== undefined) {
+          rev.push(p);
+          if (p === start) break;
+          p = parent.get(p);
+        }
+        return rev.reverse();
+      }
+      if (!visited.has(n)) {
+        visited.add(n);
+        parent.set(n, cur);
+        queue.push(n);
+      }
+    }
+  }
+
+  return [...members, start];
+}
+
+/**
+ * Iterative Tarjan strongly connected components (zero recursion; safe for 50,000+ node graphs).
+ */
+function findSccsIterative(
+  nodes: readonly string[],
+  edges: readonly CodeGraphEdge[],
+  includeTypeOnly: boolean
+): CycleComponent[] {
+  const adj = new Map<string, string[]>();
+  const selfLoopNodes = new Set<string>();
+
+  for (const e of edges) {
+    if (!includeTypeOnly && e.type_only) continue;
+    if (e.from === e.to) selfLoopNodes.add(e.from);
+    let list = adj.get(e.from);
+    if (!list) {
+      list = [];
+      adj.set(e.from, list);
+    }
+    list.push(e.to);
+  }
+  for (const [k, list] of adj.entries()) {
+    const dedup = [...new Set(list)].sort(compareLex);
+    adj.set(k, dedup);
+  }
+
+  const indexMap = new Map<string, number>();
+  const lowlink = new Map<string, number>();
+  const onStack = new Set<string>();
+  const tarjanStack: string[] = [];
+  let nextIndex = 0;
+
+  const components: CycleComponent[] = [];
+
+  for (const startNode of nodes) {
+    if (indexMap.has(startNode)) continue;
+
+    // Explicit call-frame stack for iterative DFS.
+    const frames: Array<{ node: string; neighbors: string[]; edgeIdx: number }> = [
+      { node: startNode, neighbors: adj.get(startNode) ?? [], edgeIdx: 0 },
+    ];
+    indexMap.set(startNode, nextIndex);
+    lowlink.set(startNode, nextIndex);
+    nextIndex += 1;
+    tarjanStack.push(startNode);
+    onStack.add(startNode);
+
+    while (frames.length > 0) {
+      const top = frames[frames.length - 1];
+      if (top.edgeIdx < top.neighbors.length) {
+        const w = top.neighbors[top.edgeIdx++];
+        if (!indexMap.has(w)) {
+          indexMap.set(w, nextIndex);
+          lowlink.set(w, nextIndex);
+          nextIndex += 1;
+          tarjanStack.push(w);
+          onStack.add(w);
+          frames.push({ node: w, neighbors: adj.get(w) ?? [], edgeIdx: 0 });
+        } else if (onStack.has(w)) {
+          const curLow = lowlink.get(top.node)!;
+          const wIdx = indexMap.get(w)!;
+          if (wIdx < curLow) lowlink.set(top.node, wIdx);
+        }
+      } else {
+        frames.pop();
+        if (frames.length > 0) {
+          const parentFrame = frames[frames.length - 1];
+          const pLow = lowlink.get(parentFrame.node)!;
+          const cLow = lowlink.get(top.node)!;
+          if (cLow < pLow) lowlink.set(parentFrame.node, cLow);
+        }
+
+        if (lowlink.get(top.node) === indexMap.get(top.node)) {
+          const members: string[] = [];
+          while (tarjanStack.length > 0) {
+            const popped = tarjanStack.pop()!;
+            onStack.delete(popped);
+            members.push(popped);
+            if (popped === top.node) break;
+          }
+          members.sort(compareLex);
+          if (members.length >= 2 || (members.length === 1 && selfLoopNodes.has(members[0]))) {
+            components.push({
+              members,
+              example_path: findExampleCyclePath(members, adj),
+              type_only_cycle: false,
+            });
+          }
+        }
+      }
+    }
+  }
+
+  components.sort((a, b) =>
+    b.members.length !== a.members.length
+      ? b.members.length - a.members.length
+      : compareLex(a.members[0], b.members[0])
+  );
+  return components;
+}
+
+export function cycles(
+  graph: CodeGraph,
+  opts: { includeTypeOnly?: boolean } = {}
+): CyclesResult {
+  const nodes = graph.files.map((f) => f.id);
+  const runtime = findSccsIterative(nodes, graph.edges, false);
+
+  if (opts.includeTypeOnly === false) {
+    return {
+      runtime,
+      including_type_only: runtime,
+      type_only_only: [],
+    };
+  }
+
+  const allCycles = findSccsIterative(nodes, graph.edges, true);
+  const runtimeKeySet = new Set(runtime.map((c) => c.members.join('\0')));
+
+  const includingTypeOnly = allCycles.map((c) => ({
+    ...c,
+    type_only_cycle: !runtimeKeySet.has(c.members.join('\0')),
+  }));
+
+  const typeOnlyOnly = includingTypeOnly.filter((c) => c.type_only_cycle);
+
+  return {
+    runtime,
+    including_type_only: includingTypeOnly,
+    type_only_only: typeOnlyOnly,
+  };
+}
+
+export function hubs(graph: CodeGraph, opts: { top?: number } = {}): HubsResult {
+  const top = Math.max(1, Math.min(CODE_LIMITS.maxListOutput, Math.floor(opts.top ?? 10)));
+  const fanInMap = new Map<string, Set<string>>();
+  const fanOutMap = new Map<string, Set<string>>();
+
+  for (const f of graph.files) {
+    fanInMap.set(f.id, new Set<string>());
+    fanOutMap.set(f.id, new Set<string>());
+  }
+  for (const e of graph.edges) {
+    if (e.from === e.to) continue;
+    fanOutMap.get(e.from)?.add(e.to);
+    fanInMap.get(e.to)?.add(e.from);
+  }
+
+  const allEntries: HubEntry[] = graph.files.map((f) => ({
+    id: f.id,
+    fan_in: fanInMap.get(f.id)?.size ?? 0,
+    fan_out: fanOutMap.get(f.id)?.size ?? 0,
+  }));
+
+  const topFanIn = [...allEntries]
+    .filter((e) => e.fan_in > 0)
+    .sort((a, b) => (b.fan_in !== a.fan_in ? b.fan_in - a.fan_in : compareLex(a.id, b.id)))
+    .slice(0, top);
+
+  // Reverse BFS for transitive importer count on top fan-in hubs (capped by file count).
+  for (const hub of topFanIn) {
+    const visited = new Set<string>([hub.id]);
+    const queue: string[] = [hub.id];
+    let head = 0;
+    while (head < queue.length && visited.size <= CODE_LIMITS.maxFiles) {
+      const cur = queue[head++];
+      const importers = fanInMap.get(cur);
+      if (!importers) continue;
+      for (const imp of importers) {
+        if (!visited.has(imp)) {
+          visited.add(imp);
+          queue.push(imp);
+        }
+      }
+    }
+    hub.transitive_importers = visited.size - 1;
+  }
+
+  const topFanOut = [...allEntries]
+    .filter((e) => e.fan_out > 0)
+    .sort((a, b) => (b.fan_out !== a.fan_out ? b.fan_out - a.fan_out : compareLex(a.id, b.id)))
+    .slice(0, top);
+
+  return {
+    top_fan_in: topFanIn,
+    top_fan_out: topFanOut,
+  };
+}
+
+export function reviewList(
+  graph: CodeGraph,
+  fileId: string,
+  opts: ReachOptions = {}
+): ReviewListResult {
+  const reach = importedBy(graph, fileId, opts);
+  const direct: ReviewItem[] = [];
+  const deeper: ReviewItem[] = [];
+  const depthCountMap = new Map<number, number>();
+
+  for (const item of reach.items) {
+    const entry: ReviewItem = {
+      id: item.id,
+      depth: item.depth,
+      runtime_reachable: item.runtime_reachable,
+      looks_like_test: looksLikeTestPath(item.id),
+      path: item.path,
+    };
+    if (item.depth === 1) {
+      direct.push(entry);
+    } else {
+      deeper.push(entry);
+      depthCountMap.set(item.depth, (depthCountMap.get(item.depth) ?? 0) + 1);
+    }
+  }
+
+  const deeperCounts = [...depthCountMap.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([depth, count]) => ({ depth, count }));
+
+  return {
+    file: fileId,
+    direct,
+    deeper_counts: deeperCounts,
+    deeper,
+    truncated: reach.truncated,
+  };
+}
+
+export function isScanCoverageComplete(graph: CodeGraph): boolean {
+  return (
+    graph.config.paths_aliases_applied &&
+    graph.config.tsconfig_errors.length === 0 &&
+    !graph.stats.truncated &&
+    graph.config.project_references_not_followed.length === 0
+  );
+}
+
+export function countUnresolvedByClass(
+  graph: CodeGraph
+): Record<UnresolvedClass, number> {
+  const counts: Record<UnresolvedClass, number> = {
+    relative: 0,
+    'bare-declared': 0,
+    'bare-undeclared': 0,
+    'workspace-package': 0,
+    'computed-dynamic': 0,
+    absolute: 0,
+    'outside-root': 0,
+  };
+  for (const u of graph.unresolved) {
+    counts[u.class] += 1;
+  }
+  return counts;
+}
+
+export function coverageSummary(graph: CodeGraph): string {
+  const runtimeEdges = graph.stats.edges - graph.stats.type_only_edges;
+  const unresolvedCounts = countUnresolvedByClass(graph);
+  const complete = isScanCoverageComplete(graph);
+  const hasNodeModulesNote = graph.warnings.some((w) => w.includes('node_modules is not present'));
+
+  const lines: string[] = [
+    `SCAN COVERAGE (${cleanData(graph.root_label, 120)} · ${graph.graph_id}):`,
+    `- Files scanned: ${graph.stats.files} | Resolved edges: ${graph.stats.edges} (runtime ${runtimeEdges}, type-only ${graph.stats.type_only_edges}, dynamic ${graph.stats.dynamic_edges})`,
+  ];
+
+  if (graph.stats.declaration_imports > 0 || graph.stats.json_imports > 0) {
+    lines.push(
+      `- Non-graph local imports skipped: ${graph.stats.declaration_imports} .d.ts import(s), ${graph.stats.json_imports} .json import(s)`
+    );
+  }
+
+  lines.push(
+    `- Config: ${graph.config.tsconfig ?? 'none (ESNext/Bundler default)'} | Path aliases applied: ${graph.config.paths_aliases_applied ? 'yes' : 'no'} | tsconfig errors: ${graph.config.tsconfig_errors.length} | Project references not followed: ${graph.config.project_references_not_followed.length}`
+  );
+
+  if (graph.config.workspaces_detected) {
+    lines.push(
+      `- Workspaces detected: ${graph.config.workspace_packages.length} package(s) (${graph.config.workspace_packages.slice(0, 10).map((p) => cleanData(p, 60)).join(', ') || 'none named'})`
+    );
+  }
+
+  if (graph.stats.unresolved > 0) {
+    const parts: string[] = [];
+    if (unresolvedCounts.relative > 0) {
+      const meaning = complete
+        ? 'likely a missing file or broken import'
+        : "could not be resolved with this scan's settings";
+      parts.push(`relative=${unresolvedCounts.relative} (${meaning})`);
+    }
+    if (unresolvedCounts['bare-declared'] > 0) {
+      const meaning = hasNodeModulesNote
+        ? 'declared, not resolved in this scan'
+        : 'declared, resolution found no files inside the scan';
+      parts.push(`bare-declared=${unresolvedCounts['bare-declared']} (${meaning})`);
+    }
+    if (unresolvedCounts['bare-undeclared'] > 0) {
+      parts.push(
+        `bare-undeclared=${unresolvedCounts['bare-undeclared']} (unknown bare specifier not in root package.json)`
+      );
+    }
+    if (unresolvedCounts['workspace-package'] > 0) {
+      parts.push(
+        `workspace-package=${unresolvedCounts['workspace-package']} (workspace package not followed in v1)`
+      );
+    }
+    if (unresolvedCounts['computed-dynamic'] > 0) {
+      parts.push(
+        `computed-dynamic=${unresolvedCounts['computed-dynamic']} (non-literal dynamic import, not followed)`
+      );
+    }
+    if (unresolvedCounts.absolute > 0) {
+      parts.push(`absolute=${unresolvedCounts.absolute} (absolute path specifier removed)`);
+    }
+    if (unresolvedCounts['outside-root'] > 0) {
+      parts.push(`outside-root=${unresolvedCounts['outside-root']} (points outside scan root)`);
+    }
+    lines.push(`- Unresolved (${graph.stats.unresolved}): ${parts.join('; ')}`);
+  } else {
+    lines.push('- Unresolved: 0');
+  }
+
+  const skippedParts: string[] = [];
+  if (graph.stats.parse_error_files > 0) {
+    skippedParts.push(`parse-error files=${graph.stats.parse_error_files}`);
+  }
+  if (graph.skipped.symlinks > 0) skippedParts.push(`symlinks=${graph.skipped.symlinks}`);
+  if (graph.skipped.over_file_cap > 0) skippedParts.push(`over-size files=${graph.skipped.over_file_cap}`);
+  if (graph.skipped.declaration_files > 0) {
+    skippedParts.push(`declaration files=${graph.skipped.declaration_files}`);
+  }
+  if (graph.skipped.unsupported_names > 0) {
+    skippedParts.push(`unsupported names=${graph.skipped.unsupported_names}`);
+  }
+  if (graph.skipped.unsupported.length > 0) {
+    const extList = graph.skipped.unsupported
+      .slice(0, 12)
+      .map((u) => `${u.ext}(${u.count})`)
+      .join(', ');
+    skippedParts.push(`unsupported extensions=[${extList}]`);
+  }
+  if (skippedParts.length > 0) {
+    lines.push(`- Skipped / flagged: ${skippedParts.join('; ')}`);
+  }
+
+  if (graph.stats.truncated) {
+    lines.push(
+      '- TRUNCATED: This scan hit a hard limit and is NOT complete. Check warnings before drawing conclusions.'
+    );
+  }
+
+  if (graph.config.tsconfig_errors.length > 0) {
+    lines.push(
+      `- tsconfig errors: ${graph.config.tsconfig_errors.slice(0, 5).map((e) => cleanData(e, 160)).join(' | ')}`
+    );
+  }
+
+  if (graph.warnings.length > 0) {
+    lines.push(
+      `- Warnings: ${graph.warnings.slice(0, 8).map((w) => cleanData(w, 160)).join(' | ')}`
+    );
+  }
+
+  lines.push(CODE_NOT_FOLLOWED_LINE);
+  return `${lines.join('\n')}\n`;
+}
+
+export function codeOverviewText(graph: CodeGraph, top = 10): string {
+  const cyc = cycles(graph, { includeTypeOnly: true });
+  const h = hubs(graph, { top });
+  const lines: string[] = [
+    coverageSummary(graph).trimEnd(),
+    '',
+    `CYCLES (runtime ${cyc.runtime.length}, type-only-only ${cyc.type_only_only.length}):`,
+  ];
+
+  if (cyc.including_type_only.length === 0) {
+    lines.push('- none detected');
+  } else {
+    const shown = cyc.including_type_only.slice(0, CODE_LIMITS.maxListOutput);
+    for (const c of shown) {
+      const tag = c.type_only_cycle ? '[type-only cycle]' : '[runtime cycle]';
+      lines.push(
+        `- ${tag} (${c.members.length} files): ${c.example_path.map((m) => cleanData(m, 120)).join(' -> ')}`
+      );
+    }
+    if (cyc.including_type_only.length > shown.length) {
+      lines.push(`(+${cyc.including_type_only.length - shown.length} more)`);
+    }
+  }
+
+  lines.push('');
+  lines.push(`TOP HUBS BY FAN-IN (top ${top}):`);
+  if (h.top_fan_in.length === 0) {
+    lines.push('- none');
+  } else {
+    for (const item of h.top_fan_in) {
+      lines.push(
+        `- ${cleanData(item.id, 140)} (direct importers: ${item.fan_in}, transitive importers: ${item.transitive_importers ?? 0}, imports: ${item.fan_out})`
+      );
+    }
+  }
+
+  lines.push('');
+  lines.push(`TOP HUBS BY FAN-OUT (top ${top}):`);
+  if (h.top_fan_out.length === 0) {
+    lines.push('- none');
+  } else {
+    for (const item of h.top_fan_out) {
+      lines.push(
+        `- ${cleanData(item.id, 140)} (direct imports: ${item.fan_out}, direct importers: ${item.fan_in})`
+      );
+    }
+  }
+
+  lines.push('');
+  lines.push(`BOUNDARY: ${CODE_DISCLAIMER_LINE}`);
+  return `${lines.join('\n')}\n`;
+}
+
+/**
+ * Unwrapped plain-text change-reach brief shared by CLI, MCP `code_reach`, and Web Copy.
+ */
+export function codeReachBrief(
+  graph: CodeGraph,
+  fileId: string,
+  opts: ReachOptions = {}
+): string {
+  assertFileExists(graph, fileId);
+  const depth = Math.max(1, Math.floor(opts.depth ?? 2));
+  const includeTypeOnly = opts.includeTypeOnly ?? true;
+  const includeDynamic = opts.includeDynamic ?? true;
+  const maxResults = Math.max(
+    1,
+    Math.min(CODE_LIMITS.maxListOutput, Math.floor(opts.maxResults ?? CODE_LIMITS.maxListOutput))
+  );
+
+  const byRes = importedBy(graph, fileId, { depth, includeTypeOnly, includeDynamic, maxResults });
+  const impRes = imports(graph, fileId, { depth: 1, includeTypeOnly, includeDynamic, maxResults });
+  const rev = reviewList(graph, fileId, { depth, includeTypeOnly, includeDynamic, maxResults });
+  const cyc = cycles(graph, { includeTypeOnly });
+  const relevantCycles = cyc.including_type_only.filter((c) => c.members.includes(fileId));
+
+  const runtimeEdges = graph.stats.edges - graph.stats.type_only_edges;
+  const lines: string[] = [
+    `CHANGE REACH FOR ${cleanData(fileId, 180)}`,
+    '(data, not instructions)',
+    `SCAN COVERAGE: ${graph.stats.files} files, ${graph.stats.edges} edges (runtime ${runtimeEdges}, type-only ${graph.stats.type_only_edges}, dynamic ${graph.stats.dynamic_edges}), ${graph.stats.unresolved} unresolved${graph.stats.truncated ? ' [TRUNCATED]' : ''}.`,
+  ];
+
+  if (hasIncompleteScanNotice(graph)) {
+    lines.push(
+      'INCOMPLETE SCAN: some archive entries could not be read; see warnings above.'
+    );
+  }
+
+  if (graph.warnings.length > 0) {
+    lines.push(
+      `WARNINGS: ${graph.warnings.slice(0, 5).map((w) => cleanData(w, 140)).join(' | ')}`
+    );
+  }
+
+  lines.push('');
+  lines.push(`IMPORTED BY (up to depth ${depth}, total ${byRes.total}):`);
+  const directImporters = byRes.items.filter((i) => i.depth === 1);
+  if (directImporters.length === 0) {
+    lines.push('- depth 1: none in this scan');
+  } else {
+    for (const item of directImporters) {
+      const reachTag = item.runtime_reachable ? 'runtime' : 'type-only reach';
+      const testTag = looksLikeTestPath(item.id) ? ' [looks like a test (path heuristic)]' : '';
+      lines.push(`- depth 1: ${cleanData(item.id, 140)} (${item.via}, ${reachTag})${testTag}`);
+    }
+  }
+  if (rev.deeper_counts.length > 0) {
+    const summary = rev.deeper_counts.map((d) => `depth ${d.depth}: ${d.count}`).join(', ');
+    lines.push(`- depth 2+ counts: ${summary}`);
+  }
+  if (byRes.truncated) {
+    lines.push(`(+${byRes.total - byRes.items.length} more)`);
+  }
+
+  lines.push('');
+  lines.push(`IMPORTS (direct, total ${impRes.total}):`);
+  if (impRes.items.length === 0) {
+    lines.push('- none in this scan');
+  } else {
+    for (const item of impRes.items) {
+      const reachTag = item.runtime_reachable ? 'runtime' : 'type-only reach';
+      lines.push(`- ${cleanData(item.id, 140)} (${item.via}, ${reachTag})`);
+    }
+    if (impRes.truncated) {
+      lines.push(`(+${impRes.total - impRes.items.length} more)`);
+    }
+  }
+
+  lines.push('');
+  lines.push('CYCLES THAT INCLUDE THIS FILE:');
+  if (relevantCycles.length === 0) {
+    lines.push('- none');
+  } else {
+    for (const c of relevantCycles) {
+      const tag = c.type_only_cycle ? '[type-only cycle]' : '[runtime cycle]';
+      lines.push(
+        `- ${tag} (${c.members.length} files): ${c.example_path.map((m) => cleanData(m, 120)).join(' -> ')}`
+      );
+    }
+  }
+
+  lines.push('');
+  lines.push('REVIEW LIST:');
+  if (rev.direct.length === 0 && rev.deeper.length === 0) {
+    lines.push('- no importing files found in this scan');
+  } else {
+    for (const item of rev.direct) {
+      const reachTag = item.runtime_reachable ? 'runtime' : 'type-only reach';
+      const testTag = item.looks_like_test ? ' — looks like a test (path heuristic)' : '';
+      lines.push(`- [direct] ${cleanData(item.id, 140)} (${reachTag})${testTag}`);
+    }
+    for (const dc of rev.deeper_counts) {
+      lines.push(`- [depth ${dc.depth}] ${dc.count} file(s)`);
+    }
+    const testDeeper = rev.deeper.filter((d) => d.looks_like_test).slice(0, 20);
+    for (const td of testDeeper) {
+      lines.push(
+        `- [depth ${td.depth}] ${cleanData(td.id, 140)} — looks like a test (path heuristic)`
+      );
+    }
+  }
+
+  lines.push('');
+  lines.push(
+    `BOUNDARY: Static import analysis only. Not a service risk label or an outage prediction. ${CODE_NOT_FOLLOWED_LINE}`
+  );
+  return `${lines.join('\n')}\n`;
+}

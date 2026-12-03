@@ -1,0 +1,289 @@
+{
+  "_note": "Output of the analysis prototype (not the competition engine) for workbook change CH009. Use as a fixture. Rules in use are assumptions, see docs/04.",
+  "change": {
+    "change_id": "CH009",
+    "component_id": "S006",
+    "change_type": "Event incompatible",
+    "urgency": "Emergency"
+  },
+  "rules": {
+    "schema_incompatible_first_hop_types": [
+      "Data"
+    ],
+    "label_order": "High>Degraded>Uncertain",
+    "root_listed_in_affected": false,
+    "unknown_or_inferred": "Uncertain"
+  },
+  "counts": {
+    "High": 0,
+    "Degraded": 15,
+    "Uncertain": 5
+  },
+  "affected": [
+    {
+      "component_id": "S007",
+      "label": "Degraded",
+      "hops": 1,
+      "path_edges": [
+        "L008"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S009",
+      "label": "Degraded",
+      "hops": 2,
+      "path_edges": [
+        "L008",
+        "L015"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S011",
+      "label": "Degraded",
+      "hops": 2,
+      "path_edges": [
+        "L008",
+        "L018"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S017",
+      "label": "Degraded",
+      "hops": 2,
+      "path_edges": [
+        "L008",
+        "L029"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S012",
+      "label": "Degraded",
+      "hops": 3,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S018",
+      "label": "Uncertain",
+      "hops": 3,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L030"
+      ],
+      "limiting_edge": "L030"
+    },
+    {
+      "component_id": "S027",
+      "label": "Degraded",
+      "hops": 3,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L046"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S051",
+      "label": "Degraded",
+      "hops": 3,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L093"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S052",
+      "label": "Uncertain",
+      "hops": 3,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L097"
+      ],
+      "limiting_edge": "L097"
+    },
+    {
+      "component_id": "S013",
+      "label": "Degraded",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L025"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S031",
+      "label": "Degraded",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L046",
+        "L055"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S039",
+      "label": "Degraded",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L046",
+        "L071"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S041",
+      "label": "Degraded",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L075"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S047",
+      "label": "Degraded",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L084"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S057",
+      "label": "Uncertain",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L097",
+        "L101"
+      ],
+      "limiting_edge": "L097"
+    },
+    {
+      "component_id": "S058",
+      "label": "Uncertain",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L097",
+        "L104"
+      ],
+      "limiting_edge": "L097"
+    },
+    {
+      "component_id": "S059",
+      "label": "Uncertain",
+      "hops": 4,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L097",
+        "L106"
+      ],
+      "limiting_edge": "L097"
+    },
+    {
+      "component_id": "S042",
+      "label": "Degraded",
+      "hops": 5,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L084",
+        "L076"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S043",
+      "label": "Degraded",
+      "hops": 5,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L084",
+        "L080"
+      ],
+      "limiting_edge": "L008"
+    },
+    {
+      "component_id": "S049",
+      "label": "Degraded",
+      "hops": 5,
+      "path_edges": [
+        "L008",
+        "L029",
+        "L020",
+        "L084",
+        "L087"
+      ],
+      "limiting_edge": "L008"
+    }
+  ],
+  "verify_first": [
+    {
+      "edge_id": "L097",
+      "score": 4,
+      "if_confirmed_changes": [
+        "S052",
+        "S058",
+        "S059"
+      ],
+      "if_absent_changes": [
+        "S052",
+        "S057",
+        "S058",
+        "S059"
+      ]
+    },
+    {
+      "edge_id": "L030",
+      "score": 1,
+      "if_confirmed_changes": [
+        "S018"
+      ],
+      "if_absent_changes": [
+        "S018"
+      ]
+    },
+    {
+      "edge_id": "L101",
+      "score": 1,
+      "if_confirmed_changes": [],
+      "if_absent_changes": [
+        "S057"
+      ]
+    }
+  ],
+  "warnings": []
+}

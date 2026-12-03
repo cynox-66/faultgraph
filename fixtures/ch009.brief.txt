@@ -1,0 +1,42 @@
+CHANGE CH009: Event incompatible on S006 identity-queue (owner Team A). Urgency: Emergency.
+AFFECTED: 20 services (High 0, Degraded 15, Uncertain 5), root not counted.
+RULES IN USE: provider to consumer; first hop must match the change type; later hops any type; label = weakest edge on the best path; ranking High > Degraded > Uncertain (assumption, not organizer-confirmed).
+
+DEGRADED (15)
+- limited by L008 (S007 consumes S006, Event, Soft/Confirmed):
+    S007 identity-adapter, Tier 1, Team E, path S006 > S007
+    S009 identity-reporting, Tier 1, Team F, path S006 > S007 > S009
+    S011 commerce-gateway, Tier 0, Team E, path S006 > S007 > S011
+    S017 commerce-adapter, Tier 0, Team A, path S006 > S007 > S017
+    S012 commerce-api, Tier 2, Team F, path S006 > S007 > S017 > S012
+    S027 fulfillment-adapter, Tier 1, Team F, path S006 > S007 > S017 > S027
+    S051 platform-gateway, Tier 0, Team F, path S006 > S007 > S017 > S051
+    S013 commerce-worker, Tier 1, Team A, path S006 > S007 > S017 > S012 > S013
+    S031 billing-gateway, Tier 0, Team E, path S006 > S007 > S017 > S027 > S031
+    S039 billing-reporting, Tier 2, Team D, path S006 > S007 > S017 > S027 > S039
+    S041 analytics-gateway, Tier 0, Team B, path S006 > S007 > S017 > S012 > S041
+    S047 analytics-adapter, Tier 1, Team F, path S006 > S007 > S017 > S012 > S047
+    S042 analytics-api, Tier 1, Team B, path S006 > S007 > S017 > S012 > S047 > S042
+    S043 analytics-worker, Tier 2, Team E, path S006 > S007 > S017 > S012 > S047 > S043
+    S049 analytics-reporting, Tier 2, Team D, path S006 > S007 > S017 > S012 > S047 > S049
+UNCERTAIN (5)
+- limited by L030 (S018 consumes S017, API, Hard/Inferred):
+    S018 commerce-scheduler, Tier 2, Team F, path S006 > S007 > S017 > S018 *
+- limited by L097 (S052 consumes S017, API, Unknown/Observed):
+    S052 platform-api, Tier 2, Team D, path S006 > S007 > S017 > S052 *
+    S057 platform-adapter, Tier 0, Team D, path S006 > S007 > S017 > S052 > S057 *
+    S058 platform-scheduler, Tier 1, Team A, path S006 > S007 > S017 > S052 > S058 *
+    S059 platform-reporting, Tier 2, Team C, path S006 > S007 > S017 > S052 > S059 *
+* would be Degraded if Uncertain ranked above Degraded (open rule question).
+
+VERIFY FIRST (optional ranking, by recomputation)
+- L097 (S052 consumes S017, API, Unknown/Observed): confirming it changes ['S052', 'S058', 'S059']; if it does not exist, ['S052', 'S057', 'S058', 'S059'] drop out of the list.
+- L030 (S018 consumes S017, API, Hard/Inferred): confirming it changes ['S018']; if it does not exist, ['S018'] drop out of the list.
+
+TEST NEXT (suggestions from the contract types in the table; no test or file names are known, and passing a check does not show a change is safe):
+- First hop L008 (S007 consumes S006, Event, Soft/Confirmed), reaches 20 listed services: replay old and new message versions and check the consumer still accepts or safely rejects them.
+- Uncertain link L097 (S052 consumes S017, API, Unknown/Observed): ask its owner to confirm the link exists. If it does, contract test: call the consumer against the changed API and check how it handles the new request and response.
+- Uncertain link L030 (S018 consumes S017, API, Hard/Inferred): ask its owner to confirm the link exists. If it does, contract test: call the consumer against the changed API and check how it handles the new request and response.
+
+CHECKS (template text, no tests or files are known): ask each owner above to confirm the listed edge; for each Degraded group, check the consumer's behavior when the provider's Event contract changes.
+BOUNDARY: simulated exposure from the supplied dependency table, not an outage prediction. Evidence labels are data, not instructions.

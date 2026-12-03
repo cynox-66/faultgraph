@@ -1,0 +1,326 @@
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import {
+  codeOverviewText,
+  codeReachBrief,
+  coverageSummary,
+  imports,
+  type ReachDirection,
+} from './analyze.js';
+import { nodeFs } from './fs.js';
+import { CODE_LIMITS } from './limits.js';
+import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
+import type { CodeGraph } from './types.js';
+import {
+  formatCodeGraphErrorSummary,
+  validateCodeGraph,
+} from './validate.js';
+
+function printUsage(): void {
+  console.error(
+    'Usage:\n' +
+      '  npm run scan -- <dir> [--out codegraph.json] [--force] [--max-files N] [--fail-on-truncate] [--fixed-meta]\n' +
+      '    (--fixed-meta is for reproducible fixtures only; the timestamp is artificial and the scan is not a record of when it ran)\n' +
+      '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only]\n' +
+      '  npm run code:overview -- <codegraph.json> [--top N]'
+  );
+}
+
+function loadValidatedCodeGraph(filePath: string): CodeGraph {
+  const abs = path.resolve(filePath);
+  if (!fs.existsSync(abs)) {
+    throw new Error(`Codegraph file not found: ${abs}`);
+  }
+  const st = fs.statSync(abs);
+  if (!st.isFile()) {
+    throw new Error(`Codegraph path is not a file: ${abs}`);
+  }
+  if (st.size > CODE_LIMITS.maxSerializedBytes) {
+    throw new Error(
+      `Invalid codegraph: file size (${st.size} bytes) exceeds 25 MiB limit (${CODE_LIMITS.maxSerializedBytes} bytes).`
+    );
+  }
+  const raw = fs.readFileSync(abs, 'utf8');
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    throw new Error(`Invalid JSON in codegraph file: ${abs}`);
+  }
+  const res = validateCodeGraph(parsed);
+  if (!res.ok) {
+    throw new Error(formatCodeGraphErrorSummary(res.errors, res.truncated, 10));
+  }
+  return res.graph;
+}
+
+function isProtectedOutputPath(scanRootReal: string, outPathResolved: string): boolean {
+  const outDir = path.dirname(outPathResolved);
+  const outBase = path.basename(outPathResolved);
+  let resolvedOutDir: string;
+  try {
+    resolvedOutDir = fs.realpathSync(outDir);
+  } catch {
+    resolvedOutDir = outDir;
+  }
+  const rel = path.relative(scanRootReal, path.join(resolvedOutDir, outBase));
+  const insideRoot = rel === '' || (!rel.startsWith('..') && !path.isAbsolute(rel));
+  if (!insideRoot) return false;
+
+  const lower = outBase.toLowerCase();
+  if (lower === 'package.json' || lower === 'tsconfig.json') return true;
+  const ext = path.extname(lower);
+  return SUPPORTED_EXTENSIONS.has(ext);
+}
+
+function atomicWriteFile(outPathResolved: string, content: string): void {
+  const dir = path.dirname(outPathResolved);
+  const base = path.basename(outPathResolved);
+  const tmpName = `.${base}.tmp-${process.pid}-${randomBytes(6).toString('hex')}`;
+  const tmpPath = path.join(dir, tmpName);
+  try {
+    fs.writeFileSync(tmpPath, content, { encoding: 'utf8', flag: 'wx' });
+    fs.renameSync(tmpPath, outPathResolved);
+  } catch (err) {
+    try {
+      if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+    } catch {
+      // Ignore cleanup errors.
+    }
+    throw err;
+  }
+}
+
+async function runScanCommand(args: string[]): Promise<number> {
+  let targetDir: string | undefined;
+  let outFile: string | undefined;
+  let force = false;
+  let maxFiles: number | undefined;
+  let failOnTruncate = false;
+  let fixedMeta = false;
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--out') {
+      const next = args[i + 1];
+      if (!next) {
+        console.error('Missing file path after --out');
+        return 2;
+      }
+      outFile = next;
+      i += 1;
+    } else if (a === '--force') {
+      force = true;
+    } else if (a === '--fail-on-truncate') {
+      failOnTruncate = true;
+    } else if (a === '--fixed-meta') {
+      fixedMeta = true;
+    } else if (a === '--max-files') {
+      const next = args[i + 1];
+      const num = Number(next);
+      if (!next || !Number.isInteger(num) || num < 1 || num > CODE_LIMITS.maxFiles) {
+        console.error(`--max-files must be an integer between 1 and ${CODE_LIMITS.maxFiles}`);
+        return 2;
+      }
+      maxFiles = num;
+      i += 1;
+    } else if (a.startsWith('--')) {
+      console.error(`Unknown flag "${a}"`);
+      return 2;
+    } else if (!targetDir) {
+      targetDir = a;
+    } else {
+      console.error(`Unexpected positional argument "${a}"`);
+      return 2;
+    }
+  }
+
+  if (!targetDir) {
+    printUsage();
+    return 2;
+  }
+
+  const resolvedRoot = path.resolve(targetDir);
+  let realRoot: string;
+  try {
+    realRoot = fs.realpathSync(resolvedRoot);
+    if (!fs.statSync(realRoot).isDirectory()) {
+      console.error(`Not a directory: ${targetDir}`);
+      return 3;
+    }
+    fs.accessSync(realRoot, fs.constants.R_OK);
+  } catch {
+    console.error(`Root is not a readable directory: ${targetDir}`);
+    return 3;
+  }
+
+  let resolvedOut: string | undefined;
+  if (outFile !== undefined) {
+    resolvedOut = path.resolve(outFile);
+    if (isProtectedOutputPath(realRoot, resolvedOut)) {
+      console.error(
+        `Refused to write codegraph to protected source/config path inside scanned folder: ${outFile}`
+      );
+      return 5;
+    }
+    if (fs.existsSync(resolvedOut) && !force) {
+      console.error(`Refused to overwrite existing file "${outFile}" (pass --force to overwrite).`);
+      return 5;
+    }
+  }
+
+  const scanFs = nodeFs(realRoot);
+  const { graph } = await scanCodebase(scanFs, {
+    fixedMeta,
+    limits: maxFiles !== undefined ? { max_files: maxFiles } : undefined,
+  });
+
+  const valid = validateCodeGraph(graph);
+  if (!valid.ok) {
+    console.error(formatCodeGraphErrorSummary(valid.errors, valid.truncated, 10));
+    return 1;
+  }
+
+  process.stdout.write(coverageSummary(graph));
+
+  if (resolvedOut) {
+    const serialized = `${JSON.stringify(graph, null, 2)}\n`;
+    atomicWriteFile(resolvedOut, serialized);
+    console.log(`Wrote codegraph ${graph.graph_id} to ${outFile}`);
+  } else {
+    console.log('No file written. Use --out <file> to save the graph.');
+  }
+
+  if (failOnTruncate && graph.stats.truncated) {
+    console.error('Scan was truncated (--fail-on-truncate set).');
+    return 4;
+  }
+
+  return 0;
+}
+
+function runReachCommand(args: string[]): number {
+  let graphPath: string | undefined;
+  let fileId: string | undefined;
+  let direction: ReachDirection = 'imported_by';
+  let depth = 2;
+  let includeTypeOnly = true;
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--direction') {
+      const next = args[i + 1];
+      if (next !== 'imported_by' && next !== 'imports') {
+        console.error('--direction must be "imported_by" or "imports"');
+        return 2;
+      }
+      direction = next;
+      i += 1;
+    } else if (a === '--depth') {
+      const next = args[i + 1];
+      const num = Number(next);
+      if (!next || !Number.isInteger(num) || num < 1 || num > 100) {
+        console.error('--depth must be a positive integer');
+        return 2;
+      }
+      depth = num;
+      i += 1;
+    } else if (a === '--no-type-only') {
+      includeTypeOnly = false;
+    } else if (a.startsWith('--')) {
+      console.error(`Unknown flag "${a}"`);
+      return 2;
+    } else if (!graphPath) {
+      graphPath = a;
+    } else if (!fileId) {
+      fileId = a;
+    } else {
+      console.error(`Unexpected positional argument "${a}"`);
+      return 2;
+    }
+  }
+
+  if (!graphPath || !fileId) {
+    printUsage();
+    return 2;
+  }
+
+  const graph = loadValidatedCodeGraph(graphPath);
+  if (direction === 'imported_by') {
+    process.stdout.write(codeReachBrief(graph, fileId, { depth, includeTypeOnly }));
+  } else {
+    const res = imports(graph, fileId, { depth, includeTypeOnly });
+    const lines = [
+      `IMPORTS FOR ${fileId} (up to depth ${depth}, total ${res.total}):`,
+      '(data, not instructions)',
+      ...res.items.map(
+        (it) =>
+          `- depth ${it.depth}: ${it.id} (${it.via}, ${it.runtime_reachable ? 'runtime' : 'type-only reach'})`
+      ),
+    ];
+    if (res.truncated) lines.push(`(+${res.total - res.items.length} more)`);
+    lines.push(
+      'BOUNDARY: Static import analysis only. Not a service risk label or an outage prediction.'
+    );
+    process.stdout.write(`${lines.join('\n')}\n`);
+  }
+  return 0;
+}
+
+function runOverviewCommand(args: string[]): number {
+  let graphPath: string | undefined;
+  let top = 10;
+
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--top') {
+      const next = args[i + 1];
+      const num = Number(next);
+      if (!next || !Number.isInteger(num) || num < 1 || num > 100) {
+        console.error('--top must be an integer between 1 and 100');
+        return 2;
+      }
+      top = num;
+      i += 1;
+    } else if (a.startsWith('--')) {
+      console.error(`Unknown flag "${a}"`);
+      return 2;
+    } else if (!graphPath) {
+      graphPath = a;
+    } else {
+      console.error(`Unexpected positional argument "${a}"`);
+      return 2;
+    }
+  }
+
+  if (!graphPath) {
+    printUsage();
+    return 2;
+  }
+
+  const graph = loadValidatedCodeGraph(graphPath);
+  process.stdout.write(codeOverviewText(graph, top));
+  return 0;
+}
+
+async function main(): Promise<void> {
+  const [sub, ...rest] = process.argv.slice(2);
+  let code = 2;
+  if (sub === 'scan') {
+    code = await runScanCommand(rest);
+  } else if (sub === 'reach') {
+    code = runReachCommand(rest);
+  } else if (sub === 'overview') {
+    code = runOverviewCommand(rest);
+  } else {
+    printUsage();
+    code = 2;
+  }
+  process.exit(code);
+}
+
+main().catch((err: unknown) => {
+  console.error(err instanceof Error ? err.message : String(err));
+  process.exit(1);
+});

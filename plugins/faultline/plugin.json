@@ -1,0 +1,17 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "faultline",
+  "displayName": "Faultline",
+  "version": "0.1.0",
+  "description": "See what a change could affect before you hand it to an AI. Read-only service and codebase maps that show paths and what is uncertain.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Analyse change CH009 and tell me what to test next",
+    "Show the strongest path to service S058 for change CH009",
+    "Scan this project and show which files import src/index.ts"
+  ],
+  "author": { "name": "Team SPD", "url": "https://github.com/cynox-66/Team-SPD" },
+  "homepage": "https://faultline-team-spd.vercel.app",
+  "repository": "https://github.com/cynox-66/Team-SPD",
+  "keywords": ["change-impact", "dependencies", "mcp", "read-only"]
+}

@@ -1,0 +1,434 @@
+{
+  "schema": "faultline.codegraph/1",
+  "graph_id": "cg-4b8fc913c1b7",
+  "root_label": "sample-project",
+  "source": {
+    "kind": "local-folder"
+  },
+  "scanned_at": "1970-01-01T00:00:00.000Z",
+  "extractor": {
+    "name": "faultline-ts-extractor",
+    "version": "0.1.0",
+    "typescript": "5.9.3",
+    "node": "fixed"
+  },
+  "config": {
+    "tsconfig": "tsconfig.json",
+    "tsconfig_errors": [],
+    "paths_aliases_applied": true,
+    "project_references_not_followed": [],
+    "workspaces_detected": false,
+    "workspace_packages": []
+  },
+  "files": [
+    {
+      "id": "src/api/formatter.ts",
+      "ext": ".ts",
+      "bytes": 248,
+      "lines": 10,
+      "parse_errors": 0,
+      "digest": "e8d19f514a1a6d6e"
+    },
+    {
+      "id": "src/api/handlers.ts",
+      "ext": ".ts",
+      "bytes": 442,
+      "lines": 14,
+      "parse_errors": 0,
+      "digest": "e08b9c0cc6692385"
+    },
+    {
+      "id": "src/api/plugins/audit.ts",
+      "ext": ".ts",
+      "bytes": 134,
+      "lines": 6,
+      "parse_errors": 0,
+      "digest": "e2e3307e171a061e"
+    },
+    {
+      "id": "src/api/router.ts",
+      "ext": ".ts",
+      "bytes": 402,
+      "lines": 14,
+      "parse_errors": 0,
+      "digest": "d1f48c189a786dff"
+    },
+    {
+      "id": "src/auth/session.ts",
+      "ext": ".ts",
+      "bytes": 399,
+      "lines": 16,
+      "parse_errors": 0,
+      "digest": "c4c5a441a9bf9d81"
+    },
+    {
+      "id": "src/auth/tokens.ts",
+      "ext": ".ts",
+      "bytes": 303,
+      "lines": 12,
+      "parse_errors": 0,
+      "digest": "117c81d67a86c81a"
+    },
+    {
+      "id": "src/core/config.ts",
+      "ext": ".ts",
+      "bytes": 173,
+      "lines": 12,
+      "parse_errors": 0,
+      "digest": "cdabc558c385e2b8"
+    },
+    {
+      "id": "src/core/logger.ts",
+      "ext": ".ts",
+      "bytes": 170,
+      "lines": 6,
+      "parse_errors": 0,
+      "digest": "9ef877fc3d1c94ef"
+    },
+    {
+      "id": "src/core/types.ts",
+      "ext": ".ts",
+      "bytes": 156,
+      "lines": 11,
+      "parse_errors": 0,
+      "digest": "899b103b9ca4a6a3"
+    },
+    {
+      "id": "src/data/cache.ts",
+      "ext": ".ts",
+      "bytes": 269,
+      "lines": 10,
+      "parse_errors": 0,
+      "digest": "a6cdea0cb2797c44"
+    },
+    {
+      "id": "src/data/store.ts",
+      "ext": ".ts",
+      "bytes": 357,
+      "lines": 11,
+      "parse_errors": 0,
+      "digest": "72bec2125f526f81"
+    },
+    {
+      "id": "src/index.ts",
+      "ext": ".ts",
+      "bytes": 325,
+      "lines": 11,
+      "parse_errors": 0,
+      "digest": "5af7b2d6f961c730"
+    },
+    {
+      "id": "src/jobs/sync.ts",
+      "ext": ".ts",
+      "bytes": 308,
+      "lines": 9,
+      "parse_errors": 0,
+      "digest": "51ed5c41407a2e10"
+    },
+    {
+      "id": "tests/router.test.ts",
+      "ext": ".ts",
+      "bytes": 233,
+      "lines": 8,
+      "parse_errors": 0,
+      "digest": "52cef4653156a7f9"
+    },
+    {
+      "id": "tests/session.test.ts",
+      "ext": ".ts",
+      "bytes": 293,
+      "lines": 9,
+      "parse_errors": 0,
+      "digest": "890a36e4d870bfc9"
+    }
+  ],
+  "edges": [
+    {
+      "from": "src/api/formatter.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/api/formatter.ts",
+      "to": "src/core/types.ts",
+      "kind": "import",
+      "type_only": true,
+      "line": 2
+    },
+    {
+      "from": "src/api/handlers.ts",
+      "to": "src/api/formatter.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 3
+    },
+    {
+      "from": "src/api/handlers.ts",
+      "to": "src/auth/session.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/api/handlers.ts",
+      "to": "src/core/types.ts",
+      "kind": "import",
+      "type_only": true,
+      "line": 5
+    },
+    {
+      "from": "src/api/handlers.ts",
+      "to": "src/data/cache.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/api/plugins/audit.ts",
+      "to": "src/core/logger.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/api/router.ts",
+      "to": "src/api/handlers.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/api/router.ts",
+      "to": "src/api/plugins/audit.ts",
+      "kind": "dynamic-import",
+      "type_only": false,
+      "line": 5
+    },
+    {
+      "from": "src/api/router.ts",
+      "to": "src/auth/session.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/auth/session.ts",
+      "to": "src/auth/tokens.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 3
+    },
+    {
+      "from": "src/auth/session.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/auth/session.ts",
+      "to": "src/core/types.ts",
+      "kind": "import",
+      "type_only": true,
+      "line": 2
+    },
+    {
+      "from": "src/auth/tokens.ts",
+      "to": "src/auth/session.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/auth/tokens.ts",
+      "to": "src/core/logger.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/core/logger.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/data/cache.ts",
+      "to": "src/core/types.ts",
+      "kind": "import",
+      "type_only": true,
+      "line": 1
+    },
+    {
+      "from": "src/data/cache.ts",
+      "to": "src/data/store.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/data/store.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/data/store.ts",
+      "to": "src/core/logger.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/data/store.ts",
+      "to": "src/core/types.ts",
+      "kind": "import",
+      "type_only": true,
+      "line": 3
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/api/router.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 3
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "src/index.ts",
+      "to": "src/jobs/sync.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 4
+    },
+    {
+      "from": "src/jobs/sync.ts",
+      "to": "src/core/logger.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "src/jobs/sync.ts",
+      "to": "src/data/store.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "tests/router.test.ts",
+      "to": "src/api/router.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "tests/router.test.ts",
+      "to": "src/core/config.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    },
+    {
+      "from": "tests/session.test.ts",
+      "to": "src/auth/session.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 1
+    },
+    {
+      "from": "tests/session.test.ts",
+      "to": "src/auth/tokens.ts",
+      "kind": "import",
+      "type_only": false,
+      "line": 2
+    }
+  ],
+  "external": [
+    {
+      "package": "node:path",
+      "importers": 1,
+      "declared": "node-core"
+    },
+    {
+      "package": "undeclared-metrics-agent",
+      "importers": 1,
+      "declared": "undeclared"
+    },
+    {
+      "package": "zod",
+      "importers": 1,
+      "declared": "dependency"
+    }
+  ],
+  "unresolved": [
+    {
+      "from": "src/api/handlers.ts",
+      "specifier": "undeclared-metrics-agent",
+      "class": "bare-undeclared",
+      "line": 4
+    },
+    {
+      "from": "src/api/router.ts",
+      "specifier": "`./plugins/${dynamicPluginName}.js`",
+      "class": "computed-dynamic",
+      "line": 9
+    },
+    {
+      "from": "src/data/store.ts",
+      "specifier": "zod",
+      "class": "bare-declared",
+      "line": 4
+    },
+    {
+      "from": "src/jobs/sync.ts",
+      "specifier": "./missing-helper.js",
+      "class": "relative",
+      "line": 3
+    }
+  ],
+  "skipped": {
+    "symlinks": 0,
+    "over_file_cap": 0,
+    "declaration_files": 0,
+    "unsupported_names": 0,
+    "unsupported": []
+  },
+  "stats": {
+    "files": 15,
+    "edges": 30,
+    "type_only_edges": 5,
+    "dynamic_edges": 1,
+    "computed_dynamic": 1,
+    "unresolved": 4,
+    "parse_error_files": 0,
+    "declaration_imports": 0,
+    "json_imports": 0,
+    "truncated": false
+  },
+  "limits": {
+    "max_file_bytes": 1048576,
+    "max_files": 5000,
+    "max_dir_entries": 100000,
+    "max_total_bytes_read": 209715200,
+    "max_edges": 200000,
+    "max_resolver_calls": 400000,
+    "max_unresolved": 100000,
+    "max_external": 10000,
+    "max_serialized_bytes": 26214400,
+    "scan_deadline_ms": 60000
+  },
+  "warnings": [
+    "node_modules is not present at root; declared packages appear as external and bare-declared unresolved."
+  ]
+}
