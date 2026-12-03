@@ -63,7 +63,7 @@ export function buildServiceEvidence(
   let explanation: string;
   if (service.hops === 0) {
     explanation =
-      `${service.component_id} is the changed root service (marked High under rule R5 ` +
+      `${service.component_id} is the changed root service (marked Will break under rule R5 ` +
       `because "include changed root" is enabled).`;
   } else if (service.label === 'High') {
     explanation =

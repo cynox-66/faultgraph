@@ -90,7 +90,7 @@ export class HelpDialog {
         ]),
         el('div', { className: 'help-dialog-body' }, [
           el('section', { className: 'help-section' }, [
-            el('h3', {}, ['Service map (PS-04 dependency table)']),
+            el('h3', {}, ['Service map (dependency table)']),
             el('p', {}, [
               'Analyses proposed service changes against a supplied dependency table (60 services, 107 edges, 600 telemetry rows, 36 practice changes). Labels (High, Degraded, Uncertain) reflect simulated exposure under the active rule assumptions, never real outage predictions. "No consumers found under the current rules" is never a claim of safety.',
             ]),

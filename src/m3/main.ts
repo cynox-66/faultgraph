@@ -216,7 +216,7 @@ const header = el('header', { className: 'app-header' }, [
   el('div', { className: 'brand-group' }, [
     el('h1', { className: 'brand-title' }, ['Faultline']),
     el('span', { className: 'brand-subtitle' }, [
-      'Read-only change planning workspace · PS-04',
+      'Read-only change planning workspace',
     ]),
   ]),
   el('div', { className: 'header-right' }, [headerMetaSlot, helpLimitsBtn]),
@@ -270,15 +270,15 @@ const graphLegend = el('div', { className: 'graph-legend' }, [
   ]),
   el('span', { className: 'legend-item' }, [
     el('span', { className: 'legend-swatch swatch-high' }),
-    'High',
+    'Will break',
   ]),
   el('span', { className: 'legend-item' }, [
     el('span', { className: 'legend-swatch swatch-degraded' }),
-    'Degraded',
+    'Check these',
   ]),
   el('span', { className: 'legend-item' }, [
     el('span', { className: 'legend-swatch swatch-uncertain' }),
-    'Uncertain',
+    'Not sure - check',
   ]),
   el('span', { className: 'legend-item' }, ['Direction: provider → consumer']),
   el('span', { className: 'legend-item' }, ['Thick border = direct hop 1']),
@@ -360,8 +360,15 @@ appRoot.append(
   dropOverlay
 );
 
+const RISK_DISPLAY: Record<string, string> = {
+  High: 'Will break',
+  Degraded: 'Check these',
+  Uncertain: 'Not sure - check',
+  Root: 'Changed root',
+};
+
 function riskPill(label: 'High' | 'Degraded' | 'Uncertain' | 'Root'): HTMLElement {
-  return el('span', { className: `risk-pill risk-pill-${label.toLowerCase()}` }, [label]);
+  return el('span', { className: `risk-pill risk-pill-${label.toLowerCase()}` }, [RISK_DISPLAY[label] ?? label]);
 }
 
 function downloadTextFile(fileName: string, content: string, mimeType: string): void {
@@ -1236,9 +1243,9 @@ function renderAffectedServices(state: WorkbenchState): void {
 
   const filters: Array<{ id: RiskFilter; label: string; count: number }> = [
     { id: 'All', label: 'All', count: res.affected.length },
-    { id: 'High', label: 'High', count: res.counts.High },
-    { id: 'Degraded', label: 'Degraded', count: res.counts.Degraded },
-    { id: 'Uncertain', label: 'Uncertain', count: res.counts.Uncertain },
+    { id: 'High', label: 'Will break', count: res.counts.High },
+    { id: 'Degraded', label: 'Check these', count: res.counts.Degraded },
+    { id: 'Uncertain', label: 'Not sure - check', count: res.counts.Uncertain },
   ];
 
   const pillRow = el(
@@ -1955,9 +1962,9 @@ function renderBatchPanel(state: WorkbenchState): void {
               el('tr', {}, [
                 el('th', {}, ['Row']),
                 el('th', {}, ['Change']),
-                el('th', {}, ['High']),
-                el('th', {}, ['Degraded']),
-                el('th', {}, ['Uncertain']),
+                el('th', {}, ['Will break']),
+                el('th', {}, ['Check these']),
+                el('th', {}, ['Not sure - check']),
                 el('th', {}, ['Status']),
               ]),
             ]),
@@ -2208,6 +2215,7 @@ export function mountWorkbench(session: ServiceMapSession): void {
 
 setupDragAndDrop();
 mountWorkbench(activeSession);
+setActiveMode('code');
 void detectServerCapabilities().then((cap) => {
   codeView.setCapabilities(cap);
   const params = new URLSearchParams(window.location.search);

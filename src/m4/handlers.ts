@@ -348,7 +348,7 @@ export const FALLBACK_PANEL_HTML = `<!doctype html>
   </style>
 </head>
 <body>
-  <h2>Before It Breaks (PS-04)</h2>
+  <h2>Faultline</h2>
   <p>Read-only MCP App panel placeholder. Run <code>npm run build:web</code> to generate the bundled view.</p>
   <p>Text fallback brief is available in every tool response.</p>
 </body>

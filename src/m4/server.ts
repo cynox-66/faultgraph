@@ -33,7 +33,7 @@ const WhatIfAssumptionSchema = z.enum([
 ]);
 
 /**
- * Create the read-only Team SPD PS-04 MCP server with three tools:
+ * Create the read-only Faultline MCP server with three tools:
  * - `analyse_change`
  * - `get_service_path`
  * - `what_if_edge`
@@ -54,7 +54,7 @@ export function createBeforeItBreaksServer(
     VIEW_RESOURCE_URI,
     {
       title: 'Before It Breaks Panel',
-      description: 'Read-only change-planning view for PS-04',
+      description: 'Read-only change-planning view',
       mimeType: 'text/html;profile=mcp-app',
     },
     async () => ({
