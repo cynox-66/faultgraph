@@ -1,5 +1,5 @@
--- Faultline hosted share + rate-limit storage (PR11).
--- Run ONCE against the dedicated "faultline" Neon project (SQL editor or psql),
+-- Faultgraph hosted share + rate-limit storage (PR11).
+-- Run ONCE against the dedicated "faultgraph" Neon project (SQL editor or psql),
 -- never against the Kachmo OS or Orbit projects.
 --
 -- Data policy: public GitHub scan results only. No local-folder scans, no

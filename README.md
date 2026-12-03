@@ -1,8 +1,8 @@
-# faultline
+# faultgraph
 
 Change one file. See what moves.
 
-Faultline is a read-only change-planning workspace. Paste a public GitHub link or scan a folder, and it maps what depends on what, then answers one question: **what can break if I change this?** Answers come in three plain buckets: **Will break**, **Check these**, **Not affected** — each with the reason behind it.
+Faultgraph is a read-only change-planning workspace. Paste a public GitHub link or scan a folder, and it maps what depends on what, then answers one question: **what can break if I change this?** Answers come in three plain buckets: **Will break**, **Check these**, **Not affected** — each with the reason behind it.
 
 It never runs, installs or uploads the code it reads.
 
@@ -19,7 +19,7 @@ It never runs, installs or uploads the code it reads.
 - **Scan a folder on your machine:**
 
   ```sh
-  npx github:cynox-66/faultline scan .
+  npx github:cynox-66/faultgraph scan .
   ```
 
   Scans a JS/TS folder and opens the map on `127.0.0.1`. Nothing is installed into your project, nothing is uploaded.
@@ -30,7 +30,7 @@ It never runs, installs or uploads the code it reads.
 
 - Codebase map is a static import graph: no dynamic imports, bundler aliases or other languages. The coverage summary says exactly what could not be resolved.
 - Service map labels are simulated risk under stated rules — not outage predictions. An empty result does not mean safe.
-- Faultline never executes scanned code, never runs `npm install` on it, and never sends your uploaded files anywhere.
+- Faultgraph never executes scanned code, never runs `npm install` on it, and never sends your uploaded files anywhere.
 
 ## Development
 

@@ -44,7 +44,7 @@ The organizers have not specified a batch or pair-export serialization format. B
 - **CSV input**: RFC 4180 quoting, UTF-8 BOM tolerated, blank lines skipped; required headers `component_id`, `change_type`; optional `change_id`, `urgency`.
 - **JSON input**: array of `{ component_id, change_type, change_id?, urgency? }`. If `change_id` exists in `snapshot.changes`, it must match `component_id` and `change_type`.
 - **Bad rows**: unknown service, unsupported `change_type`, missing required field, or `change_id` mismatch produce a row-level error without aborting the batch.
-- **JSON export** (our assumption): `{ meta: { snapshot_id, map_label, rules, generated_by: "Faultline", format_note }, rows: [{ index, change_id?, component_id, change_type, ok, error?, affected: [{ component_id, label, hops, limiting_edge }] }] }`. Identifiers and text are never altered in JSON.
+- **JSON export** (our assumption): `{ meta: { snapshot_id, map_label, rules, generated_by: "Faultgraph", format_note }, rows: [{ index, change_id?, component_id, change_type, ok, error?, affected: [{ component_id, label, hops, limiting_edge }] }] }`. Identifiers and text are never altered in JSON.
 - **CSV export** (our assumption): LF-only lines with header `row,change_id,changed_component,change_type,affected_component,label,hops,limiting_edge,status,message`. Empty downstream emits one row with `status=ok` and `message="no consumers found under the current rules"`. Error rows emit one row with `status=error`. To block spreadsheet formula injection, CSV cells starting with `=`, `+`, `-`, `@`, tab, or CR are prefixed with `'` (note: this alters that cell's literal text in CSV only).
 
 ## Hypothetical what-if and owner checklist contracts

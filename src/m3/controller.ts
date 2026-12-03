@@ -64,7 +64,7 @@ function areRulesDefault(rules: RulesConfig): boolean {
 }
 
 /**
- * Pure, DOM-free state controller for the Faultline M3 workbench.
+ * Pure, DOM-free state controller for the Faultgraph M3 workbench.
  * Every impact calculation delegates directly to M2's `analyzeImpact`.
  */
 export class WorkbenchController {

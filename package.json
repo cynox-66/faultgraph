@@ -1,14 +1,14 @@
 {
-  "name": "faultline-map",
+  "name": "faultgraph",
   "version": "0.1.0",
-  "description": "Faultline - read-only change maps for services and codebases. See what a change can break before you make it.",
+  "description": "Faultgraph - read-only change maps for services and codebases. See what a change can break before you make it.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/cynox-66/faultline.git"
+    "url": "git+https://github.com/cynox-66/faultgraph.git"
   },
   "homepage": "https://faultlinehq.vercel.app",
-  "bugs": "https://github.com/cynox-66/faultline/issues",
+  "bugs": "https://github.com/cynox-66/faultgraph/issues",
   "keywords": [
     "dependency-graph",
     "impact-analysis",
@@ -46,7 +46,7 @@
     "prepublishOnly": "npm run build && npm run build:web"
   },
   "bin": {
-    "faultline": "dist/src/cli/standalone.js"
+    "faultgraph": "dist/src/cli/standalone.js"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",

@@ -1,6 +1,6 @@
 {
   "mcpServers": {
-    "faultline": {
+    "faultgraph": {
       "command": "node",
       "args": ["${CLAUDE_PLUGIN_ROOT}/dist/src/m4/cli.mjs"],
       "env": {

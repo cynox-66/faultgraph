@@ -1,5 +1,5 @@
 /**
- * Neon-backed persistence for hosted Faultline scans (PR11).
+ * Neon-backed persistence for hosted Faultgraph scans (PR11).
  *
  * Stores ONLY results of public GitHub scans: the serialized code graph,
  * provenance (repo, ref, resolved commit, scanner/schema versions) and

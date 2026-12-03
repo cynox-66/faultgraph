@@ -1,7 +1,7 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
-  "name": "faultline",
-  "displayName": "Faultline",
+  "name": "faultgraph",
+  "displayName": "Faultgraph",
   "version": "0.1.0",
   "description": "See what a change could affect before you hand it to an AI. Read-only service and codebase maps that show paths and what is uncertain.",
   "logo": "assets/logo.svg",
@@ -12,10 +12,10 @@
   ],
   "author": {
     "name": "Team SPD",
-    "url": "https://github.com/cynox-66/faultline"
+    "url": "https://github.com/cynox-66/faultgraph"
   },
   "homepage": "https://faultlinehq.vercel.app",
-  "repository": "https://github.com/cynox-66/faultline",
+  "repository": "https://github.com/cynox-66/faultgraph",
   "keywords": [
     "change-impact",
     "dependencies",

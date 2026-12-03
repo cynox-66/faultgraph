@@ -2,7 +2,7 @@ import ts from 'typescript';
 import type { EdgeKind } from './types.js';
 
 if (!ts.version.startsWith('5.')) {
-  throw new Error(`Faultline needs TypeScript 5.x; found ${ts.version}`);
+  throw new Error(`Faultgraph needs TypeScript 5.x; found ${ts.version}`);
 }
 
 export const TYPESCRIPT_VERSION: string = ts.version;

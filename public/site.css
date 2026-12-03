@@ -100,7 +100,7 @@ footer{background:transparent}
 @media(max-width:600px){nav .btn.small{order:-1;margin:0 6px 0 0}}
 
 /* ===== setup page ===== */
-/* Faultline /setup page theme, scoped under body.setup-page so nothing
+/* Faultgraph /setup page theme, scoped under body.setup-page so nothing
    leaks into the landing page or the workbench. Built on the shared
    lime/graphite :root tokens; the --setup-* aliases below are the only
    values to move if the shared tokens ever change. */

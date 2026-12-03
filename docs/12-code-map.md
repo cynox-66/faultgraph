@@ -4,7 +4,7 @@
 
 ## What it is and what it is not
 
-Faultline's **Codebase Map** scans a local JavaScript/TypeScript project folder using the TypeScript 5.x compiler AST and module resolver (read-only; it never executes code from the scanned repository) to build a static file-to-file import graph (`codegraph.json`).
+Faultgraph's **Codebase Map** scans a local JavaScript/TypeScript project folder using the TypeScript 5.x compiler AST and module resolver (read-only; it never executes code from the scanned repository) to build a static file-to-file import graph (`codegraph.json`).
 
 - **Vocabulary**: `imports`, `imported by`, `change reach`, `review list`, `cycle`, `hub`, `type-only`, `runtime`, `dynamic`, `unresolved`.
 - **No service labels**: Code edges have no strength (`Hard`/`Soft`), no evidence (`Confirmed`/`Inferred`), and no service labels. The Codebase Map never labels files as outage-prone or safe.
@@ -94,7 +94,7 @@ It scans `source` and `test` and verifies `77` scanned files and `182` distinct 
 
 ## Static vs Served mode
 
-Faultline provides two ways to run the same web view (`dist/web/index.html`):
+Faultgraph provides two ways to run the same web view (`dist/web/index.html`):
 
 1. **STATIC**: Open `dist/web/index.html` directly (`file://`). Works fully offline. Service map uses the built-in sample snapshot or an uploaded `.json` snapshot. Codebase map uses the built-in 15-file sample or a `codegraph.json` produced by `npm run scan` or `scan_codebase`. In static mode, the **GitHub URL** and **Local folder** scan controls remain visible but disabled with the exact message: `"Needs the local companion server: run npm run serve."`
 2. **SERVED**: `npm run serve` starts a local companion server bound strictly to `127.0.0.1` on your computer (`src/server/`). It serves the exact same web page (with a strict Content Security Policy and a per-process `x-faultline-token` header) and adds on-demand scanning of explicitly `--allow-root` local folders (`FAULTLINE_ALLOWED_ROOTS`) and public GitHub repository URLs. It is **not** a hosted website; public hosting would require a separate deployment decision (hosting account, multi-tenant abuse limits, and privacy policy).

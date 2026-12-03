@@ -35,7 +35,7 @@ import {
   sanitizeDisplayText,
 } from './validate.js';
 
-const VIRTUAL_ROOT = '/__faultline_root__';
+const VIRTUAL_ROOT = '/__faultgraph_root__';
 
 const IGNORED_DIRS = new Set<string>([
   'node_modules',

@@ -1,13 +1,13 @@
 {
-  "name": "faultline",
-  "description": "Faultline: see what a change could affect before you hand it to an AI.",
+  "name": "faultgraph",
+  "description": "Faultgraph: see what a change could affect before you hand it to an AI.",
   "owner": {
-    "name": "Faultline"
+    "name": "Faultgraph"
   },
   "plugins": [
     {
-      "name": "faultline",
-      "source": "./plugins/faultline",
+      "name": "faultgraph",
+      "source": "./plugins/faultgraph",
       "description": "Read-only service and codebase change maps with paths, uncertainty and what to test next."
     }
   ]

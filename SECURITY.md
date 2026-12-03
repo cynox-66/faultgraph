@@ -8,9 +8,9 @@ Email <devj2311@gmail.com> with:
 - steps to reproduce
 - the impact you see
 
-Please do not open a public GitHub issue for a suspected vulnerability. For ordinary, non-sensitive bugs, an issue at <https://github.com/cynox-66/faultline/issues> is fine.
+Please do not open a public GitHub issue for a suspected vulnerability. For ordinary, non-sensitive bugs, an issue at <https://github.com/cynox-66/faultgraph/issues> is fine.
 
-Faultline is a student hackathon project maintained by a small team; there is no committed response or fix timeline.
+Faultgraph is a student hackathon project maintained by a small team; there is no committed response or fix timeline.
 
 ## Scope
 
@@ -24,7 +24,7 @@ Out of scope: the supplied PS-04 challenge dataset itself, and the organizers' o
 
 ## Built-in protections (current behavior)
 
-Faultline is read-only against the code it scans: it never modifies, executes, or builds it. (The hosted service does write its own data - derived share graphs and rate-limit counters - to its database; see `PRIVACY.md`.) As of 2026-11-29 the code enforces:
+Faultgraph is read-only against the code it scans: it never modifies, executes, or builds it. (The hosted service does write its own data - derived share graphs and rate-limit counters - to its database; see `PRIVACY.md`.) As of 2026-11-29 the code enforces:
 
 - **No code execution**: static import analysis only; it never runs `npm install`, build scripts, or repository code.
 - **Local server confinement**: binds to `127.0.0.1` only, with a strict Content Security Policy and a per-process `x-faultline-token` header.

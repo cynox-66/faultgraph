@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Set up Faultline in your AI coding tool</title><meta name="description" content="Add Faultline's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
-<meta property="og:title" content="Set up Faultline in your AI coding tool">
-<meta property="og:description" content="Add Faultline's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
+<title>Set up Faultgraph in your AI coding tool</title><meta name="description" content="Add Faultgraph's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
+<meta property="og:title" content="Set up Faultgraph in your AI coding tool">
+<meta property="og:description" content="Add Faultgraph's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faultlinehq.vercel.app/setup">
 <meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
@@ -10,38 +10,38 @@
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/site.css"></head><body class="setup-page">
 <a class="sr" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mk-half mk-tl"><path d="M8 2h16a6 6 0 0 1 6 6v4L2 20V8a6 6 0 0 1 6-6z" fill="#d9ff3f"/><path class="mk-crack" d="M30 12L2 20" stroke="#10140a" stroke-width="1.6" fill="none"/></g><g class="mk-half mk-br"><path d="M30 12L2 20v4a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6V12z" fill="#24351a"/></g></svg>faultline</a>
-<nav aria-label="Main"><a href="/#ways">Ways to use</a><a href="/#maps">Two maps</a><a href="/setup" aria-current="page">AI tool setup</a><a class="btn small" href="/app/">Open Faultline</a></nav><a class="btn small nav-cta-out" href="/app/">Open Faultline</a><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mk-half mk-tl"><path d="M8 2h16a6 6 0 0 1 6 6v4L2 20V8a6 6 0 0 1 6-6z" fill="#d9ff3f"/><path class="mk-crack" d="M30 12L2 20" stroke="#10140a" stroke-width="1.6" fill="none"/></g><g class="mk-half mk-br"><path d="M30 12L2 20v4a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6V12z" fill="#24351a"/></g></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/#ways">Ways to use</a><a href="/#maps">Two maps</a><a href="/setup" aria-current="page">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><a class="btn small nav-cta-out" href="/app/">Open Faultgraph</a><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
 </div></header><main id="main">
-<div class="wrap"><section><h1 class="h1">Set up Faultline in your AI coding tool</h1>
+<div class="wrap"><section><h1 class="h1">Set up Faultgraph in your AI coding tool</h1>
 <p class="sub">Pick your tool below and paste its commands yourself. Nothing on this site installs software or edits your files.</p>
-<div class="note info"><p>You need Node.js 20.19 or later 20.x, or 22.12 or later, and nothing else. The plugin ships prebuilt, so there is no <code class="i">npm ci</code> and no build. Faultline's MCP server runs on your machine and reads only the folders you list.</p></div>
+<div class="note info"><p>You need Node.js 20.19 or later 20.x, or 22.12 or later, and nothing else. The plugin ships prebuilt, so there is no <code class="i">npm ci</code> and no build. Faultgraph's MCP server runs on your machine and reads only the folders you list.</p></div>
 
 <h2>Claude Code</h2>
 <p>No clone needed. Run these two commands in Claude Code:</p>
-<div class="code"><pre>/plugin marketplace add cynox-66/faultline
-/plugin install faultline@faultline</pre><button type="button">Copy</button></div>
+<div class="code"><pre>/plugin marketplace add cynox-66/faultgraph
+/plugin install faultgraph@faultgraph</pre><button type="button">Copy</button></div>
 <p>If you already cloned the repo, this works instead:</p>
-<div class="code"><pre>/plugin marketplace add ./faultline</pre><button type="button">Copy</button></div>
+<div class="code"><pre>/plugin marketplace add ./faultgraph</pre><button type="button">Copy</button></div>
 <p class="hint">Verified: installed from the GitHub branch in a clean profile and the MCP server connected, with Claude Code 2.1.332. A model tool call was not run.</p>
 
 <h2>Antigravity</h2>
 <p>Clone once, then validate and install the plugin folder:</p>
-<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultline.git faultline
-agy plugin validate --strict ./faultline/plugins/faultline
-agy plugin install ./faultline/plugins/faultline</pre><button type="button">Copy</button></div>
+<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultgraph.git faultgraph
+agy plugin validate --strict ./faultgraph/plugins/faultgraph
+agy plugin install ./faultgraph/plugins/faultgraph</pre><button type="button">Copy</button></div>
 <p class="hint">Verified: Antigravity CLI 1.5.19 - validation passes and the install adds 1 skill and 1 MCP server. Not tested: the Antigravity App or IDE, a live tool call (needs a Google sign-in), and installing from a GitHub URL.</p>
 
 <h2>Codex</h2>
 <p>Clone once, then add the MCP server:</p>
-<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultline.git faultline
-codex mcp add faultline -- node "$PWD/faultline/plugins/faultline/dist/src/m4/cli.mjs"</pre><button type="button">Copy</button></div>
+<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultgraph.git faultgraph
+codex mcp add faultgraph -- node "$PWD/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs"</pre><button type="button">Copy</button></div>
 <p class="hint">Verified: config entry created with Codex 0.172.0. A live tool call was not run.</p>
 
 <h2>Any other MCP client</h2>
 <p>Clone once, then run the prebuilt server as a stdio server:</p>
-<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultline.git faultline
-node faultline/plugins/faultline/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
+<div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultgraph.git faultgraph
+node faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
 <p class="hint">Verified: all six tools exercised over a live MCP stdio session - a change analysed, a service path traced, a folder scanned, reach and overview returned, and a hypothetical edge compared. Twenty automated MCP and plugin tests also pass.</p>
 
 <p>The plugin includes a short skill that tells the agent when to call each tool and how to word the results. A skill is only instructions. The tools come from the MCP server in the same plugin.</p>
@@ -49,23 +49,23 @@ node faultline/plugins/faultline/dist/src/m4/cli.mjs</pre><button type="button">
 
 <section><h2>Scan a folder without an AI tool</h2>
 <p>One command scans a JS/TS folder and opens the workbench on 127.0.0.1. It writes a <code class="i">codegraph.json</code> next to your project and never uploads anything:</p>
-<div class="code"><pre>npx github:cynox-66/faultline scan .</pre><button type="button">Copy</button></div>
+<div class="code"><pre>npx github:cynox-66/faultgraph scan .</pre><button type="button">Copy</button></div>
 <p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> or snapshot in your browser:</p>
-<div class="code"><pre>curl -LO https://github.com/cynox-66/faultline/releases/download/v1.0.0/faultline-offline.html
-curl -LO https://github.com/cynox-66/faultline/releases/download/v1.0.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
+<div class="code"><pre>curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-offline.html
+curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
 <p class="hint">The offline HTML is the same workbench as <a href="/app/">/app/</a>, fully self-contained. The standalone <code class="i">.mjs</code> needs only Node.js 20.19+ (or 22.12+): <code class="i">node faultline-standalone.mjs scan .</code></p>
 </section>
 
 <section><h2>Let it scan your own folders</h2>
 <p>The plugin starts with no folder allowed. The service map tools work, but <code class="i">scan_codebase</code> refuses, and <code class="i">code_reach</code> and <code class="i">code_overview</code> need the graph id that <code class="i">scan_codebase</code> returns. To let the codebase tools read one folder, add a server entry that sets <code class="i">FAULTLINE_ALLOWED_ROOTS</code> (replace the two paths):</p>
 <div class="code"><pre># Claude Code
-claude mcp add faultline-scan --scope user -e FAULTLINE_ALLOWED_ROOTS=/path/to/project -- node /path/to/faultline/plugins/faultline/dist/src/m4/cli.mjs
+claude mcp add faultline-scan --scope user -e FAULTLINE_ALLOWED_ROOTS=/path/to/project -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Antigravity
-agy mcp add -e FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan node /path/to/faultline/plugins/faultline/dist/src/m4/cli.mjs
+agy mcp add -e FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Codex
-codex mcp add --env FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan -- node /path/to/faultline/plugins/faultline/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
+codex mcp add --env FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
 <div class="note info"><p><strong>Use one entry where you can.</strong> The scan entry runs the same server as the plugin, so it already has all six tools. If you also keep the plugin installed, your host lists every tool twice (once per server). For scanning, either use only the scan entry and disable or uninstall the plugin's server, or keep the plugin for the service map and accept the duplicates.</p></div>
-<p class="hint">Checked: each command writes the entry (Claude Code and Antigravity CLI with <code class="i">mcp list</code>, Codex in <code class="i">config.toml</code>), Claude Code connects to it, and the server scanned a folder through <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in the smoke test. Nothing is written to disk by Faultline.</p>
+<p class="hint">Checked: each command writes the entry (Claude Code and Antigravity CLI with <code class="i">mcp list</code>, Codex in <code class="i">config.toml</code>), Claude Code connects to it, and the server scanned a folder through <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in the smoke test. Nothing is written to disk by Faultgraph.</p>
 </section>
 
 <section><h2>Check that it works</h2>
@@ -84,7 +84,7 @@ codex mcp add --env FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan -- n
 
 <section><h2>Advanced: build from source</h2>
 <p>You only need this if you want to change the code. The plugin above is already built. From the cloned folder:</p>
-<div class="code"><pre>cd faultline
+<div class="code"><pre>cd faultgraph
 npm ci
 npm run build
 npm run build:web</pre><button type="button">Copy</button></div>
@@ -92,7 +92,7 @@ npm run build:web</pre><button type="button">Copy</button></div>
 <p>The old hand-written MCP config entry still works: run <code class="i">node dist/src/m4/cli.js</code> as a stdio server with <code class="i">PS04_SNAPSHOT_PATH</code> and <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in its environment. See the repository README for the full JSON shape.</p>
 </section></div>
 </main><footer><div class="wrap">
-<p><strong>faultline</strong>. See what a change can break before you make it.</p>
-<p>Read-only. Faultline never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+<p><strong>faultgraph</strong>. See what a change can break before you make it.</p>
+<p>Read-only. Faultgraph never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
 <p>No cookies, no analytics, no external scripts or fonts on this site.</p>
 </div></footer><script src="/site.js"></script></body></html>

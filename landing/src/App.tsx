@@ -29,9 +29,9 @@ function Header() {
   return (
     <header className="top">
       <div className="wrap">
-        <a className="brand" href="/" aria-label="Faultline home">
+        <a className="brand" href="/" aria-label="Faultgraph home">
           <Logo />
-          faultline
+          faultgraph
         </a>
         <nav className="nav" aria-label="Sections">
           <a href="#ways">Ways to use</a>
@@ -40,7 +40,7 @@ function Header() {
           <a href="/docs">Docs</a>
           <a href="/setup">AI tool setup</a>
           <a className="btn small" href="/app/">
-            Open Faultline
+            Open Faultgraph
           </a>
         </nav>
       </div>
@@ -86,14 +86,14 @@ function Hero() {
         </Reveal>
         <Reveal delay={0.12}>
           <p className="sub">
-            Paste a GitHub link or scan a folder. Faultline maps what depends on what and answers one question:
+            Paste a GitHub link or scan a folder. Faultgraph maps what depends on what and answers one question:
             what can break if I change this?
           </p>
         </Reveal>
         <Reveal delay={0.18}>
           <div className="ctas">
             <a className="btn" href="/app/">
-              Open Faultline
+              Open Faultgraph
             </a>
             <a className="btn ghost" href="/setup">
               Run it on your machine
@@ -105,7 +105,7 @@ function Hero() {
           <a className="shotwrap" href="/app/">
             <img
               src="/assets/app-code-map.png"
-              alt="The Faultline workbench showing the codebase map for a selected file, with affected files grouped by impact and the reason for each."
+              alt="The Faultgraph workbench showing the codebase map for a selected file, with affected files grouped by impact and the reason for each."
               loading="lazy"
             />
           </a>
@@ -119,7 +119,7 @@ const HOW = [
   {
     n: '01',
     title: 'Map every dependency.',
-    body: 'Faultline reads your JS and TS files and draws who imports whom. Nothing installed, nothing run, nothing uploaded.',
+    body: 'Faultgraph reads your JS and TS files and draws who imports whom. Nothing installed, nothing run, nothing uploaded.',
   },
   {
     n: '02',
@@ -207,7 +207,7 @@ const WAYS = [
     title: 'Scan a folder on your machine',
     tag: 'Available',
     body: 'One command scans your project and opens the map on 127.0.0.1. Nothing is installed into your project, nothing is uploaded.',
-    code: 'npx github:cynox-66/faultline scan .',
+    code: 'npx github:cynox-66/faultgraph scan .',
     cta: ['Follow the setup', '/setup'],
   },
   {
@@ -222,7 +222,7 @@ const WAYS = [
     title: 'Use it from your AI tool',
     tag: 'Available',
     body: 'Read-only tools over MCP for service and codebase maps. Works with Claude Code, Antigravity, Codex or any MCP client.',
-    code: 'npx github:cynox-66/faultline serve',
+    code: 'npx github:cynox-66/faultgraph serve',
     cta: ['Follow the setup', '/setup'],
   },
 ];
@@ -276,7 +276,7 @@ function Maps() {
               <h3>Codebase map</h3>
               <p className="q">What can break if I change this file?</p>
               <p>
-                Paste a public GitHub link or scan a folder. Faultline reads the JS and TS imports and answers in
+                Paste a public GitHub link or scan a folder. Faultgraph reads the JS and TS imports and answers in
                 three buckets: will break, check these, not affected — each with a one-line why.
               </p>
               <p>
@@ -355,7 +355,7 @@ function Cta() {
           <p>Free while it is built in the open. No account, no cookies, no analytics.</p>
           <div className="ctas">
             <a className="btn" href="/app/">
-              Open Faultline
+              Open Faultgraph
             </a>
             <a className="btn ghost" href="/setup">
               Run it on your machine
@@ -371,13 +371,13 @@ function Footer() {
   return (
     <footer className="footer">
       <div className="wrap">
-        <span>faultline. Read-only: it never executes scanned code, never runs npm install on it, and does not predict outages.</span>
+        <span>faultgraph. Read-only: it never executes scanned code, never runs npm install on it, and does not predict outages.</span>
         <nav aria-label="Footer">
           <a href="/">Home</a>
           <a href="/docs">Docs</a>
-          <a href="https://github.com/cynox-66/faultline">GitHub</a>
-          <a href="https://github.com/cynox-66/faultline/blob/main/PRIVACY.md">Privacy</a>
-          <a href="https://github.com/cynox-66/faultline/blob/main/SECURITY.md">Security</a>
+          <a href="https://github.com/cynox-66/faultgraph">GitHub</a>
+          <a href="https://github.com/cynox-66/faultgraph/blob/main/PRIVACY.md">Privacy</a>
+          <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">Security</a>
         </nav>
       </div>
     </footer>

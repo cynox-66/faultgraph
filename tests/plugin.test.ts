@@ -7,31 +7,31 @@ import { spawn } from 'node:child_process';
 import crypto from 'node:crypto';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const plug = path.join(repoRoot, 'plugins', 'faultline');
+const plug = path.join(repoRoot, 'plugins', 'faultgraph');
 const readJson = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-describe('prebuilt plugin bundle (plugins/faultline)', () => {
+describe('prebuilt plugin bundle (plugins/faultgraph)', () => {
   it('has valid manifests and matching versions', () => {
     const ag = readJson(path.join(plug, 'plugin.json'));
     const cl = readJson(path.join(plug, '.claude-plugin', 'plugin.json'));
     const mk = readJson(path.join(repoRoot, '.claude-plugin', 'marketplace.json'));
-    assert.equal(ag.name, 'faultline');
-    assert.equal(cl.name, 'faultline');
+    assert.equal(ag.name, 'faultgraph');
+    assert.equal(cl.name, 'faultgraph');
     assert.equal(ag.version, cl.version);
-    assert.equal(mk.plugins[0].source, './plugins/faultline');
+    assert.equal(mk.plugins[0].source, './plugins/faultgraph');
     assert.ok(fs.existsSync(path.join(plug, ag.logo)));
     for (const f of ['mcp_config.json', 'claude-mcp.json']) {
       const cfg = readJson(path.join(plug, f));
-      assert.equal(cfg.mcpServers.faultline.command, 'node');
-      assert.match(cfg.mcpServers.faultline.args[0], /\/dist\/src\/m4\/cli\.mjs$/);
+      assert.equal(cfg.mcpServers.faultgraph.command, 'node');
+      assert.match(cfg.mcpServers.faultgraph.args[0], /\/dist\/src\/m4\/cli\.mjs$/);
     }
   });
 
   it('ships the skill with the same text for Antigravity/Claude and Codex', () => {
-    const a = fs.readFileSync(path.join(plug, 'skills', 'faultline', 'SKILL.md'), 'utf8');
-    const b = fs.readFileSync(path.join(repoRoot, '.agents', 'skills', 'faultline', 'SKILL.md'), 'utf8');
+    const a = fs.readFileSync(path.join(plug, 'skills', 'faultgraph', 'SKILL.md'), 'utf8');
+    const b = fs.readFileSync(path.join(repoRoot, '.agents', 'skills', 'faultgraph', 'SKILL.md'), 'utf8');
     assert.equal(a, b);
-    assert.match(a, /^---\nname: faultline\ndescription: /);
+    assert.match(a, /^---\nname: faultgraph\ndescription: /);
     assert.match(a, /Never say a change is safe/);
   });
 
@@ -55,8 +55,8 @@ describe('prebuilt plugin bundle (plugins/faultline)', () => {
     const cli = path.join(plug, 'dist', 'src', 'm4', 'cli.mjs');
     if (!fs.existsSync(cli)) return t.skip('run npm run build:plugin first');
     const tmp = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR ?? '/tmp'), 'fl-plugin-'));
-    fs.cpSync(plug, path.join(tmp, 'faultline'), { recursive: true });
-    const child = spawn(process.execPath, [path.join(tmp, 'faultline', 'dist', 'src', 'm4', 'cli.mjs')], {
+    fs.cpSync(plug, path.join(tmp, 'faultgraph'), { recursive: true });
+    const child = spawn(process.execPath, [path.join(tmp, 'faultgraph', 'dist', 'src', 'm4', 'cli.mjs')], {
       stdio: ['pipe', 'pipe', 'pipe'],
       cwd: tmp,
       env: { PATH: process.env.PATH ?? '' },

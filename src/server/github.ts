@@ -488,7 +488,7 @@ export async function fetchGitHubArchive(
       const res = await transport({
         url: currentUrl,
         headers: {
-          'User-Agent': 'Faultline-CodeMap/0.1',
+          'User-Agent': 'Faultgraph-CodeMap/0.1',
           Accept: 'application/zip, application/octet-stream',
           'Accept-Encoding': 'identity',
         },

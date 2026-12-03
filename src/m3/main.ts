@@ -214,7 +214,7 @@ const helpLimitsBtn = el(
 
 const header = el('header', { className: 'app-header' }, [
   el('div', { className: 'brand-group' }, [
-    el('h1', { className: 'brand-title' }, ['Faultline']),
+    el('h1', { className: 'brand-title' }, ['Faultgraph']),
     el('span', { className: 'brand-subtitle' }, [
       'Read-only change planning workspace',
     ]),

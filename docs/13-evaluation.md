@@ -53,7 +53,7 @@ All PR 2 numbers below were measured directly on branch `dev/faultline-code-map`
 - **Import-graph boundary (`T24` / Gate G10)**: Scanning `src/` confirmed `11` `src/m3/` files have `0` transitive edges to `src/code/scan.ts`, `extract.ts`, `fs.ts`, `cli.ts`, `typescript`, or any `node:` module.
 - **`scripts/measure-scan.mjs` timings (Node `v20.20.2`)**:
   - `fixtures/code/sample-project` (`cg-4b8fc913c1b7`): `15` files, `30` edges (`5` type-only, `1` dynamic), `4` unresolved, `truncated=false`, `21.6 ms`, `heap_used=20.4 MB`.
-  - `.` (this repository, `faultline`): `74` files, `206` edges (`50` type-only, `1` dynamic), `19` unresolved, `truncated=false`, `152.7 ms`, `heap_used=34.38 MB`.
+  - `.` (this repository, `faultgraph`): `74` files, `206` edges (`50` type-only, `1` dynamic), `19` unresolved, `truncated=false`, `152.7 ms`, `heap_used=34.38 MB`.
 - **Iterative Tarjan stress test (`T21`)**: `50,000`-file linear chain and `5,000`-file single cycle completed without stack overflow in `260.6 ms` combined.
 
 ### PR 2 test families and what each does NOT prove

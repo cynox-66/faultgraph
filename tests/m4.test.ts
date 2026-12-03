@@ -246,7 +246,7 @@ describe('M4 hardened read-only MCP server (T9, T11, T12)', () => {
       const bytes = Buffer.byteLength(htmlText, 'utf8');
       assert.ok(bytes > 100 * 1024, `Expected real bundle >100 kB, got ${bytes}`);
       assert.ok(bytes < MAX_VIEW_HTML_BYTES, `Expected bundle <10 MiB, got ${bytes}`);
-      assert.ok(htmlText.includes('Faultline'), 'Expected Faultline app title');
+      assert.ok(htmlText.includes('Faultgraph'), 'Expected Faultline app title');
       assert.notEqual(htmlText, FALLBACK_PANEL_HTML);
     } finally {
       await Promise.all([client.close(), server.close()]);

@@ -22,7 +22,7 @@ import type {
 
 export const MAX_TOOL_RESULT_BYTES = 1024 * 1024; // 1 MiB (Test T12)
 export const MAX_VIEW_HTML_BYTES = 10 * 1024 * 1024; // 10 MiB (Test T12)
-export const VIEW_RESOURCE_URI = 'ui://faultline/panel.html';
+export const VIEW_RESOURCE_URI = 'ui://faultgraph/panel.html';
 
 export interface AnalyseChangeArgs {
   change_id?: string;
@@ -348,7 +348,7 @@ export const FALLBACK_PANEL_HTML = `<!doctype html>
   </style>
 </head>
 <body>
-  <h2>Faultline</h2>
+  <h2>Faultgraph</h2>
   <p>Read-only MCP App panel placeholder. Run <code>npm run build:web</code> to generate the bundled view.</p>
   <p>Text fallback brief is available in every tool response.</p>
 </body>

@@ -326,6 +326,6 @@ describe('M3 Faultline Workbench — controller, graph model, evidence, brief & 
     const html = readFileSync(htmlPath, 'utf8');
     assert.equal(/<script[^>]+src=["']https?:\/\//i.test(html), false, 'Found external script URL');
     assert.equal(/<link[^>]+href=["']https?:\/\//i.test(html), false, 'Found external stylesheet URL');
-    assert.ok(html.includes('Faultline'), 'Standalone HTML must contain Faultline title/app');
+    assert.ok(html.includes('Faultgraph'), 'Standalone HTML must contain Faultline title/app');
   });
 });

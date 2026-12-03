@@ -3,7 +3,7 @@
 
 let ctx: AudioContext | null = null;
 let master: GainNode | null = null;
-let muted = typeof localStorage !== 'undefined' && localStorage.getItem('faultline-muted') === '1';
+let muted = typeof localStorage !== 'undefined' && localStorage.getItem('faultgraph-muted') === '1';
 let unlocked = false;
 
 function ensureCtx(): AudioContext | null {
@@ -33,7 +33,7 @@ export function isMuted(): boolean {
 export function setMuted(next: boolean): void {
   muted = next;
   try {
-    localStorage.setItem('faultline-muted', next ? '1' : '0');
+    localStorage.setItem('faultgraph-muted', next ? '1' : '0');
   } catch {
     /* ignore */
   }

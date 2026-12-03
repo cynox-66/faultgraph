@@ -1,11 +1,11 @@
 ---
-name: faultline
+name: faultgraph
 description: Use before changing a service or a code file, to see what could be affected and what to check first. Read-only maps of service dependencies and of JS/TS file imports. Use when the user asks what a change could break, who depends on something, or what to test.
 ---
 
-# Faultline
+# Faultgraph
 
-Faultline answers one question before a change: what depends on this, along which path, and how sure are we?
+Faultgraph answers one question before a change: what depends on this, along which path, and how sure are we?
 It has two separate maps. Do not mix them.
 
 ## Service map (the supplied dependency table)

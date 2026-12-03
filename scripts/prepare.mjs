@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * npm `prepare` hook: builds dist/ so `npx github:cynox-66/faultline` works
+ * npm `prepare` hook: builds dist/ so `npx github:cynox-66/faultgraph` works
  * straight from the repo. Skips the build when dist/ is already present
  * (e.g. local contributor install after `npm run build`).
  */

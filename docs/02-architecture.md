@@ -46,7 +46,7 @@ Reuse libraries for graph drawing, MCP and bundling. Build ourselves: engine, ru
 
 ## Codebase Map extension (PR 2/3)
 
-Alongside the service-map pipeline above, Faultline adds a read-only **Codebase Map** path for local JavaScript/TypeScript projects (`docs/12-code-map.md`):
+Alongside the service-map pipeline above, Faultgraph adds a read-only **Codebase Map** path for local JavaScript/TypeScript projects (`docs/12-code-map.md`):
 
 ```
 local JS/TS folder

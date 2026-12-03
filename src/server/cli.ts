@@ -85,7 +85,7 @@ async function main(): Promise<void> {
   }
 
   process.stderr.write(
-    `Faultline companion server listening on ${handle.baseUrl} (127.0.0.1 only; allowed roots: ${
+    `Faultgraph companion server listening on ${handle.baseUrl} (127.0.0.1 only; allowed roots: ${
       handle.allowedRoots.length > 0
         ? handle.allowedRoots.map((r) => r.label).join(', ')
         : 'none (local scan disabled)'

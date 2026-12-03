@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Faultline CLI: scan a JS/TS folder and open the workbench on it, locally.
+ * Faultgraph CLI: scan a JS/TS folder and open the workbench on it, locally.
  *
- *   faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]
- *   faultline serve [--port N] [--allow-root <dir>]... [--no-open]
+ *   faultgraph [scan] <dir> [--port N] [--no-open] [--out codegraph.json]
+ *   faultgraph serve [--port N] [--allow-root <dir>]... [--no-open]
  *
  * Everything runs on 127.0.0.1. Scanned code is never executed and never
  * leaves the machine.
@@ -37,11 +37,11 @@ function resolveRepoRoot(): string {
 
 function printUsage(): void {
   console.error(
-    'Faultline — read-only change-risk maps, on your machine.\n' +
+    'Faultgraph — read-only change-risk maps, on your machine.\n' +
       '\n' +
       'Usage:\n' +
-      '  faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]\n' +
-      '  faultline serve [--port N] [--allow-root <dir>]... [--no-open]\n' +
+      '  faultgraph [scan] <dir> [--port N] [--no-open] [--out codegraph.json]\n' +
+      '  faultgraph serve [--port N] [--allow-root <dir>]... [--no-open]\n' +
       '\n' +
       'scan: statically maps the JS/TS imports under <dir> (code is never executed),\n' +
       '  writes codegraph.json, starts the local workbench and opens it.\n' +
@@ -184,7 +184,7 @@ async function main(): Promise<void> {
     process.exit(2);
   }
 
-  console.error(`Faultline workbench on ${handle.baseUrl} (127.0.0.1 only; nothing is uploaded).`);
+  console.error(`Faultgraph workbench on ${handle.baseUrl} (127.0.0.1 only; nothing is uploaded).`);
   if (!noOpen) openBrowser(handle.baseUrl);
 }
 

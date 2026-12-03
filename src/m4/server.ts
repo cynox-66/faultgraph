@@ -33,7 +33,7 @@ const WhatIfAssumptionSchema = z.enum([
 ]);
 
 /**
- * Create the read-only Faultline MCP server with three tools:
+ * Create the read-only Faultgraph MCP server with three tools:
  * - `analyse_change`
  * - `get_service_path`
  * - `what_if_edge`
@@ -45,12 +45,12 @@ export function createBeforeItBreaksServer(
   const repoRoot = options.repoRoot ?? resolveDefaultRepoRoot();
 
   const server = new McpServer({
-    name: 'faultline',
+    name: 'faultgraph',
     version: '0.1.0',
   });
 
   server.registerResource(
-    'faultline-panel',
+    'faultgraph-panel',
     VIEW_RESOURCE_URI,
     {
       title: 'Before It Breaks Panel',

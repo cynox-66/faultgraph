@@ -549,7 +549,7 @@ export function exportPairs(
         snapshot_id: meta.snapshot_id || snapshot.snapshot_id,
         map_label: meta.map_label,
         rules: meta.rules,
-        generated_by: 'Faultline',
+        generated_by: 'Faultgraph',
         format_note: BATCH_FORMAT_NOTE,
       },
       rows: results.map((r) => {
