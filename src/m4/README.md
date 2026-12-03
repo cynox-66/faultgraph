@@ -36,7 +36,7 @@ All diagnostics go to `stderr`; `stdout` is reserved strictly for MCP JSON-RPC p
 5. `code_reach` — returns `imported_by` (change reach, default) or `imports` for one `file` in a scanned `graph_id` (`depth` 1..6, `include_type_only`), flagging staleness if scanned files changed.
 6. `code_overview` — returns coverage summary, cycles, top hubs (`top` 1..25), and unresolved counts by class for a scanned `graph_id`.
 
-## Panel resource (`ui://before-it-breaks/panel.html`)
+## Panel resource (`ui://faultline/panel.html`)
 
 - Serves `<repoRoot>/dist/web/index.html` (or `PS04_VIEW_HTML`) with MIME type `text/html;profile=mcp-app`.
 - Only the service-map tools advertise `_meta.ui.resourceUri`; the codebase-map tools are not paired with the panel resource. No host panel bridge is implemented.
@@ -48,7 +48,7 @@ Illustrative example using placeholders for absolute paths (keeps existing comma
 ```json
 {
   "mcpServers": {
-    "before-it-breaks": {
+    "faultline": {
       "command": "<ABS_PATH_TO_NODE>",
       "args": ["<ABS_PATH_TO_REPO>/dist/src/m4/cli.js"],
       "env": {

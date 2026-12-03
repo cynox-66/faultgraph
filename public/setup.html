@@ -1,6 +1,12 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Set up Faultline in your AI coding tool</title><meta name="description" content="Add Faultline's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
+<meta property="og:title" content="Set up Faultline in your AI coding tool">
+<meta property="og:description" content="Add Faultline's read-only MCP server to Claude Code, Antigravity, Codex or any MCP-compatible tool.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faultlinehq.vercel.app/setup">
+<meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="/site.css"></head><body class="setup-page">
 <a class="sr" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -45,8 +51,8 @@ node faultline/plugins/faultline/dist/src/m4/cli.mjs</pre><button type="button">
 <p>One command scans a JS/TS folder and opens the workbench on 127.0.0.1. It writes a <code class="i">codegraph.json</code> next to your project and never uploads anything:</p>
 <div class="code"><pre>npx github:cynox-66/faultline scan .</pre><button type="button">Copy</button></div>
 <p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> or snapshot in your browser:</p>
-<div class="code"><pre>curl -LO https://github.com/cynox-66/faultline/releases/download/v0.2.0/faultline-offline.html
-curl -LO https://github.com/cynox-66/faultline/releases/download/v0.2.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
+<div class="code"><pre>curl -LO https://github.com/cynox-66/faultline/releases/download/v1.0.0/faultline-offline.html
+curl -LO https://github.com/cynox-66/faultline/releases/download/v1.0.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
 <p class="hint">The offline HTML is the same workbench as <a href="/app/">/app/</a>, fully self-contained. The standalone <code class="i">.mjs</code> needs only Node.js 20.19+ (or 22.12+): <code class="i">node faultline-standalone.mjs scan .</code></p>
 </section>
 

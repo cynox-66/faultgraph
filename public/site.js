@@ -327,22 +327,6 @@
   for (var j = 0; j < els.length; j++) { io.observe(els[j]); }
 })();
 
-/* Waitlist form: /pricing only. Posts to /api/waitlist; falls back to mailto when the
-   waitlist endpoint is not switched on, so the page never pretends a signup was saved. */
-(function(){
-  var box=document.getElementById('waitlist'); if(!box) return;
-  var input=document.getElementById('wl-email'), hint=box.querySelector('.hint'), btn=document.getElementById('wl-button');
-  if(!input||!hint||!btn) return;
-  btn.addEventListener('click',function(){
-    var email=input.value.trim();
-    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){hint.className='hint err';hint.textContent='Enter a valid email address.';return;}
-    btn.disabled=true; hint.className='hint'; hint.textContent='Saving...';
-    fetch('/api/waitlist',{method:'POST',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({email:email})})
-      .then(function(r){ if(!r.ok) throw 0; hint.className='hint ok'; hint.textContent='Saved. We will only email you if a paid tier launches.'; })
-      .catch(function(){ btn.disabled=false; hint.className='hint err'; hint.innerHTML='Could not save right now. Email us instead: <a href="mailto:devj2311@gmail.com?subject=Faultline%20waitlist">devj2311@gmail.com</a>'; });
-  });
-})();
-
 /* Mobile nav toggle: shows/hides the header link panel under 700px. */
 (function(){
   var t=document.querySelector('.nav-toggle'),h=document.querySelector('header.top');

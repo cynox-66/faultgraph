@@ -28,7 +28,7 @@ For each Uncertain edge in the affected neighbourhood, re-run the whole engine t
 - A second implementation that enumerates every simple path agreed with the engine on all 36 changes under both label orders (72 runs).
 - Shuffling the dependency rows 20 times never changed the output. A synthetic cycle with a self-loop ended. Confirming an Uncertain edge never lowered a label.
 - 22 of 36 practice changes have no downstream under Schema = Data. 4 changes (CH009, CH011, CH013, CH027) depend on label order.
-- These checks show the code matches our reading of the rules. They are **not** a correctness oracle: the jury key is hidden. Hand-checking by a person (see tasks/sakshi.md) is the independent test we have.
+- These checks show the code matches our reading of the rules. They are **not** a correctness oracle: there is no public answer key. Hand-checking by a person is the independent test we have.
 
 ## Worked example: CH009
 Change: Event incompatible on S006 identity-queue (Team A), Emergency. S006's outgoing edges: L002 (Data), L008 (Event, Soft, Confirmed), L011 (Data), L013 (Data). Only L008 passes the first hop, so every result is capped at Degraded. Result: 20 affected, 15 Degraded, 5 Uncertain (S018, S052, S057, S058, S059). Under the other label order all 20 are Degraded. Verify-first: L097 scores 4 (confirming it moves S052, S058, S059 to Degraded); L030 scores 1; L101 scores 1. Full data: `fixtures/ch009.result.json`; the brief: `fixtures/ch009.brief.txt`.

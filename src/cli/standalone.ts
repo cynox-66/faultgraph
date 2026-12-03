@@ -2,8 +2,8 @@
 /**
  * Faultline CLI: scan a JS/TS folder and open the workbench on it, locally.
  *
- *   team-spd-faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]
- *   team-spd-faultline serve [--port N] [--allow-root <dir>]... [--no-open]
+ *   faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]
+ *   faultline serve [--port N] [--allow-root <dir>]... [--no-open]
  *
  * Everything runs on 127.0.0.1. Scanned code is never executed and never
  * leaves the machine.
@@ -40,8 +40,8 @@ function printUsage(): void {
     'Faultline — read-only change-risk maps, on your machine.\n' +
       '\n' +
       'Usage:\n' +
-      '  team-spd-faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]\n' +
-      '  team-spd-faultline serve [--port N] [--allow-root <dir>]... [--no-open]\n' +
+      '  faultline [scan] <dir> [--port N] [--no-open] [--out codegraph.json]\n' +
+      '  faultline serve [--port N] [--allow-root <dir>]... [--no-open]\n' +
       '\n' +
       'scan: statically maps the JS/TS imports under <dir> (code is never executed),\n' +
       '  writes codegraph.json, starts the local workbench and opens it.\n' +

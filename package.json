@@ -1,8 +1,26 @@
 {
-  "name": "faultline",
+  "name": "faultline-map",
   "version": "0.1.0",
-  "private": true,
   "description": "Faultline - read-only change maps for services and codebases. See what a change can break before you make it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cynox-66/faultline.git"
+  },
+  "homepage": "https://faultlinehq.vercel.app",
+  "bugs": "https://github.com/cynox-66/faultline/issues",
+  "keywords": [
+    "dependency-graph",
+    "impact-analysis",
+    "codebase-map",
+    "mcp",
+    "static-analysis"
+  ],
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
   "type": "module",
   "engines": {
     "node": "^20.19.0 || >=22.12.0"
@@ -24,7 +42,8 @@
     "code:overview": "node dist/src/code/cli.js overview",
     "build:plugin": "node scripts/build-plugin.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
-    "prepare": "node scripts/prepare.mjs"
+    "prepare": "node scripts/prepare.mjs",
+    "prepublishOnly": "npm run build && npm run build:web"
   },
   "bin": {
     "faultline": "dist/src/cli/standalone.js"

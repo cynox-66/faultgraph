@@ -17,6 +17,8 @@ const inputs = [
   ['site/docs.html', 'docs.html'],
   ['site/site.css', 'site.css'],
   ['site/site.js', 'site.js'],
+  ['site/robots.txt', 'robots.txt'],
+  ['site/sitemap.xml', 'sitemap.xml'],
   ['dist/web/index.html', 'app/index.html'],
 ];
 

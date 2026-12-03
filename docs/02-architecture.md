@@ -29,12 +29,12 @@ result JSON  (docs/03-data-contract.md)
 Because every part talks through the result JSON, three people can work in parallel from the fixture in `fixtures/` before the real engine exists.
 
 ## Confirmed stack (confirmed by Dev on 28 Nov)
-TypeScript everywhere: one language for engine, view and MCP server, so the view can run the engine in the browser. Views are bundled into one HTML file. Graph drawing with a permissive library (Cytoscape.js or React Flow, both MIT). MCP via the official TypeScript SDK and the MCP Apps extension. All third-party libraries are listed in the README at submission (required).
+TypeScript everywhere: one language for engine, view and MCP server, so the view can run the engine in the browser. Views are bundled into one HTML file. Graph drawing with a permissive library (Cytoscape.js or React Flow, both MIT). MCP via the official TypeScript SDK and the MCP Apps extension. All third-party libraries are listed in the README.
 
 ## Surfaces and the honest caveat
 | Surface | Shows the view? | Status |
 | --- | --- | --- |
-| Standalone web page | yes | jury path, always works |
+| Standalone web page | yes | manual fallback, always works |
 | Antigravity App side panel (MCP Apps) | yes, if supported | v2.34.0 or newer; changelog says gradual rollout; plan and admin limits unverified |
 | VS Code Copilot inline | yes | per MCP Apps docs, untested by us |
 | Antigravity IDE and CLI | no, text only | brief text is the same |

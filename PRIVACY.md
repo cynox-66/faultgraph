@@ -1,6 +1,6 @@
 # Privacy notice
 
-This notice covers the hosted Faultline demo at <https://faultline-team-spd.vercel.app/> and the share links it creates. It describes what the current code does.
+This notice covers the hosted Faultline demo at <https://faultlinehq.vercel.app/> and the share links it creates. It describes what the current code does.
 
 Last updated: 2026-11-29, against the code on `main`.
 

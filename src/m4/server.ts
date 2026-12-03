@@ -45,12 +45,12 @@ export function createBeforeItBreaksServer(
   const repoRoot = options.repoRoot ?? resolveDefaultRepoRoot();
 
   const server = new McpServer({
-    name: 'team-spd-before-it-breaks',
+    name: 'faultline',
     version: '0.1.0',
   });
 
   server.registerResource(
-    'before-it-breaks-panel',
+    'faultline-panel',
     VIEW_RESOURCE_URI,
     {
       title: 'Before It Breaks Panel',

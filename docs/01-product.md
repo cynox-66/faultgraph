@@ -5,7 +5,7 @@ Understand the system around a change before you hand it to an AI.
 
 ## What it does
 1. **Import and validate** the supplied workbook once into a read-only snapshot. Bad data is reported, never guessed.
-2. **Pick a change**: one of the 36 practice changes, or type any service plus a change type (this is how the jury's unseen changes are handled).
+2. **Pick a change**: one of the 36 practice changes, or type any service plus a change type (this is how unseen changes are handled).
 3. **Show the affected services** as a map and a list, each with a label (High, Degraded, Uncertain), its hop count and its path.
 4. **Show the evidence** for one service: the edges on its path, their strength and evidence, and which edge limits the label.
 5. **Show the rules in use** (the open assumptions) and let the user flip them to see what changes.

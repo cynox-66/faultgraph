@@ -22,7 +22,7 @@ import type {
 
 export const MAX_TOOL_RESULT_BYTES = 1024 * 1024; // 1 MiB (Test T12)
 export const MAX_VIEW_HTML_BYTES = 10 * 1024 * 1024; // 10 MiB (Test T12)
-export const VIEW_RESOURCE_URI = 'ui://before-it-breaks/panel.html';
+export const VIEW_RESOURCE_URI = 'ui://faultline/panel.html';
 
 export interface AnalyseChangeArgs {
   change_id?: string;

@@ -55,4 +55,4 @@ The organizers have not specified a batch or pair-export serialization format. B
 - A change on a service that does not exist: error, never an empty result.
 - Bad data on load: a list of rows with the reason; the snapshot is not created or loaded.
 - Output for no affected services: an empty `affected` list plus the sentence "no consumers found under the current rules" (never "safe").
-- The challenge book gives no required output file format. We assume the result JSON, brief text, and batch exports above; see docs/10.
+- No required output file format is specified. We assume the result JSON, brief text, and batch exports above; see docs/10.

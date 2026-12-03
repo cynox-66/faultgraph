@@ -364,6 +364,6 @@ describe('getShare', () => {
 
 describe('normalizeRepo', () => {
   it('lowercases and trims', () => {
-    assert.equal(normalizeRepo('  Cynox-66/Team-SPD '), 'cynox-66/team-spd');
+    assert.equal(normalizeRepo('  Cynox-66/Faultline '), 'cynox-66/faultline');
   });
 });
