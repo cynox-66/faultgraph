@@ -45,7 +45,7 @@ describe('T19 Web viewer map session, Load map, provenance, offline bundle & WCA
     };
 
     const builtInSession = createBuiltInServiceSession(realSnapshot, '2026-11-28T10:00:00Z');
-    assert.match(formatMapHeaderChip(builtInSession), /^Map: Built-in practice map \| ps04-f1cad4b3c1dd \| loaded /);
+    assert.match(formatMapHeaderChip(builtInSession), /^Map: Built-in practice map \| built-in sample \| loaded /);
 
     // Uploaded map that copies the built-in snapshot_id (even with identical data or tweaked data)
     const forgedCopy: Snapshot = JSON.parse(JSON.stringify(realSnapshot));
@@ -230,24 +230,22 @@ describe('T19 Web viewer map session, Load map, provenance, offline bundle & WCA
     const vars = extractCssRootVars(css);
 
     const pairs: Array<[string, string, string]> = [
-      ['text-primary on bg-surface', vars['--text-primary'], vars['--bg-surface']],
-      ['text-primary on bg-canvas', vars['--text-primary'], vars['--bg-canvas']],
-      ['text-primary on bg-subtle', vars['--text-primary'], vars['--bg-subtle']],
-      ['text-primary on accent-soft', vars['--text-primary'], vars['--accent-soft']],
-      ['text-secondary on bg-surface', vars['--text-secondary'], vars['--bg-surface']],
-      ['text-secondary on bg-subtle', vars['--text-secondary'], vars['--bg-subtle']],
-      ['text-muted on bg-surface', vars['--text-muted'], vars['--bg-surface']],
-      ['text-muted on bg-canvas', vars['--text-muted'], vars['--bg-canvas']],
-      ['text-muted on bg-subtle', vars['--text-muted'], vars['--bg-subtle']],
+      ['text on surface-solid', vars['--text'], vars['--surface-solid']],
+      ['text on bg-canvas', vars['--text'], vars['--bg-canvas']],
+      ['text on subtle', vars['--text'], vars['--subtle']],
+      ['text2 on surface-solid', vars['--text2'], vars['--surface-solid']],
+      ['text2 on subtle', vars['--text2'], vars['--subtle']],
+      ['muted on surface-solid', vars['--muted'], vars['--surface-solid']],
+      ['muted on bg-canvas', vars['--muted'], vars['--bg-canvas']],
+      ['muted on subtle', vars['--muted'], vars['--subtle']],
       ['btn-primary on-accent on accent', vars['--on-accent'], vars['--accent']],
-      ['btn-primary on-accent on accent-hover', vars['--on-accent'], vars['--accent-hover']],
-      ['accent link on bg-surface', vars['--accent'], vars['--bg-surface']],
+      ['btn-primary on-accent on accent-hover', vars['--on-accent'], vars['--accent-h']],
+      ['accent link on surface-solid', vars['--accent'], vars['--surface-solid']],
       ['accent link on bg-canvas', vars['--accent'], vars['--bg-canvas']],
-      ['active pill on-strong on text-primary', vars['--on-strong'], vars['--text-primary']],
-      ['risk-high pill', vars['--risk-high-text'], vars['--risk-high-bg']],
-      ['risk-degraded pill', vars['--risk-degraded-text'], vars['--risk-degraded-bg']],
-      ['risk-uncertain pill', vars['--risk-uncertain-text'], vars['--risk-uncertain-bg']],
-      ['risk-root pill', vars['--risk-root-text'], vars['--risk-root-bg']],
+      ['risk-high pill', vars['--high'], vars['--surface-solid']],
+      ['risk-degraded pill', vars['--degraded'], vars['--surface-solid']],
+      ['risk-uncertain pill', vars['--uncertain'], vars['--surface-solid']],
+      ['risk-root pill', vars['--on-accent'], vars['--accent']],
     ];
 
     for (const [label, fg, bg] of pairs) {

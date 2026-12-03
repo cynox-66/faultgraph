@@ -227,12 +227,12 @@ describe('T24 Web Codebase mode model, wrong-mode guidance, import-graph boundar
     const css = fs.readFileSync(path.join(repoRoot, 'src/m3/styles.css'), 'utf8');
     const vars = extractCssRootVars(css);
     const pairs: Array<[string, string, string]> = [
-      ['code-cycle tag', vars['--code-cycle-text'], vars['--code-cycle-bg']],
-      ['code-runtime tag', vars['--code-runtime-text'], vars['--code-runtime-bg']],
-      ['code-type tag', vars['--code-type-text'], vars['--code-type-bg']],
-      ['code-test tag', vars['--code-test-text'], vars['--code-test-bg']],
-      ['code-warn banner/tag', vars['--code-warn-text'], vars['--code-warn-bg']],
-      ['code-info banner/tag', vars['--code-info-text'], vars['--code-info-bg']],
+      ['code-cycle tag', vars['--uncertain'], vars['--subtle']],
+      ['code-runtime tag', vars['--ok'], vars['--subtle']],
+      ['code-type tag', vars['--info'], vars['--subtle']],
+      ['code-test tag', vars['--muted'], vars['--subtle']],
+      ['code-warn banner/tag', vars['--degraded'], vars['--subtle']],
+      ['code-info banner/tag', vars['--info'], vars['--subtle']],
     ];
     for (const [label, fg, bg] of pairs) {
       assert.ok(fg && bg, `Missing CSS var for ${label}`);
