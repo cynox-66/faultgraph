@@ -244,7 +244,8 @@ export function formatMapHeaderChip(
       : `Scanned ${formatTime(session.graph.scanned_at)}`;
     return `Map: ${session.source.label}${refPart} | ${session.id} | ${scannedPart}`;
   }
-  return `Map: ${session.source.label} | ${session.id} | loaded ${formatTime(session.source.loadedAt)}`;
+  const idPart = session.source.origin === 'built-in' ? 'built-in sample' : session.id;
+  return `Map: ${session.source.label} | ${idPart} | loaded ${formatTime(session.source.loadedAt)}`;
 }
 
 /**

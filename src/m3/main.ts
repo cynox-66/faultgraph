@@ -364,10 +364,11 @@ const RISK_DISPLAY: Record<string, string> = {
   High: 'Will break',
   Degraded: 'Check these',
   Uncertain: 'Not sure - check',
+  NotAffected: 'Not affected',
   Root: 'Changed root',
 };
 
-function riskPill(label: 'High' | 'Degraded' | 'Uncertain' | 'Root'): HTMLElement {
+function riskPill(label: 'High' | 'Degraded' | 'Uncertain' | 'NotAffected' | 'Root'): HTMLElement {
   return el('span', { className: `risk-pill risk-pill-${label.toLowerCase()}` }, [RISK_DISPLAY[label] ?? label]);
 }
 
@@ -1229,6 +1230,10 @@ function renderOverview(state: WorkbenchState): void {
         'Not sure - check: ',
         String(res.counts.Uncertain),
       ]),
+      el('span', { className: 'count-chip' }, [
+        'Not affected: ',
+        String(componentMap.size - res.affected.length),
+      ]),
     ]),
   ]);
 }
@@ -1246,6 +1251,7 @@ function renderAffectedServices(state: WorkbenchState): void {
     { id: 'High', label: 'Will break', count: res.counts.High },
     { id: 'Degraded', label: 'Check these', count: res.counts.Degraded },
     { id: 'Uncertain', label: 'Not sure - check', count: res.counts.Uncertain },
+    { id: 'NotAffected', label: 'Not affected', count: componentMap.size - res.affected.length },
   ];
 
   const pillRow = el(
@@ -1300,6 +1306,46 @@ function renderAffectedServices(state: WorkbenchState): void {
   }
 
   const query = state.searchQuery.trim().toLowerCase();
+
+  if (state.riskFilter === 'NotAffected') {
+    const affectedIds = new Set(res.affected.map((item) => item.component_id));
+    const unaffected = [...componentMap.values()].filter(
+      (comp) =>
+        !affectedIds.has(comp.component_id) &&
+        (!query ||
+          comp.component_id.toLowerCase().includes(query) ||
+          comp.name.toLowerCase().includes(query))
+    );
+    if (unaffected.length === 0) {
+      clearAndAppend(servicesListSlot, [
+        el('div', {}, [
+          el('strong', {}, ['Every service is reachable from this change under the active rules.']),
+          el('p', {}, ['Nothing is in the Not affected bucket for this change.']),
+        ]),
+      ]);
+      return;
+    }
+    const ulSafe = el('ul', { className: 'service-list' });
+    for (const comp of unaffected) {
+      const row = el('div', { className: 'service-row-btn row-notaffected' }, [
+        el('div', { className: 'service-row-top' }, [
+          el('span', { className: 'service-name-group' }, [
+            el('span', { className: 'service-id' }, [comp.component_id]),
+            el('span', { className: 'service-name' }, [comp.name]),
+          ]),
+          riskPill('NotAffected'),
+        ]),
+        el('div', { className: 'service-row-meta tabular' }, [
+          el('span', {}, ['Not affected']),
+          el('span', { className: 'mono' }, ['No dependency path from the changed root under the active rules.']),
+        ]),
+      ]);
+      ulSafe.appendChild(el('li', {}, [row]));
+    }
+    clearAndAppend(servicesListSlot, [ulSafe]);
+    return;
+  }
+
   const filtered = res.affected.filter((item) => {
     if (state.riskFilter !== 'All' && item.label !== state.riskFilter) return false;
     if (!query) return true;

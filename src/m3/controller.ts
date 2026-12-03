@@ -19,7 +19,7 @@ import { buildGraphModel, type GraphModel } from './graphModel.js';
 import { buildServiceEvidence, type ServiceEvidenceView } from './evidenceText.js';
 
 export type SelectorMode = 'practice' | 'custom';
-export type RiskFilter = 'All' | RiskLabel;
+export type RiskFilter = 'All' | RiskLabel | 'NotAffected';
 
 export interface WorkbenchState {
   mode: SelectorMode;
