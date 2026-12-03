@@ -137,7 +137,7 @@ const dropOverlay = el('div', {
 }, ['Drop one .json snapshot file to load it in your browser']);
 
 // Session-scoped runtime state (replaced atomically by mountWorkbench).
-let activeMode: MapKind = 'service';
+let activeMode: MapKind = 'code';
 let activeSession: ServiceMapSession = createBuiltInServiceSession(BUILT_IN_SNAPSHOT);
 let pendingSwitchBanner: OfferMapSwitchState | null = null;
 let controller!: WorkbenchController;
