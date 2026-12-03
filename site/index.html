@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Faultline: see what a change can break before you make it</title><meta name="description" content="Read-only change-risk maps for service dependencies and JS/TS codebases.">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/site.css"></head><body class="landing">
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="#d5ff40" stroke-width="2" aria-hidden="true"><circle cx="5" cy="6" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M7 7l4 10M17 7l-4 10M7.5 6h9"/></svg>Faultline</a>
+<nav aria-label="Main"><a href="/#use" aria-current="page">Ways to use</a><a href="/#maps">Two maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultline</a></nav>
+</div></header><main id="main">
+<div class="hero-scroll" id="hero-scroll"><div class="hero hero-stage" id="hero-stage"><canvas id="scene" class="scene" role="img" aria-label="Interactive 3D field of glass cubes. As you scroll, the cubes converge on one changed node, then light up everything that depends on it. Drag to rotate."></canvas><div class="siderail" aria-hidden="true"><span class="sr-label">Read-only change-risk maps</span><span class="sr-dots"><i class="on"></i><i></i><i></i><i></i></span><span class="sr-pct">0%</span></div>
+<div class="scene-layer" id="scene-layer-0" style="opacity:1"><div class="wrap"><div class="sc-text">
+<p class="eyebrow">Read-only change-risk maps</p>
+<h1>See what a change can break,<br><em>before you make it.</em></h1>
+<p class="lead">Faultline turns a dependency table or a JavaScript/TypeScript repo into a map you can click through. Pick a thing you plan to change and see who depends on it, and by which path.</p>
+<div class="btns"><a class="btn" href="/app/">Open Faultline</a><a class="btn alt" href="/setup">Set up your AI tool</a></div>
+<p class="fine">Runs in your browser. Read-only. Your uploaded files stay on your machine.</p>
+<ul class="art-legend" aria-hidden="true"><li><i class="k-high"></i>High</li><li><i class="k-warn"></i>Degraded</li><li><i class="k-unc"></i>Uncertain</li></ul>
+</div></div></div>
+<div class="scene-layer" id="scene-layer-1"><div class="wrap"><div class="sc-text">
+<p class="eyebrow">How it reads</p>
+<h2 class="sc-h">Mark the change.</h2>
+<p class="lead">Pick the service or file you plan to touch. Faultline walks every path that depends on it, backwards through the map.</p>
+</div></div></div>
+<div class="scene-layer" id="scene-layer-2"><div class="wrap"><div class="sc-text">
+<p class="eyebrow">How it answers</p>
+<h2 class="sc-h">See the <em>blast radius.</em></h2>
+<p class="lead">Everything affected lights up: High, Degraded or Uncertain, each with the evidence behind it. It never runs your code, and it never calls anything safe.</p>
+</div></div></div>
+<div class="scene-layer" id="scene-layer-3"><div class="wrap"><div class="sc-text sc-center">
+<h2 class="sc-h">Run it <em>on your machine.</em></h2>
+<p class="lead">No account. No upload. The map builds in your browser and your files stay on your device.</p>
+<div class="btns center"><a class="btn" href="/app/">Try the PS-04 map</a><a class="btn alt" href="/docs">Read the docs</a></div>
+</div></div></div>
+<span class="scrolldown" aria-hidden="true">Scroll</span></div></div>
+
+<section id="use"><div class="wrap">
+<p class="eyebrow">Ways to use</p>
+<h2 class="h-big">Pick your <em>way in.</em></h2>
+<div class="ways">
+<div class="way"><span class="num">01</span><div><h3>Browser workbench <span class="tag ok">Available</span></h3><p>Open the app and explore the built-in PS-04 service map or a sample codebase, or load your own snapshot or <code class="i">codegraph.json</code> file.</p><p>Files you load are checked in your browser and are not uploaded.</p></div><a class="btn small" href="/app/">Open the workbench</a></div>
+<div class="way"><span class="num">02</span><div><h3>Scan a public GitHub repo <span class="tag warn" id="hosted-tag">Checking</span></h3><p>In the workbench, open the <strong>Codebase map</strong> tab and paste a public github.com URL to get a code map of its JS/TS files.</p><p id="hosted-status" class="status" role="status">Checking whether hosted scanning is switched on.</p></div><a class="btn small alt" href="/app/">Open the workbench</a></div>
+<div class="way"><span class="num">03</span><div><h3>Scan a folder on your machine <span class="tag ok">Available</span></h3><p>Run the local companion server. It binds to 127.0.0.1 and reads only folders you allow with <code class="i">--allow-root</code>. A website cannot do this for you, so your code never leaves your machine.</p><div class="code"><pre>npm run serve -- --allow-root .</pre><button type="button">Copy</button></div></div></div>
+<div class="way"><span class="num">04</span><div><h3>Use it from your AI tool <span class="tag ok">Available</span></h3><p>Six read-only tools over MCP: three for the service map, three for a codebase scan. Works with Claude Code, Antigravity, Codex or any MCP client.</p></div><a class="btn small alt" href="/setup">Follow the setup</a></div>
+</div></div></section>
+
+<section id="maps"><div class="wrap">
+<p class="eyebrow">Two maps</p>
+<h2 class="h-big">Two maps, <em>two different questions.</em></h2>
+<div class="grid">
+<div class="card"><h3>Service map</h3><p class="maptag">What breaks when this service changes?</p><p>Uses the supplied PS-04 table: 60 services, 107 dependencies. Pick a change and see which services sit downstream, labelled <strong>High</strong>, <strong>Degraded</strong> or <strong>Uncertain</strong>, with the strongest path and the weakest link.</p><p>Labels show simulated risk exposure under stated rules. They are not outage predictions, and an empty result does not mean safe.</p></div>
+<div class="card"><h3>Codebase map</h3><p class="maptag">What breaks when this file changes?</p><p>Reads JS and TS files and draws who imports whom. Pick a file and see everything that would be touched by changing it, walking the imports backwards.</p><p>It is a static import graph. It does not follow dynamic imports, bundler aliases or other languages, and says so in the coverage summary.</p></div>
+</div></div></section>
+
+<section><div class="wrap">
+<p class="eyebrow">Honest limits</p>
+<h2 class="h-big">What it will <em>and will not</em> do.</h2>
+<div class="dodont">
+<div class="dd does"><h3>Does</h3><ul>
+<li>Read files and build a map in memory</li>
+<li>Show every edge and the evidence behind it</li>
+<li>Work offline as a single HTML file</li>
+<li>Scan public GitHub repos when hosted scanning is on</li>
+</ul></div>
+<div class="dd doesnt"><h3>Does not</h3><ul>
+<li>Run, install or build the code it scans</li>
+<li>Predict real outages or claim something is safe</li>
+<li>Send your uploaded files anywhere</li>
+<li>Scan private repos or read folders from a website</li>
+</ul></div>
+</div></div></section>
+
+<section id="see"><div class="wrap">
+<p class="eyebrow">Proof</p>
+<h2 class="h-big">See it <em>working.</em></h2>
+<p class="sub">The live workbench with the built-in PS-04 practice map: a proposed change to one service, its 20 affected services labelled by risk, and the evidence behind each label.</p>
+<a href="/app/" class="shotwrap"><img class="shot" src="/assets/app-service-map.png" alt="The Faultline workbench showing the dependency map for a change to service S006, with 20 affected services labelled Degraded or Uncertain, an evidence inspector, and what-if controls." loading="lazy"></a>
+<p class="fine">Real screenshot of the live app, not a mockup.</p>
+<div class="card" id="share-card"><span class="tag warn" id="share-tag">Checking</span><h3>Shareable scan results</h3><p>After a hosted scan of a public repo, you can get a link that reopens the result without rescanning. Local files are never saved or shared.</p><p id="share-status" class="status" role="status">Checking whether share links are switched on.</p></div>
+</div></section>
+</main><footer><div class="wrap">
+<p><strong>Faultline</strong> by Team SPD. Built for Innovedam 2026, problem statement PS-04 "Before It Breaks"; now maintained in the open.</p>
+<p><a href="/pricing">Pricing</a> · <a href="/docs">Docs</a> · <a href="https://github.com/cynox-66/Team-SPD">GitHub</a> · <a href="https://www.npmjs.com/package/team-spd-faultline">npm</a> · <a href="https://github.com/cynox-66/Team-SPD/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/cynox-66/Team-SPD/blob/main/SECURITY.md">Security</a></p>
+<p>Read-only. Faultline never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+<p>No cookies, no analytics, no external scripts or fonts on this site.</p>
+</div></footer><script src="/site.js"></script></body></html>

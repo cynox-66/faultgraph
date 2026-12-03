@@ -289,9 +289,9 @@ void main() {
 
   /* Legibility floor: keep every glyph pixel at least ~60% of the tint so
      dark metallic bands never sink to near-black against a dark page. */
-  r = max(r, u_colorTint.r * 0.6);
-  g = max(g, u_colorTint.g * 0.6);
-  b = max(b, u_colorTint.b * 0.6);
+  r = max(r, u_colorTint.r * 0.78);
+  g = max(g, u_colorTint.g * 0.78);
+  b = max(b, u_colorTint.b * 0.78);
 
   float pour = u_reveal * 1.25 - 0.1;
   opacity *= smoothstep(1.0 - pour, 1.15 - pour, depth) * smoothstep(0.0, 0.25, u_reveal);
@@ -397,6 +397,7 @@ const drawTextSource = async (
   canvas.height = Math.ceil(ascent + descent + pad * 2);
   const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
   ctx.font = font;
+  try { (ctx as CanvasRenderingContext2D & { fontVariationSettings?: string }).fontVariationSettings = "'opsz' 96"; } catch {}
   ctx.fillStyle = '#000';
   ctx.textBaseline = 'alphabetic';
   ctx.fillText(text, pad + left, pad + ascent);

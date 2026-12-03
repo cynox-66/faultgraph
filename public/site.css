@@ -202,6 +202,19 @@ body.setup-page{color:var(--setup-text)}
 @media(min-width:1024px){.setup-progress{top:82px}.setup-progress::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px;background:var(--bg)}}
 @media(max-width:600px){header.top nav{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-right:24px}header.top nav a{min-height:44px;display:inline-flex;align-items:center}}
 
+/* Mobile header: brand + CTA + menu toggle; links live in a dropdown panel */
+.nav-toggle{display:none}
+.nav-cta-out{display:none}
+@media(max-width:700px){
+  header.top{position:relative}
+  header.top .wrap{flex-wrap:nowrap;align-items:center;gap:8px}
+  .nav-cta-out{display:inline-flex;margin-left:auto}
+  .nav-toggle{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 12px;background:transparent;color:var(--text);border:1px solid var(--strong);border-radius:999px;font:600 13.5px var(--font);cursor:pointer}
+  header.top nav{display:none;position:absolute;top:calc(100% + 6px);left:10px;right:10px;flex-direction:column;align-items:stretch;gap:2px;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px;z-index:60;-webkit-mask-image:none;mask-image:none;overflow:visible}
+  header.top.nav-open nav{display:flex}
+  header.top nav a{justify-content:center}
+}
+
 /* Header legibility: opaque enough that scrolled content never shows through. */
 header.top{background:rgba(16,16,16,.96)}
 @media(min-width:601px) and (max-width:1087px){header.top{margin:12px 12px}}

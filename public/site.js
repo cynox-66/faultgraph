@@ -342,3 +342,13 @@
       .catch(function(){ btn.disabled=false; hint.className='hint err'; hint.innerHTML='Could not save right now. Email us instead: <a href="mailto:devj2311@gmail.com?subject=Faultline%20waitlist">devj2311@gmail.com</a>'; });
   });
 })();
+
+/* Mobile nav toggle: shows/hides the header link panel under 700px. */
+(function(){
+  var t=document.querySelector('.nav-toggle'),h=document.querySelector('header.top');
+  if(!t||!h)return;
+  t.addEventListener('click',function(){
+    var open=h.classList.toggle('nav-open');
+    t.setAttribute('aria-expanded',open?'true':'false');
+  });
+})();
