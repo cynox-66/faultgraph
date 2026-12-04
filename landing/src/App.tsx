@@ -547,7 +547,7 @@ export default function App() {
           <div className="wrap hero-in">
             <p className="hero-kicker"><span className="hero-pill">Open-source code intelligence</span></p>
             <Logotype />
-            <p className="hero-line">Every change has a blast radius. See yours.</p>
+            <p className="hero-line">Every change has a <em>blast radius</em>. See yours.</p>
             <div className="hero-cta">
               <a className="btn" href="/app/">Open the workbench</a>
               <a className="btn-text" href="https://github.com/cynox-66/faultgraph" target="_blank" rel="noreferrer">Star on GitHub</a>
@@ -578,7 +578,7 @@ export default function App() {
           <div className="statement-panel glass reveal" data-tilt>
             <p className="big">
               Faultgraph reads your codebase and shows what a change will break,
-              what needs a look, and what is provably safe. Before review.
+              what needs a look, and what is <em>provably safe</em>. Before review.
               Before the agent touches it.
             </p>
           </div>
@@ -590,6 +590,7 @@ export default function App() {
           <div className="story-rows">
             <div className="srow glass reveal" data-tilt>
               <span className="srow-num">01</span>
+              <span className="srow-ghost" aria-hidden="true">scan</span>
               <div className="srow-body">
                 <h3>Scan</h3>
                 <p>Point it at a GitHub repo or a local folder. It reads imports statically and flags what it cannot resolve. It never runs or uploads your code.</p>
@@ -597,6 +598,7 @@ export default function App() {
             </div>
             <div className="srow glass reveal" data-tilt>
               <span className="srow-num">02</span>
+              <span className="srow-ghost" aria-hidden="true">map</span>
               <div className="srow-body">
                 <h3>Map</h3>
                 <p>Every file, import and cycle in one picture. Focus a file and the graph shows what reaches it and what it reaches.</p>
@@ -604,6 +606,7 @@ export default function App() {
             </div>
             <div className="srow glass reveal" data-tilt>
               <span className="srow-num">03</span>
+              <span className="srow-ghost" aria-hidden="true">decide</span>
               <div className="srow-body">
                 <h3>Decide</h3>
                 <p>Three buckets: <em>will break</em>, <em>check these</em>, <em>not affected</em> — each with the path and the reason behind it.</p>
