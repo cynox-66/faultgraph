@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How it works: Faultgraph</title><meta name="description" content="How Faultgraph turns a change into three buckets: will break, check these, not affected. Scan, map, judge, in three steps.">
+<meta property="og:title" content="How it works: Faultgraph">
+<meta property="og:description" content="How Faultgraph turns a change into three buckets: will break, check these, not affected.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faultlinehq.vercel.app/how-it-works">
+<meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mk-half mk-tl"><path d="M8 2h16a6 6 0 0 1 6 6v4L2 20V8a6 6 0 0 1 6-6z" fill="#ffffff"/><path class="mk-crack" d="M30 12L2 20" stroke="#10140a" stroke-width="1.6" fill="none"/></g><g class="mk-half mk-br"><path d="M30 12L2 20v4a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6V12z" fill="#6d001a"/></g></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/how-it-works" aria-current="page">How it works</a><a href="/maps">Maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><a class="btn small nav-cta-out" href="/app/">Open Faultgraph</a><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+</div></header><main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">How it works</p>
+<h1>Blast radius should not<br><em class="serif">be a guess.</em></h1>
+<p class="lead">You change a file and hope the graph is small. Reviewers skim and hope too. Agents edit blind. Faultgraph answers one question with three buckets, then shows its work.</p>
+</div></div>
+
+<section><div class="wrap">
+<ol class="steps">
+<li><h3>Scan</h3>
+<p>Point the CLI at a GitHub URL or a local checkout. It reads the code; it never installs or runs it. Unresolved references are flagged honestly instead of guessed.</p></li>
+<li><h3>Map</h3>
+<p>Faultgraph builds the dependency graph: imports, cycles, and the edges between your services. Both maps live in the workbench, free, in your browser.</p></li>
+<li><h3>Judge</h3>
+<p>Pick a file. Get the three buckets with the exact paths behind every verdict, ready for a reviewer or an agent to act on.</p></li>
+</ol>
+</div></section>
+
+<section><div class="wrap"><h2>The three buckets</h2>
+<div class="grid">
+<div class="card"><h3>Will break</h3>
+<p>Files and services on a dependency path from the change. If something fails, it fails here first. Start the review here.</p></div>
+<div class="card"><h3>Check these</h3>
+<p>Edges the graph cannot confirm. A human or an agent should look before this ships.</p></div>
+<div class="card"><h3>Not affected</h3>
+<p>Everything the graph proves is untouched, with the path reasoning attached.</p></div>
+</div>
+<p class="fine"><a href="/maps">See the two maps</a> or <a href="/app/">open the workbench</a> and try the built-in sample.</p>
+</div></section>
+</main><footer><div class="wrap">
+<p><strong>faultgraph</strong> · <a href="/">Home</a> · <a href="/docs">Docs</a> · <a href="https://github.com/cynox-66/faultgraph">GitHub</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">Security</a></p>
+<p>Read-only. Faultgraph never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+</div></footer>
+<script src="/site.js"></script></body></html>

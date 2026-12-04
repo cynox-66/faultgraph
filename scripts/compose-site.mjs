@@ -15,6 +15,8 @@ const inputs = [
   ['site/setup.html', 'setup.html'],
   ['site/pricing.html', 'pricing.html'],
   ['site/docs.html', 'docs.html'],
+  ['site/maps.html', 'maps.html'],
+  ['site/how-it-works.html', 'how-it-works.html'],
   ['site/site.css', 'site.css'],
   ['site/site.js', 'site.js'],
   ['site/robots.txt', 'robots.txt'],
