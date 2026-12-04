@@ -27,7 +27,6 @@ const NOTES_BY_PKG = new Map([
   ['zod', 'MCP tool input schema definitions'],
   ['@types/cytoscape', 'TypeScript declarations for Cytoscape'],
   ['@types/node', 'TypeScript declarations for Node.js built-ins'],
-  ['exceljs', 'Test fixture workbook generation in M1 tests'],
   ['tsx', 'TypeScript execution helper (dev)'],
   ['vite', 'Browser bundler (`engines.node: ^20.19.0 || >=22.12.0`)'],
   ['vite-plugin-singlefile', 'Inlines JS/CSS into single `dist/web/index.html`'],

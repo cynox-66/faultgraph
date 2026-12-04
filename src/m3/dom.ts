@@ -1,7 +1,7 @@
 /**
  * Safe plain-text-only DOM helpers.
  * Every string child is inserted via `document.createTextNode`, never `innerHTML`,
- * guaranteeing untrusted workbook/evidence strings render strictly as plain text (T11).
+ * guaranteeing untrusted map strings render strictly as plain text.
  */
 
 export type ChildNode = Node | string | number | null | undefined | false;

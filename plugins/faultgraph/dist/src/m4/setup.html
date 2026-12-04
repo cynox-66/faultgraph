@@ -7,11 +7,12 @@
 <meta property="og:url" content="https://faultlinehq.vercel.app/setup">
 <meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:,"><link rel="stylesheet" href="/site.css"></head><body class="setup-page">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"></head><body class="setup-page">
 <a class="sr" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
-<a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><g class="mk-half mk-tl"><path d="M8 2h16a6 6 0 0 1 6 6v4L2 20V8a6 6 0 0 1 6-6z" fill="#d9ff3f"/><path class="mk-crack" d="M30 12L2 20" stroke="#10140a" stroke-width="1.6" fill="none"/></g><g class="mk-half mk-br"><path d="M30 12L2 20v4a6 6 0 0 0 6 6h16a6 6 0 0 0 6-6V12z" fill="#24351a"/></g></svg>faultgraph</a>
-<nav aria-label="Main"><a href="/#ways">Ways to use</a><a href="/#maps">Two maps</a><a href="/setup" aria-current="page">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><a class="btn small nav-cta-out" href="/app/">Open Faultgraph</a><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+<a class="brand" href="/"><svg viewBox='0 0 64 64' aria-hidden='true'><rect x='1.5' y='1.5' width='61' height='61' rx='14' fill='#000000' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><g stroke='rgba(255,255,255,0.75)' stroke-width='2.6'><line x1='20' y1='44' x2='20' y2='20'/><line x1='20' y1='20' x2='46' y2='32'/></g><polyline points='18,46 26,36 31,41 39,29 46,34' fill='none' stroke='#c22040' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='20' cy='20' r='5.2' fill='#ffffff'/><circle cx='46' cy='32' r='5.2' fill='#ffffff'/><circle cx='20' cy='44' r='5.2' fill='#ffffff'/></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/how-it-works">How it works</a><a href="/maps">Maps</a><a href="/setup" aria-current="page">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
 </div></header><main id="main">
 <div class="wrap"><section><h1 class="h1">Set up Faultgraph in your AI coding tool</h1>
 <p class="sub">Pick your tool below and paste its commands yourself. Nothing on this site installs software or edits your files.</p>
@@ -42,7 +43,7 @@ codex mcp add faultgraph -- node "$PWD/faultgraph/plugins/faultgraph/dist/src/m4
 <p>Clone once, then run the prebuilt server as a stdio server:</p>
 <div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultgraph.git faultgraph
 node faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
-<p class="hint">Verified: all six tools exercised over a live MCP stdio session - a change analysed, a service path traced, a folder scanned, reach and overview returned, and a hypothetical edge compared. Twenty automated MCP and plugin tests also pass.</p>
+<p class="hint">Verified: all three tools exercised over a live MCP stdio session - a folder scanned, change reach returned, and a codebase overview produced. Automated MCP and plugin tests also pass.</p>
 
 <p>The plugin includes a short skill that tells the agent when to call each tool and how to word the results. A skill is only instructions. The tools come from the MCP server in the same plugin.</p>
 </section>
@@ -50,33 +51,30 @@ node faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button
 <section><h2>Scan a folder without an AI tool</h2>
 <p>One command scans a JS/TS folder and opens the workbench on 127.0.0.1. It writes a <code class="i">codegraph.json</code> next to your project and never uploads anything:</p>
 <div class="code"><pre>npx github:cynox-66/faultgraph scan .</pre><button type="button">Copy</button></div>
-<p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> or snapshot in your browser:</p>
+<p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> in your browser:</p>
 <div class="code"><pre>curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-offline.html
 curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
 <p class="hint">The offline HTML is the same workbench as <a href="/app/">/app/</a>, fully self-contained. The standalone <code class="i">.mjs</code> needs only Node.js 20.19+ (or 22.12+): <code class="i">node faultline-standalone.mjs scan .</code></p>
 </section>
 
 <section><h2>Let it scan your own folders</h2>
-<p>The plugin starts with no folder allowed. The service map tools work, but <code class="i">scan_codebase</code> refuses, and <code class="i">code_reach</code> and <code class="i">code_overview</code> need the graph id that <code class="i">scan_codebase</code> returns. To let the codebase tools read one folder, add a server entry that sets <code class="i">FAULTLINE_ALLOWED_ROOTS</code> (replace the two paths):</p>
+<p>The scan server starts with no folder allowed: <code class="i">scan_codebase</code> refuses, and <code class="i">code_reach</code> and <code class="i">code_overview</code> need the graph id that <code class="i">scan_codebase</code> returns. To let the codebase tools read one folder, add a server entry that sets <code class="i">FAULTLINE_ALLOWED_ROOTS</code> (replace the two paths):</p>
 <div class="code"><pre># Claude Code
 claude mcp add faultline-scan --scope user -e FAULTLINE_ALLOWED_ROOTS=/path/to/project -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Antigravity
 agy mcp add -e FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Codex
 codex mcp add --env FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
-<div class="note info"><p><strong>Use one entry where you can.</strong> The scan entry runs the same server as the plugin, so it already has all six tools. If you also keep the plugin installed, your host lists every tool twice (once per server). For scanning, either use only the scan entry and disable or uninstall the plugin's server, or keep the plugin for the service map and accept the duplicates.</p></div>
+<div class="note info"><p><strong>Use one entry where you can.</strong> The scan entry runs the same server as the plugin, so it already has every tool. If you also keep the plugin installed, your host lists the tools twice (once per server). For scanning, either use only the scan entry and disable or uninstall the plugin's server, or keep the plugin and accept the duplicates.</p></div>
 <p class="hint">Checked: each command writes the entry (Claude Code and Antigravity CLI with <code class="i">mcp list</code>, Codex in <code class="i">config.toml</code>), Claude Code connects to it, and the server scanned a folder through <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in the smoke test. Nothing is written to disk by Faultgraph.</p>
 </section>
 
 <section><h2>Check that it works</h2>
-<p>Ask the agent to run <code class="i">analyse_change</code> with change <code class="i">CH009</code>, or <code class="i">code_overview</code> on a folder you allowed. You should get plain text back.</p>
+<p>Ask the agent to run <code class="i">code_overview</code> on a folder you allowed. You should get plain text back.</p>
 <p>A graphical side panel inside the AI tool is not supported. Use <a href="/app/">the browser workbench</a> for the visual maps.</p>
 </section>
 
-<section><h2>The six tools</h2><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code class="i">analyse_change</code></td><td>Impact of a change on the service map</td></tr>
-<tr><td><code class="i">get_service_path</code></td><td>Strongest path and evidence for one service</td></tr>
-<tr><td><code class="i">what_if_edge</code></td><td>Compare one uncertain edge as confirmed, hard, soft or absent</td></tr>
+<section><h2>The codebase tools</h2><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code class="i">scan_codebase</code></td><td>Scan one allowed local JS/TS folder into memory</td></tr>
 <tr><td><code class="i">code_reach</code></td><td>Files that import a given file, or that it imports</td></tr>
 <tr><td><code class="i">code_overview</code></td><td>Coverage, import cycles and the most connected files</td></tr>
@@ -89,7 +87,7 @@ npm ci
 npm run build
 npm run build:web</pre><button type="button">Copy</button></div>
 <p>To rebuild the plugin bundle after changing source, run <code class="i">npm run build:plugin</code> and commit the result. <code class="i">npm test</code> fails if the committed bundle no longer matches the source.</p>
-<p>The old hand-written MCP config entry still works: run <code class="i">node dist/src/m4/cli.js</code> as a stdio server with <code class="i">PS04_SNAPSHOT_PATH</code> and <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in its environment. See the repository README for the full JSON shape.</p>
+<p>The old hand-written MCP config entry still works: run <code class="i">node dist/src/m4/cli.js</code> as a stdio server with <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in its environment. See the repository README for the full JSON shape.</p>
 </section></div>
 </main><footer><div class="wrap">
 <p><strong>faultgraph</strong>. See what a change can break before you make it.</p>

@@ -27,10 +27,6 @@ export type CodeLoadOutcome =
       truncated: boolean;
     };
 
-export interface OfferMapSwitchState {
-  incoming: MapSession;
-  message: string;
-}
 
 export interface CodeFocusNode {
   id: string;
@@ -161,7 +157,7 @@ export function parseAndValidateUploadedCodeGraph(
       return {
         ok: false,
         headline: `Wrong map type for Codebase map ("${fileName}").`,
-        lines: ['This looks like a service snapshot. Switch to Service map.'],
+        lines: ['This looks like a service snapshot, not a codegraph file.'],
         moreCount: 0,
         truncated: false,
       };
@@ -186,22 +182,6 @@ export function parseAndValidateUploadedCodeGraph(
   };
 }
 
-/**
- * Pure banner state helper for `offerMapSwitch(session)`.
- * Never silently switches; returns null if the incoming session matches the current one.
- */
-export function createOfferMapSwitchState(
-  incoming: MapSession,
-  current: MapSession
-): OfferMapSwitchState | null {
-  if (incoming.kind === current.kind && incoming.id === current.id) {
-    return null;
-  }
-  return {
-    incoming,
-    message: `${incoming.source.label} produced map ${incoming.id}; you are viewing ${current.id}.`,
-  };
-}
 
 export function filterCodeFiles(
   files: readonly CodeGraphFile[],

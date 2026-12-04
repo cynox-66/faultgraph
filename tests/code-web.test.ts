@@ -5,7 +5,6 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   createBuiltInCodeSession,
-  createBuiltInServiceSession,
   createServerCodeSession,
   formatMapHeaderChip,
   hasIncompleteScanNotice,
@@ -18,19 +17,16 @@ import { scanCodebase } from '../src/code/scan.js';
 import type { CodeGraph } from '../src/code/types.js';
 import {
   buildCodeFocusGraph,
-  createOfferMapSwitchState,
   filterCodeFiles,
   parseAndValidateUploadedCodeGraph,
 } from '../src/m3/codeGraphModel.js';
 import { contrastRatio, extractCssRootVars } from '../src/m3/contrast.js';
-import { parseAndValidateUploadedMap } from '../src/m3/mapLoader.js';
 import { formatScanAge } from '../src/m3/scanPanel.js';
 import {
   validateCapabilitiesPayload,
   validateServerScanEnvelope,
 } from '../src/m3/serverClient.js';
 import { attachServerNoticesToGraph } from '../src/server/notices.js';
-import type { Snapshot } from '../src/types.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
@@ -40,8 +36,6 @@ const sampleCodeGraphText = fs.readFileSync(
   'utf8'
 );
 const sampleCodeGraph: CodeGraph = JSON.parse(sampleCodeGraphText);
-const realSnapshotText = fs.readFileSync(path.join(repoRoot, 'snapshot.json'), 'utf8');
-const realSnapshot: Snapshot = JSON.parse(realSnapshotText);
 
 describe('T24 Web Codebase mode model, wrong-mode guidance, import-graph boundary (G10), contrast & vocabulary audit (G9)', () => {
   it('validates uploaded codegraphs, enforces 25 MiB cap before parse, and gives wrong-mode guidance in both directions', () => {
@@ -57,32 +51,6 @@ describe('T24 Web Codebase mode model, wrong-mode guidance, import-graph boundar
 
     const badJson = parseAndValidateUploadedCodeGraph('bad.json', 10, '{broken');
     assert.equal(badJson.ok, false);
-
-    // Dropping a service snapshot in Codebase mode
-    const wrongInCode = parseAndValidateUploadedCodeGraph(
-      'snapshot.json',
-      Buffer.byteLength(realSnapshotText),
-      realSnapshotText
-    );
-    assert.equal(wrongInCode.ok, false);
-    if (!wrongInCode.ok) {
-      assert.deepEqual(wrongInCode.lines, [
-        'This looks like a service snapshot. Switch to Service map.',
-      ]);
-    }
-
-    // Dropping a codegraph in Service mode
-    const wrongInService = parseAndValidateUploadedMap(
-      'sample.codegraph.json',
-      Buffer.byteLength(sampleCodeGraphText),
-      sampleCodeGraphText
-    );
-    assert.equal(wrongInService.ok, false);
-    if (!wrongInService.ok) {
-      assert.deepEqual(wrongInService.lines, [
-        'This looks like a codegraph. Switch to Codebase map.',
-      ]);
-    }
 
     // Valid sample codegraph passes
     const valid = parseAndValidateUploadedCodeGraph(
@@ -103,7 +71,7 @@ describe('T24 Web Codebase mode model, wrong-mode guidance, import-graph boundar
     assert.match(formatMapHeaderChip(builtInCode), /Scanned \(fixed sample date\)/);
   });
 
-  it('builds bounded focus graphs (150-node cap), marks cycle members, filters file lists, and creates offerMapSwitch state', () => {
+  it('builds bounded focus graphs (150-node cap), marks cycle members, and filters file lists', () => {
     const focus = buildCodeFocusGraph(sampleCodeGraph, 'src/core/config.ts', {
       depth: 2,
       includeImports: true,
@@ -145,13 +113,6 @@ describe('T24 Web Codebase mode model, wrong-mode guidance, import-graph boundar
     assert.equal(filtered.truncated, true);
     assert.equal(filtered.items.length, 50);
 
-    // offerMapSwitch state
-    const svcSession = createBuiltInServiceSession(realSnapshot);
-    const codeSession = createBuiltInCodeSession(sampleCodeGraph);
-    assert.equal(createOfferMapSwitchState(codeSession, codeSession), null);
-    const banner = createOfferMapSwitchState(codeSession, svcSession);
-    assert.ok(banner);
-    assert.match(banner.message, /produced map cg-.*you are viewing ps04-/);
   });
 
   it('Gate G10: src/m3 import graph cannot reach scanner/extractor/fs/cli/typescript/node: modules, and src/m4 + src/code never import server or network modules', async (t) => {

@@ -2,10 +2,7 @@
   "mcpServers": {
     "faultgraph": {
       "command": "node",
-      "args": ["${PLUGIN_ROOT}/dist/src/m4/cli.mjs"],
-      "env": {
-        "PS04_SNAPSHOT_PATH": "${PLUGIN_ROOT}/snapshot.json"
-      }
+      "args": ["${PLUGIN_ROOT}/dist/src/m4/cli.mjs"]
     }
   }
 }

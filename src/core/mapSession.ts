@@ -1,20 +1,10 @@
 import type { CodeGraph } from '../code/types.js';
-import type { Snapshot } from '../types.js';
-
-export type MapKind = 'service' | 'code';
 
 export interface MapSource {
   origin: 'built-in' | 'upload' | 'host' | 'server';
   label: string;
   loadedAt: string; // ISO-8601
   fileName?: string;
-}
-
-export interface ServiceMapSession {
-  kind: 'service';
-  id: string; // snapshot_id
-  source: MapSource;
-  snapshot: Snapshot;
 }
 
 export interface CodeMapSession {
@@ -24,7 +14,7 @@ export interface CodeMapSession {
   graph: CodeGraph;
 }
 
-export type MapSession = ServiceMapSession | CodeMapSession;
+export type MapSession = CodeMapSession;
 
 const SHA256_K = new Uint32Array([
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
@@ -120,44 +110,6 @@ export function sha256Hex(input: string): string {
   return out;
 }
 
-export function computeSnapshotFingerprint(snapshot: Snapshot): string {
-  return sha256Hex(JSON.stringify(snapshot));
-}
-
-export function createBuiltInServiceSession(
-  snapshot: Snapshot,
-  loadedAt = new Date().toISOString()
-): ServiceMapSession {
-  return {
-    kind: 'service',
-    id: snapshot.snapshot_id,
-    source: {
-      origin: 'built-in',
-      label: 'Built-in practice map',
-      loadedAt,
-    },
-    snapshot,
-  };
-}
-
-export function createUploadedServiceSession(
-  snapshot: Snapshot,
-  fileName: string,
-  loadedAt = new Date().toISOString()
-): ServiceMapSession {
-  return {
-    kind: 'service',
-    id: snapshot.snapshot_id,
-    source: {
-      origin: 'upload',
-      label: `Uploaded: ${fileName}`,
-      loadedAt,
-      fileName,
-    },
-    snapshot,
-  };
-}
-
 export function createBuiltInCodeSession(
   graph: CodeGraph,
   loadedAt = new Date().toISOString()
@@ -246,21 +198,6 @@ export function formatMapHeaderChip(
   }
   const idPart = session.source.origin === 'built-in' ? 'built-in sample' : session.id;
   return `Map: ${session.source.label} | ${idPart} | loaded ${formatTime(session.source.loadedAt)}`;
-}
-
-/**
- * Keeps built-in CH009 brief text byte-identical, while tagging any copied/exported
- * text for non-built-in maps with its provenance line.
- */
-export function formatExportTextWithMap(
-  text: string,
-  session: ServiceMapSession,
-  preserveBuiltInExact = true
-): string {
-  if (preserveBuiltInExact && session.source.origin === 'built-in') {
-    return text;
-  }
-  return `MAP: ${session.id} (${session.source.label})\n${text}`;
 }
 
 /**

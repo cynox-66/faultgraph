@@ -1072,8 +1072,8 @@ export class CodebaseModeView {
             'corner-radius': 14,
             width: 196,
             height: 58,
-            'background-color': '#141416',
-            'background-opacity': 0.78,
+            'background-color': '#ffffff',
+            'background-opacity': 0.96,
             label: 'data(label)',
             'text-wrap': 'wrap',
             'text-max-width': '168px',
@@ -1083,9 +1083,9 @@ export class CodebaseModeView {
             'font-size': 11,
             'font-weight': 500,
             'line-height': 1.3,
-            color: 'rgba(255,255,255,0.82)',
+            color: 'rgba(26,24,22,0.88)',
             'border-width': 1,
-            'border-color': 'rgba(255,255,255,0.14)',
+            'border-color': 'rgba(26,24,22,0.16)',
             padding: '8px',
             'transition-property': 'opacity, border-width, border-color',
             'transition-duration': transitionMs,
@@ -1094,8 +1094,8 @@ export class CodebaseModeView {
         {
           selector: 'node.role-selected',
           style: {
-            'background-color': 'rgba(109,0,26,0.42)',
-            'border-color': '#c22040',
+            'background-color': '#6d001a',
+            'border-color': '#6d001a',
             'border-width': 1.5,
             color: '#ffffff',
           },
@@ -1103,15 +1103,15 @@ export class CodebaseModeView {
         {
           selector: 'node.role-importer',
           style: {
-            'border-color': 'rgba(255,255,255,0.42)',
-            color: '#ffffff',
+            'border-color': 'rgba(26,24,22,0.45)',
+            color: '#1d1c1a',
           },
         },
         {
           selector: 'node.role-import',
           style: {
-            'border-color': 'rgba(255,255,255,0.14)',
-            color: 'rgba(255,255,255,0.6)',
+            'border-color': 'rgba(26,24,22,0.12)',
+            color: 'rgba(26,24,22,0.55)',
           },
         },
         {
@@ -1119,7 +1119,7 @@ export class CodebaseModeView {
           style: {
             'border-style': 'double',
             'border-width': 3,
-            'border-color': '#c22040',
+            'border-color': '#dc2626',
           },
         },
         {
@@ -1128,14 +1128,14 @@ export class CodebaseModeView {
             'curve-style': 'bezier',
             'target-arrow-shape': 'triangle',
             'arrow-scale': 0.7,
-            'line-color': 'rgba(255,255,255,0.28)',
-            'target-arrow-color': 'rgba(255,255,255,0.28)',
+            'line-color': 'rgba(26,24,22,0.30)',
+            'target-arrow-color': 'rgba(26,24,22,0.30)',
             width: 1.2,
             label: 'data(label)',
             'font-family': '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
             'font-size': 8.5,
-            color: 'rgba(255,255,255,0.55)',
-            'text-background-color': 'rgba(0,0,0,0.75)',
+            color: 'rgba(26,24,22,0.6)',
+            'text-background-color': 'rgba(255,255,255,0.92)',
             'text-background-opacity': 1,
             'text-background-padding': '3px',
             'text-background-shape': 'round-rectangle',
@@ -1147,8 +1147,8 @@ export class CodebaseModeView {
           selector: 'edge.edge-type-only',
           style: {
             'line-style': 'dashed',
-            'line-color': 'rgba(255,255,255,0.16)',
-            'target-arrow-color': 'rgba(255,255,255,0.16)',
+            'line-color': 'rgba(26,24,22,0.18)',
+            'target-arrow-color': 'rgba(26,24,22,0.18)',
           },
         },
         {
@@ -1161,8 +1161,8 @@ export class CodebaseModeView {
         {
           selector: 'edge.edge-cycle',
           style: {
-            'line-color': '#c22040',
-            'target-arrow-color': '#c22040',
+            'line-color': '#dc2626',
+            'target-arrow-color': '#dc2626',
             width: 1.6,
           },
         },

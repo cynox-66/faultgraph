@@ -1,4 +1,5 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import GraphPlayground from './bits/GraphPlayground';
 
 /* ------------------------------------------------------------------ */
 /* Matte silk background: hand-written WebGL folds, black -> burgundy  */
@@ -106,7 +107,13 @@ type Pt = [number, number];
 type Shard = { path: string; cx: number; cy: number; seed: number };
 
 const FONT_PX = 200;
-const SHARD_GAP = 0.9; // svg units pulled toward centroid -> hairline fracture
+const SHARD_GAP = 0.7; // svg units pulled toward centroid -> hairline fracture
+
+// Fine tessellation: shards must be much smaller than a letter stroke so a
+// click reads as a clean round crater cutting through parts of letters,
+// never as whole letters or chunks breaking off.
+const CELL_W = FONT_PX * 0.16;
+const CELL_H = FONT_PX * 0.135;
 
 function mulberry32(seed: number) {
   let a = seed >>> 0;
@@ -119,8 +126,8 @@ function mulberry32(seed: number) {
 }
 
 function tessellate(x0: number, y0: number, w: number, h: number): Shard[] {
-  const cellW = FONT_PX * 0.3;
-  const cellH = FONT_PX * 0.26;
+  const cellW = CELL_W;
+  const cellH = CELL_H;
   const cols = Math.max(4, Math.round(w / cellW));
   const rows = Math.max(3, Math.round(h / cellH));
   const rnd = mulberry32(20261204);
@@ -640,10 +647,10 @@ export default function App() {
 
         {/* ------------------------------------------------- showcase */}
         <Section className="showcase">
-          <div className="shot-frame glass reveal" data-tilt data-scrub>
-            <img src="/assets/app-code-map.png" alt="The faultgraph codebase map: glass node cards for each file, connected by thin edges, cycle paths highlighted in burgundy on a matte black backdrop" loading="lazy" />
+          <div className="shot-frame glass reveal" data-scrub>
+            <GraphPlayground />
           </div>
-          <p className="shot-cap reveal">The codebase map, live in your browser. Free, no account.</p>
+          <p className="shot-cap reveal">A live sketch of the map: drag the files, hover one to trace its imports. The burgundy loop is a cycle. The real map renders your codebase in the workbench.</p>
           <div className="hero-cta reveal">
             <a className="btn" href="/app/">Open the workbench</a>
           </div>

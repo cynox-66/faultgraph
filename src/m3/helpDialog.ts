@@ -90,12 +90,6 @@ export class HelpDialog {
         ]),
         el('div', { className: 'help-dialog-body' }, [
           el('section', { className: 'help-section' }, [
-            el('h3', {}, ['Service map (dependency table)']),
-            el('p', {}, [
-              'Analyses proposed service changes against a supplied dependency table (60 services, 107 edges, 600 telemetry rows, 36 practice changes). Labels (High, Degraded, Uncertain) reflect simulated exposure under the active rule assumptions, never real outage predictions. "No consumers found under the current rules" is never a claim of safety.',
-            ]),
-          ]),
-          el('section', { className: 'help-section' }, [
             el('h3', {}, ['Codebase map (static JS/TS import graph)']),
             el('p', {}, [
               `${CODE_DISCLAIMER_LINE} A code edge means file A imports file B as found by static AST parsing and TypeScript module resolution. Change reach walks those edges backwards (files that import the selected file directly or indirectly). Code edges have no strength, evidence, or service labels.`,
@@ -108,7 +102,7 @@ export class HelpDialog {
           el('section', { className: 'help-section' }, [
             el('h3', {}, ['Static vs served mode & privacy']),
             el('p', {}, [
-              `Static mode (opening dist/web/index.html via file://) runs 100% offline in your browser: uploaded snapshots and codegraphs are never sent anywhere and nothing is persisted in browser storage. Local folder and GitHub URL scanning ${STATIC_SERVER_NEEDED_TEXT.replace('Needs', 'require').replace(' run npm run serve.', ' running npm run serve (bound strictly to 127.0.0.1).')}`,
+              `Static mode (opening dist/web/index.html via file://) runs 100% offline in your browser: uploaded codegraphs are never sent anywhere and nothing is persisted in browser storage. Local folder and GitHub URL scanning ${STATIC_SERVER_NEEDED_TEXT.replace('Needs', 'require').replace(' run npm run serve.', ' running npm run serve (bound strictly to 127.0.0.1).')}`,
             ]),
             el('p', {}, [
               'In served mode, local folders stay on your computer under explicit --allow-root directories, public GitHub repositories are downloaded by the local companion server into bounded memory only, and nothing from scanned repositories is ever installed or executed.',
@@ -117,7 +111,7 @@ export class HelpDialog {
           el('section', { className: 'help-section' }, [
             el('h3', {}, ['Keyboard shortcuts']),
             el('ul', { className: 'help-list' }, [
-              el('li', {}, ['Tab between Service map and Codebase map, then use ArrowLeft / ArrowRight / Home / End to switch modes.']),
+              el('li', {}, ['Click a file in the explorer to focus it; use the graph controls to pan, zoom and fit.']),
               el('li', {}, ['Press Escape to close dialogs or error alerts and return focus to the control that opened them.']),
             ]),
           ]),

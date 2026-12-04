@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Why Faultgraph: why blast radius needs a graph</title><meta name="description" content="Why Faultgraph exists: codebases outgrow mental models, reviews guess at blast radius, and AI agents edit blind. A static import graph turns the guess into three buckets.">
+<meta property="og:title" content="Why Faultgraph">
+<meta property="og:description" content="Codebases outgrow mental models. Faultgraph turns blast radius from a guess into three buckets: will break, check these, not affected.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faultlinehq.vercel.app/why-faultgraph">
+<meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox='0 0 64 64' aria-hidden='true'><rect x='1.5' y='1.5' width='61' height='61' rx='14' fill='#000000' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><g stroke='rgba(255,255,255,0.75)' stroke-width='2.6'><line x1='20' y1='44' x2='20' y2='20'/><line x1='20' y1='20' x2='46' y2='32'/></g><polyline points='18,46 26,36 31,41 39,29 46,34' fill='none' stroke='#c22040' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='20' cy='20' r='5.2' fill='#ffffff'/><circle cx='46' cy='32' r='5.2' fill='#ffffff'/><circle cx='20' cy='44' r='5.2' fill='#ffffff'/></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/how-it-works">How it works</a><a href="/maps">Maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+</div></header><main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Why Faultgraph</p>
+<h1>Nobody holds the whole<br><em class="serif">codebase in their head.</em></h1>
+<p class="lead">Past a few hundred files, every change is a small bet. You change a file and hope the graph around it is small. Faultgraph exists to replace that hope with an answer.</p>
+</div></div>
+
+<section><div class="wrap"><h2>The problem</h2>
+<div class="grid">
+<div class="card"><h3>Reviews guess</h3>
+<p>A pull request touches four files. What does it break? Reviewers skim the diff, search a few names, and approve on familiarity. The dependency chain behind the change is rarely checked in full, because checking it by hand is slow.</p></div>
+<div class="card"><h3>Agents edit blind</h3>
+<p>AI coding tools write code quickly and see little of the import graph around their edits. A change that looks local can ripple through files the agent never opened. Someone has to trace the blast radius afterwards; usually nobody does.</p></div>
+<div class="card"><h3>Cycles hide</h3>
+<p>Circular imports creep in one reasonable change at a time. They make code harder to reason about and refactors riskier, and they tend to surface only when one breaks a build or a bundle.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><h2>What a graph changes</h2>
+<p>Faultgraph reads the static imports of a TypeScript or JavaScript codebase and builds the dependency graph. With the graph, one question gets a real answer: <strong>if I change this file, what else is on the path?</strong> The answer comes back as three buckets: <em>will break</em>, <em>check these</em>, and <em>not affected</em>, each with the exact import path behind it, so you can verify the reasoning instead of trusting it.</p>
+<p>The graph also makes cycles visible as loops you can see on the map, not as surprises in a build log.</p>
+</div></section>
+
+<section><div class="wrap"><h2>What it deliberately is not</h2>
+<div class="grid">
+<div class="card"><h3>Not a test suite</h3>
+<p>Faultgraph does not run your code and does not replace tests. It tells you where to look first, so review and testing effort lands on the files a change can actually reach.</p></div>
+<div class="card"><h3>Not a predictor</h3>
+<p>It does not predict outages or score risk. It reports what the import graph proves, and flags what it could not resolve instead of guessing.</p></div>
+<div class="card"><h3>Not a platform</h3>
+<p>No account, no upload, no dashboard to adopt. The CLI reads a folder on your machine; the workbench reads a public GitHub repo in your browser. Read-only, always.</p></div>
+</div>
+<p class="fine"><a href="/how-it-works">See how it works</a> or <a href="/use-cases">where teams use it</a>.</p>
+</div></section>
+</main><footer><div class="wrap">
+<p><strong>faultgraph</strong> · <a href="/">Home</a> · <a href="/docs">Docs</a> · <a href="/why-faultgraph">Why</a> · <a href="/use-cases">Use cases</a> · <a href="/compare">Compare</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/cynox-66/faultgraph">GitHub</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">Security</a></p>
+<p>Read-only. Faultgraph never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+</div></footer>
+<script src="/site.js"></script></body></html>

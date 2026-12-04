@@ -16,15 +16,10 @@ import {
   NO_ALLOWED_ROOTS_MESSAGE,
 } from '../src/m4/codeTools.js';
 import { MAX_TOOL_RESULT_BYTES } from '../src/m4/handlers.js';
-import { createBeforeItBreaksServer, type CreateServerOptions } from '../src/m4/server.js';
-import type { Snapshot } from '../src/types.js';
+import { createFaultgraphServer, type CreateServerOptions } from '../src/m4/server.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
-const realSnapshot: Snapshot = JSON.parse(
-  fs.readFileSync(path.join(repoRoot, 'snapshot.json'), 'utf8')
-);
-
 const tempDirs: string[] = [];
 
 function makeTempDir(prefix = 'faultline-code-mcp-'): string {
@@ -45,7 +40,7 @@ async function connectClient(options: CreateServerOptions = {}): Promise<{
   client: Client;
   close: () => Promise<void>;
 }> {
-  const server = createBeforeItBreaksServer(realSnapshot, {
+  const server = createFaultgraphServer({
     repoRoot,
     ...options,
   });
@@ -94,13 +89,6 @@ describe('T23 MCP codebase tools (scan_codebase, code_reach, code_overview)', ()
       });
       assert.equal(denied.isError, true);
       assert.equal(getText(denied), NO_ALLOWED_ROOTS_MESSAGE);
-
-      // Original service tool still works unaffected
-      const svc = await noRootConn.client.callTool({
-        name: 'analyse_change',
-        arguments: { change_id: 'CH009' },
-      });
-      assert.notEqual(svc.isError, true);
     } finally {
       await noRootConn.close();
     }

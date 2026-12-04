@@ -43,7 +43,7 @@
       warn.textContent = bad ? 'Use absolute paths that start with / and have no quotes or backslashes.' : (ready ? '' : 'Fill in both paths above to copy your config entry.');
       if(bad){out.textContent='Fix the paths above to see your config entry.';return;}
       var R = r || '<ABS_PATH_TO_REPO>', N = n || '<ABS_PATH_TO_NODE>';
-      out.textContent = JSON.stringify({mcpServers:{'before-it-breaks':{command:N,args:[R+'/dist/src/m4/cli.js'],env:{PS04_SNAPSHOT_PATH:R+'/snapshot.json',PS04_VIEW_HTML:R+'/dist/web/index.html',FAULTLINE_ALLOWED_ROOTS:R}}}}, null, 2);
+      out.textContent = JSON.stringify({mcpServers:{'faultgraph':{command:N,args:[R+'/dist/src/m4/cli.js'],env:{FAULTGRAPH_VIEW_HTML:R+'/dist/web/index.html',FAULTLINE_ALLOWED_ROOTS:R}}}}, null, 2);
     };
     repo.addEventListener('input', render); node.addEventListener('input', render); render();
   }

@@ -37,7 +37,7 @@ describe('prebuilt plugin bundle (plugins/faultgraph)', () => {
 
   it('bundle is fresh: recorded source hash matches the current source files', () => {
     const info = readJson(path.join(plug, 'BUILD_INFO.json')) as { sources: string[]; sha256: string };
-    assert.ok(info.sources.includes('src/m4/cli.ts') && info.sources.includes('src/m3b/brief.ts'));
+    assert.ok(info.sources.includes('src/m4/cli.ts') && info.sources.includes('src/m4/codeTools.ts'));
     const h = crypto.createHash('sha256');
     for (const f of info.sources) h.update(f + '\n' + fs.readFileSync(path.join(repoRoot, f), 'utf8').replace(/\r\n/g, '\n') + '\n');
     assert.equal(h.digest('hex'), info.sha256, 'plugin bundle is stale: run npm run build:plugin and commit the result');
@@ -51,7 +51,7 @@ describe('prebuilt plugin bundle (plugins/faultgraph)', () => {
     assert.match(head, /THIRD_PARTY_LICENSES\.md/);
   });
 
-  it('runs from a folder with no node_modules and lists the six tools', async (t) => {
+  it('runs from a folder with no node_modules and lists the codebase tools', async (t) => {
     const cli = path.join(plug, 'dist', 'src', 'm4', 'cli.mjs');
     if (!fs.existsSync(cli)) return t.skip('run npm run build:plugin first');
     const tmp = fs.mkdtempSync(path.join(fs.realpathSync(process.env.TMPDIR ?? '/tmp'), 'fl-plugin-'));
@@ -67,14 +67,13 @@ describe('prebuilt plugin bundle (plugins/faultgraph)', () => {
     send({ jsonrpc: '2.0', id: 1, method: 'initialize', params: { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 't', version: '1' } } });
     send({ jsonrpc: '2.0', method: 'notifications/initialized' });
     send({ jsonrpc: '2.0', id: 2, method: 'tools/list', params: {} });
-    send({ jsonrpc: '2.0', id: 3, method: 'tools/call', params: { name: 'analyse_change', arguments: { change_id: 'CH009' } } });
     const deadline = Date.now() + 20000;
-    while (!out.includes('"id":3') && Date.now() < deadline) await new Promise((r) => setTimeout(r, 100));
+    while (!out.includes('"id":2') && Date.now() < deadline) await new Promise((r) => setTimeout(r, 100));
     child.kill();
     fs.rmSync(tmp, { recursive: true, force: true });
-    for (const n of ['analyse_change', 'get_service_path', 'what_if_edge', 'scan_codebase', 'code_reach', 'code_overview']) {
+    for (const n of ['scan_codebase', 'code_reach', 'code_overview']) {
       assert.ok(out.includes(`"${n}"`), `tool ${n} listed`);
     }
-    assert.ok(out.includes('TEST NEXT'), 'bundle includes the current brief generator');
+    assert.ok(!out.includes('analyse_change'), 'service-map tools are gone');
   });
 });

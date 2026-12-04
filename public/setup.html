@@ -43,7 +43,7 @@ codex mcp add faultgraph -- node "$PWD/faultgraph/plugins/faultgraph/dist/src/m4
 <p>Clone once, then run the prebuilt server as a stdio server:</p>
 <div class="code"><pre>git clone --depth 1 https://github.com/cynox-66/faultgraph.git faultgraph
 node faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
-<p class="hint">Verified: all six tools exercised over a live MCP stdio session - a change analysed, a service path traced, a folder scanned, reach and overview returned, and a hypothetical edge compared. Twenty automated MCP and plugin tests also pass.</p>
+<p class="hint">Verified: all three tools exercised over a live MCP stdio session - a folder scanned, change reach returned, and a codebase overview produced. Automated MCP and plugin tests also pass.</p>
 
 <p>The plugin includes a short skill that tells the agent when to call each tool and how to word the results. A skill is only instructions. The tools come from the MCP server in the same plugin.</p>
 </section>
@@ -51,7 +51,7 @@ node faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button
 <section><h2>Scan a folder without an AI tool</h2>
 <p>One command scans a JS/TS folder and opens the workbench on 127.0.0.1. It writes a <code class="i">codegraph.json</code> next to your project and never uploads anything:</p>
 <div class="code"><pre>npx github:cynox-66/faultgraph scan .</pre><button type="button">Copy</button></div>
-<p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> or snapshot in your browser:</p>
+<p>Prefer no install at all? Download the offline workbench as a single HTML file and load a <code class="i">codegraph.json</code> in your browser:</p>
 <div class="code"><pre>curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-offline.html
 curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultline-standalone.mjs</pre><button type="button">Copy</button></div>
 <p class="hint">The offline HTML is the same workbench as <a href="/app/">/app/</a>, fully self-contained. The standalone <code class="i">.mjs</code> needs only Node.js 20.19+ (or 22.12+): <code class="i">node faultline-standalone.mjs scan .</code></p>
@@ -87,7 +87,7 @@ npm ci
 npm run build
 npm run build:web</pre><button type="button">Copy</button></div>
 <p>To rebuild the plugin bundle after changing source, run <code class="i">npm run build:plugin</code> and commit the result. <code class="i">npm test</code> fails if the committed bundle no longer matches the source.</p>
-<p>The old hand-written MCP config entry still works: run <code class="i">node dist/src/m4/cli.js</code> as a stdio server with <code class="i">PS04_SNAPSHOT_PATH</code> and <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in its environment. See the repository README for the full JSON shape.</p>
+<p>The old hand-written MCP config entry still works: run <code class="i">node dist/src/m4/cli.js</code> as a stdio server with <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in its environment. See the repository README for the full JSON shape.</p>
 </section></div>
 </main><footer><div class="wrap">
 <p><strong>faultgraph</strong>. See what a change can break before you make it.</p>

@@ -263,12 +263,17 @@ a { color: inherit; }
 .glass {
   position: relative;
   overflow: hidden;
-  background: rgba(0, 0, 0, 0.42);
-  backdrop-filter: blur(16px) saturate(1.25);
-  -webkit-backdrop-filter: blur(16px) saturate(1.25);
-  border: 1px solid var(--hairline);
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.02) 42%, rgba(255, 255, 255, 0.055));
+  backdrop-filter: blur(18px) saturate(1.45) brightness(1.07);
+  -webkit-backdrop-filter: blur(18px) saturate(1.45) brightness(1.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 20px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 50px rgba(0, 0, 0, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.38),
+    inset 1px 0 0 rgba(255, 255, 255, 0.06),
+    inset -1px 0 0 rgba(255, 255, 255, 0.04),
+    0 24px 60px rgba(0, 0, 0, 0.55);
 }
 .glass::after {
   content: '';
@@ -314,10 +319,33 @@ a { color: inherit; }
 }
 .lnav-brand { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 17px; letter-spacing: -0.02em; color: var(--white); text-decoration: none; }
 .lnav-brand svg { width: 22px; height: 22px; display: block; }
-.lnav nav { display: flex; align-items: center; gap: 22px; }
-.lnav nav a { color: var(--ink-70); text-decoration: none; font-size: 14px; transition: color 0.2s ease; }
+.lnav nav { display: flex; align-items: center; gap: 24px; }
+.lnav nav a {
+  position: relative;
+  color: var(--ink-70);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 6px 1px;
+  transition: color 0.2s ease;
+}
+.lnav nav a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--burgundy-hi);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
 .lnav nav a:hover { color: var(--white); }
+.lnav nav a:hover::after { transform: scaleX(1); }
+.lnav-brand svg { transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+.lnav-brand:hover svg { transform: rotate(-7deg) scale(1.07); }
 .lnav nav a.btn { color: var(--white); padding: 8px 16px; font-size: 13.5px; }
+.lnav nav a.btn::after { display: none; }
 @media (max-width: 860px) { .lnav nav a:not(.btn) { display: none; } }
 
 /* ---------------------------------------------------------- scroll bar -- */
@@ -500,4 +528,38 @@ a { color: inherit; }
   .reveal { opacity: 1; transform: none; transition: none; }
   [data-tilt] { transform: none; transition: none; }
   .glass::before { display: none; }
+}
+
+/* ---------------------------------------------------------- graph toy --- */
+.gp { display: block; width: 100%; height: auto; touch-action: none; user-select: none; -webkit-user-select: none; }
+.gp-edge {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.16);
+  stroke-width: 1.2;
+  transition: stroke 0.2s ease, opacity 0.25s ease;
+}
+.gp-edge.cyc {
+  stroke: rgba(196, 32, 64, 0.6);
+  stroke-dasharray: 5 6;
+  animation: gpflow 1.6s linear infinite;
+}
+.gp-edge.active { stroke: rgba(255, 255, 255, 0.9); stroke-width: 1.6; }
+.gp-edge.cyc.active { stroke: #d31f42; }
+.gp-edge.dim { opacity: 0.25; }
+@keyframes gpflow { to { stroke-dashoffset: -22; } }
+.gp-node { cursor: grab; transition: opacity 0.25s ease; }
+.gp-node:active { cursor: grabbing; }
+.gp-node rect {
+  fill: rgba(255, 255, 255, 0.05);
+  stroke: rgba(255, 255, 255, 0.2);
+  stroke-width: 1;
+  transition: stroke 0.2s ease, fill 0.2s ease;
+}
+.gp-node.hot rect { stroke: rgba(255, 255, 255, 0.6); fill: rgba(255, 255, 255, 0.09); }
+.gp-node.dim { opacity: 0.35; }
+.gp-dot { fill: var(--burgundy-hi); }
+.gp-label { fill: var(--white); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; }
+.gp-sub { fill: rgba(255, 255, 255, 0.45); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; }
+@media (prefers-reduced-motion: reduce) {
+  .gp-edge.cyc { animation: none; }
 }

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Compare: Faultgraph vs the usual ways of checking a change</title><meta name="description" content="Honest comparisons: Faultgraph vs reading the diff by hand, vs text search, vs IDE find-references, and vs test suites. What each is good at, and where Faultgraph stops.">
+<meta property="og:title" content="Compare: Faultgraph">
+<meta property="og:description" content="Faultgraph vs manual review, text search, IDE references and test suites: an honest comparison, including where Faultgraph stops.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faultlinehq.vercel.app/compare">
+<meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/site.css"></head><body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox='0 0 64 64' aria-hidden='true'><rect x='1.5' y='1.5' width='61' height='61' rx='14' fill='#000000' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><g stroke='rgba(255,255,255,0.75)' stroke-width='2.6'><line x1='20' y1='44' x2='20' y2='20'/><line x1='20' y1='20' x2='46' y2='32'/></g><polyline points='18,46 26,36 31,41 39,29 46,34' fill='none' stroke='#c22040' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='20' cy='20' r='5.2' fill='#ffffff'/><circle cx='46' cy='32' r='5.2' fill='#ffffff'/><circle cx='20' cy='44' r='5.2' fill='#ffffff'/></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/how-it-works">How it works</a><a href="/maps">Maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+</div></header><main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">Compare</p>
+<h1>Honest about what it replaces,<br><em class="serif">and what it does not.</em></h1>
+<p class="lead">Faultgraph is one layer: the static import graph, turned into a blast radius. Here is how it sits next to the ways teams check a change today.</p>
+</div></div>
+
+<section><div class="wrap">
+<div class="grid">
+<div class="card"><h3>vs reading the diff by hand</h3>
+<p>Manual review is where judgment lives and it stays essential. What it cannot do quickly is trace every import chain out of a changed file. Faultgraph does that trace and hands the reviewer a shortlist with the paths, so human judgment goes where the change can actually reach.</p></div>
+<div class="card"><h3>vs text search</h3>
+<p>Grep finds names, not dependencies. A file can be affected by a change without ever mentioning the changed file's name: it imports something that imports something. The graph follows those chains; search cannot.</p></div>
+<div class="card"><h3>vs IDE find-references</h3>
+<p>Find-references answers "who uses this symbol" one hop at a time, inside an editor, for the symbol you thought to check. Faultgraph answers "what does this whole file touch, transitively" across the codebase, and shows the shape of it on a map you can share.</p></div>
+<div class="card"><h3>vs your test suite</h3>
+<p>Tests prove behavior; Faultgraph proves reach. A failing test tells you something broke; the graph tells you where a change could break before you run anything. Use both: the graph to aim the review and the test run, the tests to confirm.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap"><h2>Where Faultgraph stops</h2>
+<div class="grid">
+<div class="card"><h3>Static imports only</h3>
+<p>Dynamic imports and bundler aliases are out of scope. When the scanner cannot resolve something, the coverage summary says so plainly instead of guessing.</p></div>
+<div class="card"><h3>TypeScript and JavaScript</h3>
+<p>Those are the languages today. Other languages are not parsed, and the tool does not pretend to.</p></div>
+<div class="card"><h3>No predictions</h3>
+<p>Faultgraph does not predict outages, score risk, or run your code. It reports what the import graph proves and flags what it could not resolve.</p></div>
+</div>
+<p class="fine"><a href="/why-faultgraph">Why the product exists</a> · <a href="/use-cases">Where teams use it</a> · <a href="/faq">FAQ</a></p>
+</div></section>
+</main><footer><div class="wrap">
+<p><strong>faultgraph</strong> · <a href="/">Home</a> · <a href="/docs">Docs</a> · <a href="/why-faultgraph">Why</a> · <a href="/use-cases">Use cases</a> · <a href="/compare">Compare</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/cynox-66/faultgraph">GitHub</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">Security</a></p>
+<p>Read-only. Faultgraph never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+</div></footer>
+<script src="/site.js"></script></body></html>

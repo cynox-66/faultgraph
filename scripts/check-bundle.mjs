@@ -19,7 +19,9 @@ if (bytes >= MAX_BYTES) {
 }
 
 const urls = [...new Set(html.match(/https?:\/\/[^\s"'<>`\\)]+/g) ?? [])];
-const disallowedUrls = urls.filter((u) => u !== 'http://www.w3.org/2000/svg');
+// Allowed: the SVG namespace constant and the project's own GitHub link (a clickable href, not a fetched resource).
+const ALLOWED_URLS = new Set(['http://www.w3.org/2000/svg', 'https://github.com/cynox-66/faultgraph']);
+const disallowedUrls = urls.filter((u) => !ALLOWED_URLS.has(u));
 if (disallowedUrls.length > 0) {
   console.error(`FAIL: disallowed http(s) URL(s) in bundle: ${disallowedUrls.join(', ')}`);
   process.exit(1);

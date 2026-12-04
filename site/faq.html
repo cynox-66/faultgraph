@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FAQ: Faultgraph</title><meta name="description" content="Answers: what Faultgraph does, which languages it supports, whether it runs or uploads your code, what it costs, how the MCP server works, and where its limits are.">
+<meta property="og:title" content="FAQ: Faultgraph">
+<meta property="og:description" content="What Faultgraph does, what it supports, what it never does, and how to run it.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://faultlinehq.vercel.app/faq">
+<meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What does Faultgraph do?","acceptedAnswer":{"@type":"Answer","text":"Faultgraph reads the static imports of a TypeScript or JavaScript codebase, builds the dependency graph, and answers one question: what can break if I change this file. The answer comes in three buckets - will break, check these, not affected - each with the exact import path behind it."}},
+{"@type":"Question","name":"Which languages does Faultgraph support?","acceptedAnswer":{"@type":"Answer","text":"TypeScript and JavaScript. Other languages are not parsed. Dynamic imports and bundler aliases are out of scope, and the coverage summary states exactly what could not be resolved."}},
+{"@type":"Question","name":"Does Faultgraph run or upload my code?","acceptedAnswer":{"@type":"Answer","text":"No. Faultgraph is read-only: it never executes scanned code, never runs npm install on it, and never uploads it. The CLI reads a folder on your machine; the hosted workbench reads public GitHub repos in your browser."}},
+{"@type":"Question","name":"How do I run Faultgraph on my own code?","acceptedAnswer":{"@type":"Answer","text":"Run: npx github:cynox-66/faultgraph scan . in any JS or TS folder. It scans the folder and opens the map on 127.0.0.1. Nothing is installed into your project and nothing is uploaded."}},
+{"@type":"Question","name":"What is the MCP server for?","acceptedAnswer":{"@type":"Answer","text":"Faultgraph ships an MCP server so AI coding tools - Claude Code, Antigravity and Codex - can query the graph. An agent can check what a file touches before editing it."}},
+{"@type":"Question","name":"Does Faultgraph predict outages or replace tests?","acceptedAnswer":{"@type":"Answer","text":"No. It does not predict outages, score risk, or replace tests. It shows what the import graph proves about the reach of a change, so review and testing effort lands in the right place."}},
+{"@type":"Question","name":"Is Faultgraph free?","acceptedAnswer":{"@type":"Answer","text":"The workbench is free and needs no account, and the CLI runs locally with npx. Faultgraph is open source on GitHub."}}
+]}
+</script></head><body>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/"><svg viewBox='0 0 64 64' aria-hidden='true'><rect x='1.5' y='1.5' width='61' height='61' rx='14' fill='#000000' stroke='rgba(255,255,255,0.22)' stroke-width='2'/><g stroke='rgba(255,255,255,0.75)' stroke-width='2.6'><line x1='20' y1='44' x2='20' y2='20'/><line x1='20' y1='20' x2='46' y2='32'/></g><polyline points='18,46 26,36 31,41 39,29 46,34' fill='none' stroke='#c22040' stroke-width='4' stroke-linejoin='round' stroke-linecap='round'/><circle cx='20' cy='20' r='5.2' fill='#ffffff'/><circle cx='46' cy='32' r='5.2' fill='#ffffff'/><circle cx='20' cy='44' r='5.2' fill='#ffffff'/></svg>faultgraph</a>
+<nav aria-label="Main"><a href="/how-it-works">How it works</a><a href="/maps">Maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
+</div></header><main id="main">
+<div class="hero"><div class="wrap">
+<p class="eyebrow">FAQ</p>
+<h1>Questions, answered<br><em class="serif">straight.</em></h1>
+</div></div>
+
+<section><div class="wrap">
+<div class="grid">
+<div class="card"><h3>What does Faultgraph do?</h3>
+<p>It reads the static imports of a TypeScript or JavaScript codebase, builds the dependency graph, and answers one question: what can break if I change this file. The answer comes in three buckets: <em>will break</em>, <em>check these</em>, <em>not affected</em>, each with the exact import path behind it.</p></div>
+<div class="card"><h3>Which languages does it support?</h3>
+<p>TypeScript and JavaScript. Other languages are not parsed. Dynamic imports and bundler aliases are out of scope, and the coverage summary states exactly what could not be resolved.</p></div>
+<div class="card"><h3>Does it run or upload my code?</h3>
+<p>No. Faultgraph is read-only: it never executes scanned code, never runs <code class="i">npm install</code> on it, and never uploads it. The CLI reads a folder on your machine; the hosted workbench reads public GitHub repos in your browser.</p></div>
+<div class="card"><h3>How do I run it on my own code?</h3>
+<p>One command in any JS/TS folder: <code class="i">npx github:cynox-66/faultgraph scan .</code> It scans and opens the map on <code class="i">127.0.0.1</code>. Nothing is installed into your project, nothing is uploaded.</p></div>
+<div class="card"><h3>What is the MCP server for?</h3>
+<p>It lets AI coding tools, Claude Code, Antigravity and Codex, query the graph. An agent can check what a file touches before editing it, and you can check the agent's work against the graph afterwards.</p></div>
+<div class="card"><h3>Does it predict outages or replace tests?</h3>
+<p>No. It does not predict outages, score risk, or replace tests. It shows what the import graph proves about the reach of a change, so review and testing effort lands in the right place.</p></div>
+<div class="card"><h3>Is it free?</h3>
+<p>The workbench is free and needs no account, and the CLI runs locally with npx. Faultgraph is open source on <a href="https://github.com/cynox-66/faultgraph">GitHub</a>.</p></div>
+<div class="card"><h3>Where do I report a bug?</h3>
+<p>On <a href="https://github.com/cynox-66/faultgraph/issues">GitHub Issues</a>. Security reports follow <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">SECURITY.md</a>.</p></div>
+</div>
+</div></section>
+</main><footer><div class="wrap">
+<p><strong>faultgraph</strong> · <a href="/">Home</a> · <a href="/docs">Docs</a> · <a href="/why-faultgraph">Why</a> · <a href="/use-cases">Use cases</a> · <a href="/compare">Compare</a> · <a href="/faq">FAQ</a> · <a href="https://github.com/cynox-66/faultgraph">GitHub</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/PRIVACY.md">Privacy</a> · <a href="https://github.com/cynox-66/faultgraph/blob/main/SECURITY.md">Security</a></p>
+<p>Read-only. Faultgraph never executes scanned code, never runs <code class="i">npm install</code> on it, and does not predict outages.</p>
+</div></footer>
+<script src="/site.js"></script></body></html>
