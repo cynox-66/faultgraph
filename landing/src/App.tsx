@@ -681,6 +681,8 @@ export default function App() {
             <a href="/docs">Docs</a>
             <a href="/pricing">Pricing</a>
             <a href="/setup">AI tool setup</a>
+            <a href="https://github.com/cynox-66/faultgraph">GitHub</a>
+            <a href="mailto:devj2311@gmail.com">Contact</a>
           </nav>
         </div>
       </footer>
