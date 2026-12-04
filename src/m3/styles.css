@@ -280,6 +280,7 @@ h1, h2, h3, p { margin: 0; }
   min-height: 36px;
   border-radius: var(--r-pill);
   cursor: pointer;
+  white-space: nowrap;
   transition: background var(--tx), color var(--tx), box-shadow var(--tx);
 }
 .mode-tab:hover { color: var(--text); }
@@ -298,6 +299,7 @@ h1, h2, h3, p { margin: 0; }
   min-height: 36px;
   border-radius: var(--r-pill);
   cursor: pointer;
+  white-space: nowrap;
   transition: background var(--tx), color var(--tx), box-shadow var(--tx);
 }
 .segmented > button:hover { color: var(--text); }
@@ -901,7 +903,7 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   padding: 22px 16px;
   border-radius: var(--r-md);
 }
-.code-banner-info { background: rgba(56, 189, 248, 0.08); border-color: rgba(56, 189, 248, 0.35); color: #bae6fd; }
+.code-banner-info { background: rgba(3, 105, 161, 0.07); border-color: rgba(3, 105, 161, 0.3); color: var(--info); }
 .code-banner-warn { background: rgba(251, 191, 36, 0.08); border-color: rgba(251, 191, 36, 0.35); color: var(--degraded); }
 
 .code-tag { display: inline-block; font-family: var(--mono); font-size: 11px; line-height: 1; padding: 4px 8px; border-radius: var(--r-pill); border: 1px solid var(--border); color: var(--text2); background: var(--subtle); white-space: nowrap; }
@@ -1305,8 +1307,12 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   .brand-subtitle { display: none; }
   .map-bar { border-radius: var(--r-lg); }
   .mode-tab { padding: 8px 12px; }
+  .mode-tablist, .segmented { overflow-x: auto; max-width: 100%; scrollbar-width: none; }
+  .mode-tablist::-webkit-scrollbar, .segmented::-webkit-scrollbar { display: none; }
   .overview-strip { border-radius: var(--r-lg); }
   .overview-counts { margin-left: 0; }
+  .control-disclosure > summary, .collapsible-summary { flex-wrap: wrap; }
+  .control-disclosure > summary .meta-pill, .collapsible-summary .meta-pill { max-width: 100%; white-space: normal; }
   .graph-stage { min-height: 360px; }
   .graph-minimap { width: 120px; height: 84px; }
   .graph-toolbar .btn-sm { min-height: 36px; }

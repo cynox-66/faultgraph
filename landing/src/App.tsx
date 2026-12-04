@@ -416,6 +416,12 @@ function useScrollSystem() {
       revealEls.forEach((el) => el.classList.add('in'));
       return;
     }
+    const staggerGroups = Array.from(document.querySelectorAll<HTMLElement>('[data-stagger]'));
+    for (const g of staggerGroups) {
+      Array.from(g.children).forEach((child, i) => {
+        (child as HTMLElement).style.setProperty('--d', `${i * 110}ms`);
+      });
+    }
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
@@ -431,6 +437,8 @@ function useScrollSystem() {
 
     const scrubEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
     const lnav = document.querySelector<HTMLElement>('.lnav');
+    const heroIn = document.querySelector<HTMLElement>('.hero-in');
+    const ghost = document.querySelector<HTMLElement>('.ghost');
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
@@ -442,6 +450,14 @@ function useScrollSystem() {
           prog.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
         }
         const vh = window.innerHeight;
+        const y = window.scrollY;
+        if (heroIn && y < vh * 1.2) {
+          heroIn.style.transform = `translateY(${y * 0.24}px)`;
+          heroIn.style.opacity = String(Math.max(0, 1 - y / (vh * 0.85)));
+        }
+        if (ghost && y < vh * 1.2) {
+          ghost.style.setProperty('--gy', `${y * -0.1}px`);
+        }
         for (const el of scrubEls) {
           const r = el.getBoundingClientRect();
           const p = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2 - vh / 2) / (vh / 2)));
@@ -575,19 +591,33 @@ export default function App() {
 
         {/* -------------------------------------------- editorial line */}
         <Section className="statement">
-          <div className="statement-panel glass reveal" data-tilt>
+          <div className="statement-panel glass reveal" data-tilt data-scrub>
             <p className="big">
               Faultgraph reads your codebase and shows what a change will break,
               what needs a look, and what is <em>provably safe</em>. Before review.
               Before the agent touches it.
             </p>
+            <div className="statement-aside" aria-hidden="true">
+              <div className="diff-card">
+                <span className="diff-head">git diff src/api/orders.ts</span>
+                <span className="diff-line diff-ctx"> import &#123; db &#125; from '../../db/client'</span>
+                <span className="diff-line diff-add">+ import &#123; format &#125; from '../../utils/format'</span>
+                <span className="diff-line diff-ctx"> export async function listOrders() &#123;</span>
+                <span className="diff-line diff-add">+   return format(await db.orders.all())</span>
+              </div>
+              <div className="aside-buckets">
+                <span className="bucket bucket-break">will break</span>
+                <span className="bucket">check these</span>
+                <span className="bucket">not affected</span>
+              </div>
+            </div>
           </div>
         </Section>
 
         {/* ------------------------------------------------- the story */}
         <Section className="story" id="how-it-works">
           <p className="eyebrow reveal">How it works</p>
-          <div className="story-rows">
+          <div className="story-rows" data-stagger>
             <div className="srow glass reveal" data-tilt>
               <span className="srow-num">01</span>
               <span className="srow-ghost" aria-hidden="true">scan</span>
@@ -618,7 +648,7 @@ export default function App() {
         {/* ------------------------------------------------- answers */}
         <Section className="answers" id="answers">
           <p className="eyebrow reveal">The answer, in three buckets</p>
-          <div className="verdicts">
+          <div className="verdicts" data-stagger>
             <div className="verdict glass reveal" data-tilt>
               <span className="verdict-tag brk">Will break</span>
               <p>Files that import what you changed, directly or through a chain. Each listed with the exact import path behind it.</p>

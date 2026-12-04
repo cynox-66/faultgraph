@@ -393,6 +393,19 @@ export class CodebaseModeView {
     const graph = this.session.graph;
     const banners: HTMLElement[] = [];
 
+    if (graph.graph_id === BUILT_IN_CODE_GRAPH.graph_id) {
+      banners.push(
+        el(
+          'div',
+          { className: 'code-banner code-banner-info', attrs: { role: 'status' } },
+          [
+            el('strong', {}, ['Exploring the built-in sample: ']),
+            'pick any file on the left to trace its imports, or scan your own repo above when you are ready.',
+          ]
+        )
+      );
+    }
+
     if (this.serverIncomplete || hasIncompleteScanNotice(graph)) {
       banners.push(
         el(

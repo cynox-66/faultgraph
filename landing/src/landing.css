@@ -101,7 +101,7 @@ a { color: inherit; }
 }
 .hero-in { position: relative; z-index: 2; text-align: center; }
 .hero-kicker {
-  margin: 0 0 30px;
+  margin: 0 0 22px;
 }
 .hero-pill {
   transition: border-color 0.25s ease, color 0.25s ease;
@@ -121,7 +121,7 @@ a { color: inherit; }
 }
 
 /* logotype: original shatter-type recreation (own code, not React Bits Pro) */
-.logo-lockup { margin: 0 0 34px; }
+.logo-lockup { margin: 0 0 26px; }
 .logo {
   position: relative;
   display: inline-block;
@@ -129,9 +129,9 @@ a { color: inherit; }
   font-family: var(--font-display);
   font-weight: 800;
   font-variation-settings: 'opsz' 96;
-  font-size: clamp(46px, 7.5vw, 98px);
-  line-height: 1;
-  letter-spacing: -0.05em;
+  font-size: clamp(54px, 13.5vw, 190px);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
   color: var(--white);
   white-space: nowrap;
   cursor: default;
@@ -158,7 +158,7 @@ a { color: inherit; }
 .sw-g.bursting use { fill: #b3132f; }
 .sw-edge { fill: none; stroke: #b3132f; stroke-width: 1.2; opacity: 0; }
 
-.hero-line { margin: 0 0 38px; font-size: 21px; line-height: 1.55; color: var(--ink-70); opacity: 0; animation: fade 1s ease 1.1s forwards; }
+.hero-line { margin: 0 0 38px; font-size: clamp(19px, 2.2vw, 27px); line-height: 1.5; color: var(--ink-70); opacity: 0; animation: fade 1s ease 1.1s forwards; }
 .hero-line em {
   font-family: var(--font-serif);
   font-style: italic;
@@ -209,7 +209,7 @@ a { color: inherit; }
   position: absolute;
   left: 50%;
   bottom: -0.22em;
-  transform: translateX(-50%);
+  transform: translateX(-50%) translateY(var(--gy, 0px));
   z-index: 1;
   font-family: var(--font-display);
   font-weight: 800;
@@ -248,7 +248,44 @@ a { color: inherit; }
 
 /* ---------------------------------------------------------- statement -- */
 .band { padding: 120px 0; border-top: 1px solid var(--hairline); }
-.statement-panel { padding: 54px 56px; border-radius: 28px; }
+.statement-panel {
+  padding: 54px 56px;
+  border-radius: 28px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 48px;
+  align-items: center;
+}
+.statement-aside { display: flex; flex-direction: column; gap: 16px; }
+.diff-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--hairline);
+  background: rgba(0, 0, 0, 0.45);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.7;
+  white-space: pre;
+  overflow: hidden;
+}
+.diff-head { color: var(--ink-35); font-size: 11px; letter-spacing: 0.08em; margin-bottom: 6px; }
+.diff-line { color: var(--ink-50); }
+.diff-add { color: #3ecf8e; background: rgba(62, 207, 142, 0.07); border-radius: 4px; padding: 0 6px; margin: 0 -6px; }
+.aside-buckets { display: flex; gap: 8px; flex-wrap: wrap; }
+.bucket {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  color: var(--ink-50);
+}
+.bucket-break { color: #ff5470; border-color: rgba(194, 32, 64, 0.5); background: rgba(109, 0, 26, 0.28); }
 .statement .big {
   font-family: var(--font-display);
   font-weight: 600;
@@ -459,10 +496,12 @@ a { color: inherit; }
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1), transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+  transition-delay: var(--d, 0s);
 }
 .reveal.in { opacity: 1; transform: translateY(0); }
-.reveal:nth-child(2) { transition-delay: 0.08s; }
-.reveal:nth-child(3) { transition-delay: 0.16s; }
+.reveal:nth-child(2) { transition-delay: calc(var(--d, 0s) + 0.08s); }
+.reveal:nth-child(3) { transition-delay: calc(var(--d, 0s) + 0.16s); }
+[data-stagger] > * { transition-delay: var(--d, 0s); }
 
 /* ---------------------------------------------------------- eyebrow ----- */
 .eyebrow {
@@ -548,7 +587,7 @@ a { color: inherit; }
 .chips-sub { margin: 28px 0 0; color: var(--ink-70); font-size: 14.5px; max-width: 56ch; }
 @media (max-width: 860px) {
   .verdicts { grid-template-columns: 1fr; }
-  .statement-panel { padding: 34px 28px; border-radius: 22px; }
+  .statement-panel { padding: 34px 28px; border-radius: 22px; grid-template-columns: 1fr; gap: 28px; }
 }
 
 /* ---------------------------------------------------------- showcase ---- */
