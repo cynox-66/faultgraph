@@ -32,10 +32,12 @@ void main() {
   float t = u_time * 0.045;
   float warp = fbm(p * 3.0 - vec2(t * 0.7, t * 0.4));
   float f = fbm(p * 2.1 + vec2(t, -t * 0.55) + warp * 0.85);
-  float fold = pow(smoothstep(0.28, 0.95, f), 2.4);
-  float sheen = pow(smoothstep(0.5, 0.98, f), 5.0) * 0.55;
+  float fold = pow(smoothstep(0.24, 0.95, f), 2.1);
+  float sheen = pow(smoothstep(0.5, 0.98, f), 5.0) * 0.5;
+  float ridge = pow(smoothstep(0.58, 0.985, f), 7.0) * 0.5;
   vec3 burgundy = vec3(0.427, 0.0, 0.102);
-  vec3 col = burgundy * fold * 0.85 + burgundy * sheen;
+  vec3 ember = vec3(0.72, 0.11, 0.24);
+  vec3 col = burgundy * fold * 0.8 + burgundy * sheen + ember * ridge;
   float vig = smoothstep(1.25, 0.35, distance(uv, vec2(0.5, 0.42)));
   col *= mix(0.55, 1.0, vig);
   gl_FragColor = vec4(col, 1.0);
@@ -102,12 +104,12 @@ function Logotype() {
       <h1 className="logo" aria-hidden="true">
         {word.split('').map((ch, i) => (
           <span className="logo-mask" key={i}>
-            <span className="logo-letter" style={{ animationDelay: `${120 + i * 55}ms` }}>{ch}</span>
+            <span className="logo-letter" style={{ animationDelay: `${i * 55}ms` }}>
+              <span className="half half-top">{ch}</span>
+              <span className="half half-bot" aria-hidden="true">{ch}</span>
+            </span>
           </span>
         ))}
-        <svg className="logo-slash" viewBox="0 0 620 130" aria-hidden="true" preserveAspectRatio="none">
-          <line x1="618" y1="6" x2="2" y2="124" />
-        </svg>
       </h1>
     </div>
   );
@@ -134,16 +136,6 @@ function Section({ children, className = '' }: { children: ReactNode; className?
 export default function App() {
   return (
     <div className="page">
-      <header className="top">
-        <a className="top-brand" href="/">faultgraph<span className="top-slash" aria-hidden="true" /></a>
-        <nav className="top-nav" aria-label="Main">
-          <a href="/maps">Maps</a>
-          <a href="/docs">Docs</a>
-          <a href="/pricing">Pricing</a>
-          <a href="https://github.com/cynox-66/faultgraph" target="_blank" rel="noreferrer">GitHub</a>
-          <a className="top-cta" href="/app/">Open the app</a>
-        </nav>
-      </header>
 
       <main>
         {/* ------------------------------------------------------ hero */}

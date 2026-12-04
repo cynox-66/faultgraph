@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The two maps: Faultgraph</title><meta name="description" content="Faultgraph draws two maps: one for the codebase, one for your services. Zoom from a single import to the services that feel it.">
-<meta property="og:title" content="The two maps: Faultgraph">
-<meta property="og:description" content="Faultgraph draws two maps: one for the codebase, one for your services.">
+<title>The codebase map: Faultgraph</title><meta name="description" content="Faultgraph maps your codebase: every file, import and cycle in one picture. Zoom from a single import to the files that feel it.">
+<meta property="og:title" content="The codebase map: Faultgraph">
+<meta property="og:description" content="Faultgraph maps your codebase: every file, import and cycle in one picture.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://faultlinehq.vercel.app/maps">
 <meta property="og:image" content="https://faultlinehq.vercel.app/assets/og.png">
@@ -14,22 +14,17 @@
 <nav aria-label="Main"><a href="/how-it-works">How it works</a><a href="/maps" aria-current="page">Maps</a><a href="/pricing">Pricing</a><a href="/docs">Docs</a><a href="/setup">AI tool setup</a><a class="btn small" href="/app/">Open Faultgraph</a></nav><a class="btn small nav-cta-out" href="/app/">Open Faultgraph</a><button class="nav-toggle" type="button" aria-expanded="false">Menu</button>
 </div></header><main id="main">
 <div class="hero"><div class="wrap">
-<p class="eyebrow">Two maps, one truth</p>
-<h1>One for code.<br><em class="serif">One for services.</em></h1>
-<p class="lead">Zoom from a single import to the services that feel it. Both maps are read-only, run in your browser, and cost nothing.</p>
+<p class="eyebrow">The codebase map</p>
+<h1>Every file, import<br><em class="serif">and cycle.</em></h1>
+<p class="lead">Zoom from a single import to the files that feel it. Read-only, runs in your browser, costs nothing.</p>
 </div></div>
 
 <section><div class="wrap">
-<div class="grid">
+<div class="grid one">
 <div class="card">
 <img class="shot" src="/assets/app-code-map.png" alt="Codebase map view in the Faultgraph workbench: TypeScript files listed on the left with import and cycle counts, a focus graph of dependencies on the right" loading="lazy">
 <h3>Codebase map</h3>
 <p>Every file, import and cycle in one picture. Search, focus and trace any path between two files.</p>
-</div>
-<div class="card">
-<img class="shot" src="/assets/app-service-map.png" alt="Service map view in the Faultgraph workbench: services as nodes with dependency edges, verdict counts for will break, check these and not affected" loading="lazy">
-<h3>Service map</h3>
-<p>Your services as nodes, their dependencies as edges. See which service feels a change before deploy.</p>
 </div>
 </div>
 <p class="fine"><a href="/app/">Open the workbench</a> — the built-in sample system loads instantly, no account needed.</p>

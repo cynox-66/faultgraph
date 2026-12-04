@@ -623,10 +623,11 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   position: relative;
   margin: 0;
   min-height: 520px;
+  /* matte black + deep burgundy folds, echoes the landing silk */
   background:
-    radial-gradient(ellipse 60% 55% at 50% 42%, rgba(213, 255, 64, 0.05), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 26px 26px,
-    #0c0d09;
+    radial-gradient(ellipse 75% 60% at 72% 30%, rgba(109, 0, 26, 0.4), transparent 68%),
+    radial-gradient(ellipse 55% 50% at 18% 78%, rgba(109, 0, 26, 0.22), transparent 70%),
+    #000000;
 }
 
 .graph-canvas {

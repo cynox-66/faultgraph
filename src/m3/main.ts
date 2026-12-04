@@ -803,25 +803,6 @@ function renderHeaderMeta(state: WorkbenchState): void {
 function renderMapBar(): void {
   const isCode = activeMode === 'code';
 
-  const serviceTab = el(
-    'button',
-    {
-      id: 'tab-service-map',
-      className: 'mode-tab',
-      attrs: {
-        type: 'button',
-        role: 'tab',
-        'aria-selected': String(!isCode),
-        'aria-controls': 'service-map-panel',
-        tabindex: isCode ? '-1' : '0',
-      },
-      on: {
-        click: () => setActiveMode('service'),
-      },
-    },
-    ['Service map']
-  );
-
   const codeTab = el(
     'button',
     {
@@ -846,30 +827,8 @@ function renderMapBar(): void {
     {
       className: 'mode-tablist',
       attrs: { role: 'tablist', 'aria-label': 'Map mode' },
-      on: {
-        keydown: (ev) => {
-          const ke = ev as KeyboardEvent;
-          if (ke.key === 'ArrowRight' || ke.key === 'ArrowLeft') {
-            ke.preventDefault();
-            const nextMode: MapKind = activeMode === 'service' ? 'code' : 'service';
-            setActiveMode(nextMode);
-            (nextMode === 'code'
-              ? document.getElementById('tab-codebase-map')
-              : document.getElementById('tab-service-map')
-            )?.focus();
-          } else if (ke.key === 'Home') {
-            ke.preventDefault();
-            setActiveMode('service');
-            document.getElementById('tab-service-map')?.focus();
-          } else if (ke.key === 'End') {
-            ke.preventDefault();
-            setActiveMode('code');
-            document.getElementById('tab-codebase-map')?.focus();
-          }
-        },
-      },
     },
-    [serviceTab, codeTab]
+    [codeTab]
   );
 
   const fileInput = el('input', {

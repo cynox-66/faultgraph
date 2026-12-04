@@ -57,26 +57,23 @@ curl -LO https://github.com/cynox-66/faultgraph/releases/download/v1.0.0/faultli
 </section>
 
 <section><h2>Let it scan your own folders</h2>
-<p>The plugin starts with no folder allowed. The service map tools work, but <code class="i">scan_codebase</code> refuses, and <code class="i">code_reach</code> and <code class="i">code_overview</code> need the graph id that <code class="i">scan_codebase</code> returns. To let the codebase tools read one folder, add a server entry that sets <code class="i">FAULTLINE_ALLOWED_ROOTS</code> (replace the two paths):</p>
+<p>The scan server starts with no folder allowed: <code class="i">scan_codebase</code> refuses, and <code class="i">code_reach</code> and <code class="i">code_overview</code> need the graph id that <code class="i">scan_codebase</code> returns. To let the codebase tools read one folder, add a server entry that sets <code class="i">FAULTLINE_ALLOWED_ROOTS</code> (replace the two paths):</p>
 <div class="code"><pre># Claude Code
 claude mcp add faultline-scan --scope user -e FAULTLINE_ALLOWED_ROOTS=/path/to/project -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Antigravity
 agy mcp add -e FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs
 # Codex
 codex mcp add --env FAULTLINE_ALLOWED_ROOTS=/path/to/project faultline-scan -- node /path/to/faultgraph/plugins/faultgraph/dist/src/m4/cli.mjs</pre><button type="button">Copy</button></div>
-<div class="note info"><p><strong>Use one entry where you can.</strong> The scan entry runs the same server as the plugin, so it already has all six tools. If you also keep the plugin installed, your host lists every tool twice (once per server). For scanning, either use only the scan entry and disable or uninstall the plugin's server, or keep the plugin for the service map and accept the duplicates.</p></div>
+<div class="note info"><p><strong>Use one entry where you can.</strong> The scan entry runs the same server as the plugin, so it already has every tool. If you also keep the plugin installed, your host lists the tools twice (once per server). For scanning, either use only the scan entry and disable or uninstall the plugin's server, or keep the plugin and accept the duplicates.</p></div>
 <p class="hint">Checked: each command writes the entry (Claude Code and Antigravity CLI with <code class="i">mcp list</code>, Codex in <code class="i">config.toml</code>), Claude Code connects to it, and the server scanned a folder through <code class="i">FAULTLINE_ALLOWED_ROOTS</code> in the smoke test. Nothing is written to disk by Faultgraph.</p>
 </section>
 
 <section><h2>Check that it works</h2>
-<p>Ask the agent to run <code class="i">analyse_change</code> with change <code class="i">CH009</code>, or <code class="i">code_overview</code> on a folder you allowed. You should get plain text back.</p>
+<p>Ask the agent to run <code class="i">code_overview</code> on a folder you allowed. You should get plain text back.</p>
 <p>A graphical side panel inside the AI tool is not supported. Use <a href="/app/">the browser workbench</a> for the visual maps.</p>
 </section>
 
-<section><h2>The six tools</h2><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
-<tr><td><code class="i">analyse_change</code></td><td>Impact of a change on the service map</td></tr>
-<tr><td><code class="i">get_service_path</code></td><td>Strongest path and evidence for one service</td></tr>
-<tr><td><code class="i">what_if_edge</code></td><td>Compare one uncertain edge as confirmed, hard, soft or absent</td></tr>
+<section><h2>The codebase tools</h2><div class="tablewrap"><table><thead><tr><th>Tool</th><th>What it does</th></tr></thead><tbody>
 <tr><td><code class="i">scan_codebase</code></td><td>Scan one allowed local JS/TS folder into memory</td></tr>
 <tr><td><code class="i">code_reach</code></td><td>Files that import a given file, or that it imports</td></tr>
 <tr><td><code class="i">code_overview</code></td><td>Coverage, import cycles and the most connected files</td></tr>

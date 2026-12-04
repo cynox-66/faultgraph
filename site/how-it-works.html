@@ -24,7 +24,7 @@
 <li><h3>Scan</h3>
 <p>Point the CLI at a GitHub URL or a local checkout. It reads the code; it never installs or runs it. Unresolved references are flagged honestly instead of guessed.</p></li>
 <li><h3>Map</h3>
-<p>Faultgraph builds the dependency graph: imports, cycles, and the edges between your services. Both maps live in the workbench, free, in your browser.</p></li>
+<p>Faultgraph builds the dependency graph: imports, cycles, and the edges between your files. The map lives in the workbench, free, in your browser.</p></li>
 <li><h3>Judge</h3>
 <p>Pick a file. Get the three buckets with the exact paths behind every verdict, ready for a reviewer or an agent to act on.</p></li>
 </ol>
@@ -33,7 +33,7 @@
 <section><div class="wrap"><h2>The three buckets</h2>
 <div class="grid">
 <div class="card"><h3>Will break</h3>
-<p>Files and services on a dependency path from the change. If something fails, it fails here first. Start the review here.</p></div>
+<p>Files on a dependency path from the change. If something fails, it fails here first. Start the review here.</p></div>
 <div class="card"><h3>Check these</h3>
 <p>Edges the graph cannot confirm. A human or an agent should look before this ships.</p></div>
 <div class="card"><h3>Not affected</h3>
