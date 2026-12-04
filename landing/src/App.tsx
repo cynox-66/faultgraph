@@ -298,20 +298,36 @@ function Logotype() {
     });
   };
 
-  // Shatter on click: every shard blows outward from the click, then
-  // springs back into the glyph.
+  // Shatter on click: only shards near the click point blow out,     //
+  // radially from the click with a burgundy flash on some pieces;    //
+  // the rest of the word never moves. Burst shards then spring back. //
   const onBurst = (e: React.MouseEvent<SVGSVGElement>) => {
     if (stateRef.current !== 'idle' || !geom) return;
     const p = toSvgPoint(e) ?? [geom.vb[0] + geom.vb[2] / 2, geom.vb[1] + geom.vb[3] / 2];
     stateRef.current = 'burst';
+    const R = FONT_PX * 0.9; // local blast: ~2 letters around the click
+    const flying: number[] = [];
     geom.shards.forEach((s, i) => {
       const g = shardRefs.current[i];
       if (!g) return;
       const edge = edgeRefs.current[i];
       const dx = s.cx - p[0], dy = s.cy - p[1];
       const d = Math.hypot(dx, dy) || 1;
-      const mag = FONT_PX * (0.3 + s.seed * 0.5);
-      const delay = Math.min(150, d * 0.28);
+      if (d >= R) {
+        // outside the blast: settle any hover displacement, never fly
+        if (pushedRef.current[i]) {
+          g.style.transition = 'transform 640ms cubic-bezier(0.2, 0.9, 0.25, 1.35)';
+          g.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          if (edge) { edge.style.transition = 'opacity 420ms ease'; edge.style.opacity = '0'; }
+          pushedRef.current[i] = false;
+        }
+        return;
+      }
+      flying.push(i);
+      const f = 1 - d / R; // stronger nearer the click
+      const mag = FONT_PX * (0.28 + s.seed * 0.5) * (0.55 + 0.45 * f);
+      const delay = Math.min(140, d * 0.3);
+      if (s.seed > 0.55) g.classList.add('bursting'); // accent flash on some pieces
       g.style.transition = `transform 680ms cubic-bezier(0.42, 0.02, 0.25, 1) ${delay}ms, opacity 620ms ease-in ${delay + 300}ms`;
       g.style.transform = `translate(${(dx / d) * mag}px, ${(dy / d) * mag}px) rotate(${(s.seed - 0.5) * 260}deg)`;
       g.style.opacity = '0';
@@ -319,13 +335,15 @@ function Logotype() {
       pushedRef.current[i] = false;
     });
     timersRef.current.push(window.setTimeout(() => {
-      geom.shards.forEach((s, i) => {
+      flying.forEach((i) => {
         const g = shardRefs.current[i];
         if (!g) return;
+        const s = geom.shards[i];
         const delay = s.seed * 170;
         g.style.transition = `transform 900ms cubic-bezier(0.24, 1.36, 0.35, 1) ${delay}ms, opacity 520ms ease ${delay}ms`;
         g.style.transform = 'translate(0px, 0px) rotate(0deg)';
         g.style.opacity = '1';
+        timersRef.current.push(window.setTimeout(() => g.classList.remove('bursting'), delay + 500));
       });
       timersRef.current.push(window.setTimeout(() => { stateRef.current = 'idle'; }, 1200));
     }, 880));
