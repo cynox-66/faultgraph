@@ -459,6 +459,37 @@ function useScrollSystem() {
   }, []);
 }
 
+/* ------------------------------------------------------------------ */
+/* Landing nav: hidden on the hero, slides in once scrolled past it     */
+/* ------------------------------------------------------------------ */
+function LandingNav() {
+  return (
+    <header className="lnav">
+      <div className="lnav-in glass">
+        <a className="lnav-brand" href="/" aria-label="faultgraph home">
+          <svg viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="61" height="61" rx="14" fill="#000" stroke="rgba(255,255,255,0.22)" strokeWidth="2" />
+            <g stroke="rgba(255,255,255,0.75)" strokeWidth="2.6">
+              <line x1="20" y1="44" x2="20" y2="20" /><line x1="20" y1="20" x2="46" y2="32" />
+            </g>
+            <polyline points="18,46 26,36 31,41 39,29 46,34" fill="none" stroke="#c22040" strokeWidth="4" strokeLinejoin="round" strokeLinecap="round" />
+            <circle cx="20" cy="20" r="5.2" fill="#fff" /><circle cx="46" cy="32" r="5.2" fill="#fff" /><circle cx="20" cy="44" r="5.2" fill="#fff" />
+          </svg>
+          faultgraph
+        </a>
+        <nav aria-label="Main">
+          <a href="/how-it-works">How it works</a>
+          <a href="/maps">Maps</a>
+          <a href="/pricing">Pricing</a>
+          <a href="/docs">Docs</a>
+          <a href="/setup">AI tool setup</a>
+          <a className="btn small" href="/app/">Open Faultgraph</a>
+        </nav>
+      </div>
+    </header>
+  );
+}
+
 function copyCommand(btn: HTMLButtonElement, text: string) {
   const done = () => {
     btn.textContent = 'Copied';
