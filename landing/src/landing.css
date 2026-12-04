@@ -247,7 +247,7 @@ a { color: inherit; }
 }
 
 /* ---------------------------------------------------------- statement -- */
-.band { padding: 120px 0; border-top: 1px solid var(--hairline); }
+.band { padding: 120px 0; border-top: 1px solid var(--hairline); scroll-margin-top: 90px; }
 .statement-panel {
   padding: 54px 56px;
   border-radius: 28px;
@@ -446,7 +446,11 @@ a { color: inherit; }
 .lnav-brand:hover svg { transform: rotate(-7deg) scale(1.07); }
 .lnav nav a.btn { color: var(--white); padding: 8px 16px; font-size: 13.5px; }
 .lnav nav a.btn::after { display: none; }
-@media (max-width: 860px) { .lnav nav a:not(.btn) { display: none; } }
+@media (max-width: 860px) {
+  .lnav { top: 0; width: 100%; }
+  .lnav-in { border-radius: 0 0 22px 22px; }
+  .lnav nav a:not(.btn) { display: none; }
+}
 
 /* ---------------------------------------------------------- scroll bar -- */
 .progress {
