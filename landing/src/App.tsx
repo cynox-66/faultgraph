@@ -310,10 +310,10 @@ function Logotype() {
       const edge = edgeRefs.current[i];
       const dx = s.cx - p[0], dy = s.cy - p[1];
       const d = Math.hypot(dx, dy) || 1;
-      const mag = FONT_PX * (0.45 + s.seed * 0.9);
-      const delay = Math.min(170, d * 0.32);
-      g.style.transition = `transform 700ms cubic-bezier(0.42, 0.02, 0.25, 1) ${delay}ms, opacity 640ms ease-in ${delay + 300}ms`;
-      g.style.transform = `translate(${(dx / d) * mag}px, ${(dy / d) * mag - FONT_PX * 0.32}px) rotate(${(s.seed - 0.5) * 300}deg)`;
+      const mag = FONT_PX * (0.3 + s.seed * 0.5);
+      const delay = Math.min(150, d * 0.28);
+      g.style.transition = `transform 680ms cubic-bezier(0.42, 0.02, 0.25, 1) ${delay}ms, opacity 620ms ease-in ${delay + 300}ms`;
+      g.style.transform = `translate(${(dx / d) * mag}px, ${(dy / d) * mag}px) rotate(${(s.seed - 0.5) * 260}deg)`;
       g.style.opacity = '0';
       if (edge) { edge.style.transition = `opacity 480ms ease ${delay}ms`; edge.style.opacity = '0'; }
       pushedRef.current[i] = false;
@@ -405,10 +405,17 @@ function useScrollSystem() {
     revealEls.forEach((el) => io.observe(el));
 
     const scrubEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
+    const lnav = document.querySelector<HTMLElement>('.lnav');
     let raf = 0;
     const onScroll = () => {
       cancelAnimationFrame(raf);
       raf = requestAnimationFrame(() => {
+        if (lnav) lnav.classList.toggle('shown', window.scrollY > window.innerHeight * 0.72);
+        const prog = document.querySelector<HTMLElement>('.progress span');
+        if (prog) {
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          prog.style.transform = `scaleX(${max > 0 ? window.scrollY / max : 0})`;
+        }
         const vh = window.innerHeight;
         for (const el of scrubEls) {
           const r = el.getBoundingClientRect();
@@ -475,6 +482,8 @@ export default function App() {
   useScrollSystem();
   return (
     <div className="page">
+      <LandingNav />
+      <div className="progress" aria-hidden="true"><span /></div>
       <main>
         {/* ------------------------------------------------------ hero */}
         <section className="hero">
@@ -492,13 +501,31 @@ export default function App() {
           <ScrollCue />
         </section>
 
+        {/* -------------------------------------------- marquee divider */}
+        <div className="marquee" aria-hidden="true">
+          <div className="marquee-track">
+            {[0, 1].map((n) => (
+              <div className="marquee-set" key={n}>
+                <span>Will break</span><span className="star">✦</span>
+                <span>Check these</span><span className="star">✦</span>
+                <span>Not affected</span><span className="star">✦</span>
+                <span>Read-only</span><span className="star">✦</span>
+                <span>Static import graph</span><span className="star">✦</span>
+                <span>No uploads</span><span className="star">✦</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* -------------------------------------------- editorial line */}
         <Section className="statement">
-          <p className="big reveal">
-            Faultgraph reads your codebase and shows what a change will break,
-            what needs a look, and what is provably safe. Before review.
-            Before the agent touches it.
-          </p>
+          <div className="statement-panel glass reveal" data-tilt>
+            <p className="big">
+              Faultgraph reads your codebase and shows what a change will break,
+              what needs a look, and what is provably safe. Before review.
+              Before the agent touches it.
+            </p>
+          </div>
         </Section>
 
         {/* ------------------------------------------------- the story */}
@@ -527,6 +554,39 @@ export default function App() {
               </div>
             </div>
           </div>
+        </Section>
+
+        {/* ------------------------------------------------- answers */}
+        <Section className="answers" id="answers">
+          <p className="eyebrow reveal">The answer, in three buckets</p>
+          <div className="verdicts">
+            <div className="verdict glass reveal" data-tilt>
+              <span className="verdict-tag brk">Will break</span>
+              <p>Files that import what you changed, directly or through a chain. Each listed with the exact import path behind it.</p>
+            </div>
+            <div className="verdict glass reveal" data-tilt>
+              <span className="verdict-tag chk">Check these</span>
+              <p>Touchpoints the graph cannot prove safe: unresolved imports and cycles that cross your change.</p>
+            </div>
+            <div className="verdict glass reveal" data-tilt>
+              <span className="verdict-tag safe">Not affected</span>
+              <p>Everything provably untouched. Skip the re-review and the re-test with a clear conscience.</p>
+            </div>
+          </div>
+        </Section>
+
+        {/* ------------------------------------------------- supports */}
+        <Section className="supports" id="supports">
+          <p className="eyebrow reveal">What it works with</p>
+          <div className="chips reveal">
+            <span className="chip glass">TypeScript &amp; JavaScript</span>
+            <span className="chip glass">Static import graph</span>
+            <span className="chip glass">Public GitHub repos</span>
+            <span className="chip glass">Local folders via npx</span>
+            <span className="chip glass">MCP: Claude Code, Antigravity, Codex</span>
+            <span className="chip glass">Read-only: never runs or uploads code</span>
+          </div>
+          <p className="chips-sub reveal">Dynamic imports and bundler aliases are out of scope, and the coverage summary says exactly what could not be resolved.</p>
         </Section>
 
         {/* ------------------------------------------------- showcase */}
