@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 
 /* ------------------------------------------------------------------ */
 /* Matte silk background: hand-written WebGL folds, black -> burgundy  */
@@ -95,29 +95,283 @@ function Silk() {
 }
 
 /* ------------------------------------------------------------------ */
-/* Animated logotype: masked letter rise + burgundy fault slash        */
+/* Animated logotype: original "shatter type" recreation.               */
+/* Hand-written from the public demo's documented behavior (shards      */
+/* assemble, crack under the cursor, shatter on click) - no React Bits  */
+/* Pro source used. The word is cut into a jittered triangular          */
+/* tessellation; every shard renders the same glyph run clipped to its  */
+/* triangle, so cracks read as real fractures through the letters.      */
 /* ------------------------------------------------------------------ */
+type Pt = [number, number];
+type Shard = { path: string; cx: number; cy: number; seed: number };
+
+const FONT_PX = 200;
+const SHARD_GAP = 0.9; // svg units pulled toward centroid -> hairline fracture
+
+function mulberry32(seed: number) {
+  let a = seed >>> 0;
+  return () => {
+    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function tessellate(x0: number, y0: number, w: number, h: number): Shard[] {
+  const cellW = FONT_PX * 0.3;
+  const cellH = FONT_PX * 0.26;
+  const cols = Math.max(4, Math.round(w / cellW));
+  const rows = Math.max(3, Math.round(h / cellH));
+  const rnd = mulberry32(20261204);
+  const grid: Pt[][] = [];
+  for (let r = 0; r <= rows; r++) {
+    const row: Pt[] = [];
+    for (let c = 0; c <= cols; c++) {
+      let x = x0 + (c / cols) * w;
+      let y = y0 + (r / rows) * h;
+      if (c > 0 && c < cols) x += (rnd() - 0.5) * cellW * 0.66;
+      if (r > 0 && r < rows) y += (rnd() - 0.5) * cellH * 0.66;
+      row.push([x, y]);
+    }
+    grid.push(row);
+  }
+  const fmt = (v: number) => Math.round(v * 10) / 10;
+  const shrink = (pts: Pt[]): Pt[] => {
+    const cx = (pts[0][0] + pts[1][0] + pts[2][0]) / 3;
+    const cy = (pts[0][1] + pts[1][1] + pts[2][1]) / 3;
+    return pts.map(([x, y]) => {
+      const dx = x - cx, dy = y - cy;
+      const len = Math.hypot(dx, dy) || 1;
+      return [x - (dx / len) * SHARD_GAP, y - (dy / len) * SHARD_GAP] as Pt;
+    });
+  };
+  const shards: Shard[] = [];
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      const a = grid[r][c], b = grid[r][c + 1], d = grid[r + 1][c], e = grid[r + 1][c + 1];
+      const tris: Pt[][] = (r + c) % 2 === 0 ? [[a, b, e], [a, e, d]] : [[a, b, d], [b, e, d]];
+      for (const t of tris) {
+        const s = shrink(t);
+        shards.push({
+          path: `${fmt(s[0][0])},${fmt(s[0][1])} ${fmt(s[1][0])},${fmt(s[1][1])} ${fmt(s[2][0])},${fmt(s[2][1])}`,
+          cx: (t[0][0] + t[1][0] + t[2][0]) / 3,
+          cy: (t[0][1] + t[1][1] + t[2][1]) / 3,
+          seed: rnd(),
+        });
+      }
+    }
+  }
+  return shards;
+}
+
+type Geom = { vb: [number, number, number, number]; shards: Shard[] };
+
 function Logotype() {
   const word = 'faultgraph';
+  const uid = useId().replace(/[^a-zA-Z0-9]/g, '');
+  const measureRef = useRef<SVGTextElement>(null);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const shardRefs = useRef<(SVGGElement | null)[]>([]);
+  const edgeRefs = useRef<(SVGPolygonElement | null)[]>([]);
+  const pushedRef = useRef<boolean[]>([]);
+  const stateRef = useRef<'idle' | 'intro' | 'burst'>('intro');
+  const rafRef = useRef(0);
+  const pointerRef = useRef<Pt | null>(null);
+  const reducedRef = useRef(false);
+  const timersRef = useRef<number[]>([]);
+  const [geom, setGeom] = useState<Geom | null>(null);
+
+  useEffect(() => {
+    reducedRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let alive = true;
+    const build = () => {
+      const t = measureRef.current;
+      if (!t || !alive) return;
+      if (reducedRef.current) return; // static wordmark, no shards
+      const bb = t.getBBox();
+      const pad = FONT_PX * 0.24;
+      const vb: [number, number, number, number] = [
+        bb.x - pad, bb.y - pad, bb.width + pad * 2, bb.height + pad * 2,
+      ];
+      setGeom({ vb, shards: tessellate(vb[0], vb[1], vb[2], vb[3]) });
+    };
+    if (document.fonts?.ready) document.fonts.ready.then(build);
+    else build();
+    return () => {
+      alive = false;
+      cancelAnimationFrame(rafRef.current);
+      timersRef.current.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
+
+  const toSvgPoint = (e: { clientX: number; clientY: number }): Pt | null => {
+    const svg = svgRef.current;
+    if (!svg || !geom) return null;
+    const rect = svg.getBoundingClientRect();
+    const [vx, vy, vw, vh] = geom.vb;
+    const scale = Math.min(rect.width / vw, rect.height / vh);
+    const ox = (rect.width - vw * scale) / 2;
+    const oy = (rect.height - vh * scale) / 2;
+    return [vx + (e.clientX - rect.left - ox) / scale, vy + (e.clientY - rect.top - oy) / scale];
+  };
+
+  // Intro: shards fly in from a radial scatter and settle into the glyph.
+  useLayoutEffect(() => {
+    if (!geom || reducedRef.current) return;
+    const gs = shardRefs.current;
+    const [vx, vy, vw, vh] = geom.vb;
+    const ccx = vx + vw / 2, ccy = vy + vh / 2;
+    const minCx = Math.min(...geom.shards.map((s) => s.cx));
+    const maxCx = Math.max(...geom.shards.map((s) => s.cx));
+    gs.forEach((g, i) => {
+      if (!g) return;
+      const s = geom.shards[i];
+      const dx = s.cx - ccx, dy = s.cy - ccy;
+      const len = Math.hypot(dx, dy) || 1;
+      const mag = FONT_PX * (0.4 + s.seed * 0.8);
+      g.style.transition = 'none';
+      g.style.opacity = '0';
+      g.style.transform = `translate(${(dx / len) * mag}px, ${(dy / len) * mag - FONT_PX * 0.18}px) rotate(${(s.seed - 0.5) * 170}deg)`;
+    });
+    void svgRef.current?.getBoundingClientRect(); // commit start state
+    gs.forEach((g, i) => {
+      if (!g) return;
+      const s = geom.shards[i];
+      const sweep = ((s.cx - minCx) / (maxCx - minCx || 1)) * 430;
+      g.style.transition = `transform 760ms cubic-bezier(0.22, 1.22, 0.36, 1) ${sweep}ms, opacity 520ms ease ${sweep}ms`;
+      g.style.opacity = '1';
+      g.style.transform = 'translate(0px, 0px) rotate(0deg)';
+    });
+    stateRef.current = 'intro';
+    timersRef.current.push(window.setTimeout(() => { stateRef.current = 'idle'; }, 1350));
+  }, [geom]);
+
+  // Crack under the cursor: nearby shards shift apart and glow burgundy.
+  const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
+    if (stateRef.current !== 'idle' || !geom) return;
+    const p = toSvgPoint(e);
+    if (!p) return;
+    pointerRef.current = p;
+    if (rafRef.current) return;
+    rafRef.current = requestAnimationFrame(() => {
+      rafRef.current = 0;
+      const pt = pointerRef.current;
+      if (!pt || !geom || stateRef.current !== 'idle') return;
+      const R = FONT_PX * 0.55;
+      geom.shards.forEach((s, i) => {
+        const g = shardRefs.current[i];
+        if (!g) return;
+        const dx = s.cx - pt[0], dy = s.cy - pt[1];
+        const d = Math.hypot(dx, dy);
+        const edge = edgeRefs.current[i];
+        if (d < R) {
+          const f = Math.pow(1 - d / R, 1.5);
+          const mag = f * FONT_PX * 0.055;
+          g.style.transition = 'transform 170ms ease-out';
+          g.style.transform = `translate(${(dx / (d || 1)) * mag}px, ${(dy / (d || 1)) * mag}px) rotate(${(s.seed - 0.5) * f * 16}deg)`;
+          if (edge) { edge.style.transition = 'opacity 170ms ease-out'; edge.style.opacity = String(f * 0.65); }
+          pushedRef.current[i] = true;
+        } else if (pushedRef.current[i]) {
+          g.style.transition = 'transform 640ms cubic-bezier(0.2, 0.9, 0.25, 1.35)';
+          g.style.transform = 'translate(0px, 0px) rotate(0deg)';
+          if (edge) { edge.style.transition = 'opacity 420ms ease'; edge.style.opacity = '0'; }
+          pushedRef.current[i] = false;
+        }
+      });
+    });
+  };
+
+  const onLeave = () => {
+    pointerRef.current = null;
+    if (!geom) return;
+    geom.shards.forEach((_, i) => {
+      if (!pushedRef.current[i]) return;
+      const g = shardRefs.current[i];
+      const edge = edgeRefs.current[i];
+      if (g) {
+        g.style.transition = 'transform 640ms cubic-bezier(0.2, 0.9, 0.25, 1.35)';
+        g.style.transform = 'translate(0px, 0px) rotate(0deg)';
+      }
+      if (edge) { edge.style.transition = 'opacity 420ms ease'; edge.style.opacity = '0'; }
+      pushedRef.current[i] = false;
+    });
+  };
+
+  // Shatter on click: every shard blows outward from the click, then
+  // springs back into the glyph.
+  const onBurst = (e: React.MouseEvent<SVGSVGElement>) => {
+    if (stateRef.current !== 'idle' || !geom) return;
+    const p = toSvgPoint(e) ?? [geom.vb[0] + geom.vb[2] / 2, geom.vb[1] + geom.vb[3] / 2];
+    stateRef.current = 'burst';
+    geom.shards.forEach((s, i) => {
+      const g = shardRefs.current[i];
+      if (!g) return;
+      const edge = edgeRefs.current[i];
+      const dx = s.cx - p[0], dy = s.cy - p[1];
+      const d = Math.hypot(dx, dy) || 1;
+      const mag = FONT_PX * (0.45 + s.seed * 0.9);
+      const delay = Math.min(170, d * 0.32);
+      g.style.transition = `transform 700ms cubic-bezier(0.42, 0.02, 0.25, 1) ${delay}ms, opacity 640ms ease-in ${delay + 300}ms`;
+      g.style.transform = `translate(${(dx / d) * mag}px, ${(dy / d) * mag - FONT_PX * 0.32}px) rotate(${(s.seed - 0.5) * 300}deg)`;
+      g.style.opacity = '0';
+      if (edge) { edge.style.transition = `opacity 480ms ease ${delay}ms`; edge.style.opacity = '0'; }
+      pushedRef.current[i] = false;
+    });
+    timersRef.current.push(window.setTimeout(() => {
+      geom.shards.forEach((s, i) => {
+        const g = shardRefs.current[i];
+        if (!g) return;
+        const delay = s.seed * 170;
+        g.style.transition = `transform 900ms cubic-bezier(0.24, 1.36, 0.35, 1) ${delay}ms, opacity 520ms ease ${delay}ms`;
+        g.style.transform = 'translate(0px, 0px) rotate(0deg)';
+        g.style.opacity = '1';
+      });
+      timersRef.current.push(window.setTimeout(() => { stateRef.current = 'idle'; }, 1200));
+    }, 880));
+  };
+
   return (
     <div className="logo-lockup" role="img" aria-label="faultgraph">
-      <h1 className="logo" aria-hidden="true">
-        {word.split('').map((ch, i) => (
-          <span className="logo-mask" key={i}>
-            <span className="logo-letter" style={{ animationDelay: `${i * 55}ms` }}>
-              <span className="half half-top">{ch}</span>
-              <span className="half half-bot" aria-hidden="true">{ch}</span>
-            </span>
-          </span>
-        ))}
+      <h1 className={`logo${geom ? ' has-shards' : ''}`} aria-hidden="true">
+        <span className="logo-sizer">{word}</span>
+        {!geom && !reducedRef.current && (
+          <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+            <text ref={measureRef} className="sw-text" x="0" y="0">{word}</text>
+          </svg>
+        )}
+        {geom && (
+          <svg
+            ref={svgRef}
+            className="sw-svg"
+            viewBox={geom.vb.join(' ')}
+            preserveAspectRatio="xMidYMid meet"
+            onPointerMove={onMove}
+            onPointerLeave={onLeave}
+            onClick={onBurst}
+            aria-hidden="true"
+          >
+            <defs>
+              <text id={`sww${uid}`} className="sw-text" x="0" y="0">{word}</text>
+              {geom.shards.map((s, i) => (
+                <clipPath id={`swc${uid}-${i}`} key={`c${i}`}>
+                  <polygon points={s.path} />
+                </clipPath>
+              ))}
+            </defs>
+            {geom.shards.map((s, i) => (
+              <g className="sw-g" key={i} ref={(el) => { shardRefs.current[i] = el; }}>
+                <use href={`#sww${uid}`} clipPath={`url(#swc${uid}-${i})`} />
+                <polygon points={s.path} className="sw-edge" ref={(el) => { edgeRefs.current[i] = el; }} />
+              </g>
+            ))}
+          </svg>
+        )}
       </h1>
     </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Scroll cue                                                          */
-/* ------------------------------------------------------------------ */
 function ScrollCue() {
   return (
     <div className="cue" aria-hidden="true">
@@ -126,17 +380,101 @@ function ScrollCue() {
   );
 }
 
-function Section({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`band ${className}`}><div className="wrap">{children}</div></section>;
+/* ------------------------------------------------------------------ */
+/* Scroll system: reveal on intersection, parallax scrub, hover light  */
+/* ------------------------------------------------------------------ */
+function useScrollSystem() {
+  useEffect(() => {
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const revealEls = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
+    if (reduce) {
+      revealEls.forEach((el) => el.classList.add('in'));
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) {
+            e.target.classList.add('in');
+            io.unobserve(e.target);
+          }
+        }
+      },
+      { threshold: 0.18 }
+    );
+    revealEls.forEach((el) => io.observe(el));
+
+    const scrubEls = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]'));
+    let raf = 0;
+    const onScroll = () => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const vh = window.innerHeight;
+        for (const el of scrubEls) {
+          const r = el.getBoundingClientRect();
+          const p = Math.min(1, Math.max(0, 1 - (r.top + r.height / 2 - vh / 2) / (vh / 2)));
+          el.style.setProperty('--sy', `${(1 - p) * 36 - 18}px`);
+        }
+      });
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    const tiltEls = Array.from(document.querySelectorAll<HTMLElement>('[data-tilt]'));
+    const cleanups: Array<() => void> = [];
+    for (const el of tiltEls) {
+      const move = (ev: PointerEvent) => {
+        const r = el.getBoundingClientRect();
+        const x = (ev.clientX - r.left) / r.width;
+        const y = (ev.clientY - r.top) / r.height;
+        el.style.setProperty('--rx', `${(0.5 - y) * 5}deg`);
+        el.style.setProperty('--ry', `${(x - 0.5) * 6}deg`);
+        el.style.setProperty('--mx', `${x * 100}%`);
+        el.style.setProperty('--my', `${y * 100}%`);
+      };
+      const leave = () => {
+        el.style.setProperty('--rx', '0deg');
+        el.style.setProperty('--ry', '0deg');
+      };
+      el.addEventListener('pointermove', move);
+      el.addEventListener('pointerleave', leave);
+      cleanups.push(() => {
+        el.removeEventListener('pointermove', move);
+        el.removeEventListener('pointerleave', leave);
+      });
+    }
+    return () => {
+      io.disconnect();
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(raf);
+      cleanups.forEach((fn) => fn());
+    };
+  }, []);
+}
+
+function copyCommand(btn: HTMLButtonElement, text: string) {
+  const done = () => {
+    btn.textContent = 'Copied';
+    window.setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+  };
+  if (navigator.clipboard?.writeText) {
+    void navigator.clipboard.writeText(text).then(done).catch(done);
+  } else {
+    done();
+  }
+}
+
+function Section({ children, className = '', id }: { children: ReactNode; className?: string; id?: string }) {
+  return <section className={`band ${className}`} id={id}><div className="wrap">{children}</div></section>;
 }
 
 /* ------------------------------------------------------------------ */
 /* Page                                                                */
 /* ------------------------------------------------------------------ */
 export default function App() {
+  useScrollSystem();
   return (
     <div className="page">
-
       <main>
         {/* ------------------------------------------------------ hero */}
         <section className="hero">
@@ -156,20 +494,71 @@ export default function App() {
 
         {/* -------------------------------------------- editorial line */}
         <Section className="statement">
-          <p className="big">
+          <p className="big reveal">
             Faultgraph reads your codebase and shows what a change will break,
             what needs a look, and what is provably safe. Before review.
             Before the agent touches it.
           </p>
-          <p className="big-sub">
-            <a href="/how-it-works">How it works</a>
-          </p>
+        </Section>
+
+        {/* ------------------------------------------------- the story */}
+        <Section className="story" id="how-it-works">
+          <p className="eyebrow reveal">How it works</p>
+          <div className="story-rows">
+            <div className="srow glass reveal" data-tilt>
+              <span className="srow-num">01</span>
+              <div className="srow-body">
+                <h3>Scan</h3>
+                <p>Point it at a GitHub repo or a local folder. It reads imports statically and flags what it cannot resolve. It never runs or uploads your code.</p>
+              </div>
+            </div>
+            <div className="srow glass reveal" data-tilt>
+              <span className="srow-num">02</span>
+              <div className="srow-body">
+                <h3>Map</h3>
+                <p>Every file, import and cycle in one picture. Focus a file and the graph shows what reaches it and what it reaches.</p>
+              </div>
+            </div>
+            <div className="srow glass reveal" data-tilt>
+              <span className="srow-num">03</span>
+              <div className="srow-body">
+                <h3>Decide</h3>
+                <p>Three buckets: <em>will break</em>, <em>check these</em>, <em>not affected</em> — each with the path and the reason behind it.</p>
+              </div>
+            </div>
+          </div>
+        </Section>
+
+        {/* ------------------------------------------------- showcase */}
+        <Section className="showcase">
+          <div className="shot-frame glass reveal" data-tilt data-scrub>
+            <img src="/assets/app-code-map.png" alt="The faultgraph codebase map: glass node cards for each file, connected by thin edges, cycle paths highlighted in burgundy on a matte black backdrop" loading="lazy" />
+          </div>
+          <p className="shot-cap reveal">The codebase map, live in your browser. Free, no account.</p>
+          <div className="hero-cta reveal">
+            <a className="btn" href="/app/">Open the workbench</a>
+          </div>
+        </Section>
+
+        {/* -------------------------------------------------- install */}
+        <Section className="install" id="install">
+          <p className="eyebrow reveal">Run it on your code</p>
+          <div className="cmd glass reveal" data-tilt>
+            <code>npx github:cynox-66/faultgraph scan .</code>
+            <button
+              type="button"
+              className="cmd-copy"
+              onClick={(ev) => copyCommand(ev.currentTarget, 'npx github:cynox-66/faultgraph scan .')}
+            >Copy</button>
+          </div>
+          <p className="cmd-sub reveal">Scans a folder and opens the map on your machine. Nothing is installed into your project, nothing is uploaded.</p>
+          <p className="cmd-sub reveal"><a className="btn-text" href="/setup">Set it up in your AI tool</a></p>
         </Section>
       </main>
 
       <footer className="foot">
         <div className="wrap foot-in">
-          <p className="foot-note">Read-only. It never executes scanned code and never sends your source anywhere.</p>
+          <p className="foot-note">Read-only. It never executes scanned code and never sends your source anywhere. Free and open source, MIT.</p>
           <nav className="foot-links" aria-label="Footer">
             <a href="/maps">Maps</a>
             <a href="/how-it-works">How it works</a>

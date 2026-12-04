@@ -336,3 +336,23 @@
     t.setAttribute('aria-expanded',open?'true':'false');
   });
 })();
+
+/* reveal on scroll + hover light (same system as the landing) */
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var els = document.querySelectorAll('.card, ol.steps > li, .hero h1, .hero .lead, .eyebrow, section h2, section .sub, .shot, .tablewrap, .note');
+  els.forEach(function(el){ el.classList.add('reveal'); });
+  if (reduce) { els.forEach(function(el){ el.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.15 });
+  els.forEach(function(el){ io.observe(el); });
+  document.querySelectorAll('.card, ol.steps > li').forEach(function(el){
+    el.classList.add('glass');
+    el.addEventListener('pointermove', function(ev){
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', ((ev.clientX - r.left) / r.width * 100) + '%');
+      el.style.setProperty('--my', ((ev.clientY - r.top) / r.height * 100) + '%');
+    });
+  });
+})();
