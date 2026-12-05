@@ -205,6 +205,11 @@ const header = el('header', { className: 'app-header' }, [
     ]),
     el('span', { className: 'brand-subtitle' }, ['Codebase map workbench']),
   ]),
+  el('ol', { className: 'flow-steps', attrs: { 'aria-label': 'How it works' } }, [
+    el('li', {}, [el('b', {}, ['1']), ' Load code']),
+    el('li', {}, [el('b', {}, ['2']), ' Pick a file']),
+    el('li', {}, [el('b', {}, ['3']), ' See what moves']),
+  ]),
   el('div', { className: 'header-right' }, [headerMetaSlot, helpBtn]),
 ]);
 
