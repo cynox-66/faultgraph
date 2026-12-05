@@ -45,6 +45,17 @@ export default function GraphPlayground() {
     Object.fromEntries(NODES.map((n) => [n.id, { x: n.x, y: n.y }])),
   );
   const [hover, setHover] = useState<string | null>(null);
+  const [sel, setSel] = useState<string | null>('format');
+  const moved = useRef(false);
+  // everything that reaches `sel` through imports: what a change to it can break
+  const deps = new Set<string>();
+  if (sel) {
+    const stack = [sel];
+    while (stack.length) {
+      const cur = stack.pop()!;
+      for (const [a, b] of EDGES) if (b === cur && !deps.has(a) && a !== sel) { deps.add(a); stack.push(a); }
+    }
+  }
 
   const toSvg = (clientX: number, clientY: number) => {
     const svg = svgRef.current;
@@ -57,6 +68,7 @@ export default function GraphPlayground() {
     const p = toSvg(e.clientX, e.clientY);
     if (!p) return;
     e.currentTarget.setPointerCapture(e.pointerId);
+    moved.current = false;
     dragRef.current = { id, dx: p.x - pos[id].x, dy: p.y - pos[id].y };
   };
   const onMove = (e: React.PointerEvent<SVGSVGElement>) => {
@@ -64,11 +76,16 @@ export default function GraphPlayground() {
     if (!d) return;
     const p = toSvg(e.clientX, e.clientY);
     if (!p) return;
+    moved.current = true;
     const x = Math.min(920 - NW - 8, Math.max(8, p.x - d.dx));
     const y = Math.min(540 - NH - 8, Math.max(8, p.y - d.dy));
     setPos((prev) => ({ ...prev, [d.id]: { x, y } }));
   };
-  const onUp = () => { dragRef.current = null; };
+  const onUp = () => {
+    const d = dragRef.current;
+    dragRef.current = null;
+    if (d && !moved.current) setSel((cur) => (cur === d.id ? null : d.id));
+  };
 
   const neighbors = new Set<string>();
   if (hover) {
@@ -87,7 +104,7 @@ export default function GraphPlayground() {
       className="gp"
       viewBox="0 0 920 540"
       role="img"
-      aria-label="Interactive sketch of a codebase import graph. Drag the file nodes, hover to trace imports."
+      aria-label="Interactive sketch of a codebase import graph. Drag the file nodes, click one to light everything that depends on it."
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
@@ -98,11 +115,12 @@ export default function GraphPlayground() {
         const active = hover === a || hover === b;
         const dim = hover && !active;
         const cyc = CYCLE.has(`${a}>${b}`);
+        const dep = !!sel && (deps.has(a) || a === sel) && (deps.has(b) || b === sel);
         const mx = (x1 + x2) / 2;
         return (
           <path
             key={`${a}>${b}`}
-            className={`gp-edge${cyc ? ' cyc' : ''}${active ? ' active' : ''}${dim ? ' dim' : ''}`}
+            className={`gp-edge${cyc ? ' cyc' : ''}${active ? ' active' : ''}${dim ? ' dim' : ''}${dep ? ' dep' : ''}`}
             d={`M ${x1} ${y1} Q ${mx} ${(y1 + y2) / 2 - 24} ${x2} ${y2}`}
           />
         );
@@ -114,7 +132,7 @@ export default function GraphPlayground() {
         return (
           <g
             key={n.id}
-            className={`gp-node${dim ? ' dim' : ''}${hot ? ' hot' : ''}`}
+            className={`gp-node${dim ? ' dim' : ''}${hot ? ' hot' : ''}${n.id === sel ? ' sel' : ''}${deps.has(n.id) ? ' dep' : ''}`}
             transform={`translate(${p.x}, ${p.y})`}
             onPointerDown={onDown(n.id)}
             onPointerEnter={() => setHover(n.id)}

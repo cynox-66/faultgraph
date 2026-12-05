@@ -1085,7 +1085,7 @@ export class CodebaseModeView {
             'corner-radius': 14,
             width: 196,
             height: 58,
-            'background-color': '#ffffff',
+            'background-color': '#1d212b',
             'background-opacity': 0.96,
             label: 'data(label)',
             'text-wrap': 'wrap',
@@ -1096,9 +1096,9 @@ export class CodebaseModeView {
             'font-size': 11,
             'font-weight': 500,
             'line-height': 1.3,
-            color: 'rgba(26,24,22,0.88)',
+            color: 'rgba(232,234,240,0.92)',
             'border-width': 1,
-            'border-color': 'rgba(26,24,22,0.16)',
+            'border-color': 'rgba(255,255,255,0.14)',
             padding: '8px',
             'transition-property': 'opacity, border-width, border-color',
             'transition-duration': transitionMs,
@@ -1107,8 +1107,8 @@ export class CodebaseModeView {
         {
           selector: 'node.role-selected',
           style: {
-            'background-color': '#6d001a',
-            'border-color': '#6d001a',
+            'background-color': '#2b3266',
+            'border-color': '#7c8cff',
             'border-width': 1.5,
             color: '#ffffff',
           },
@@ -1116,15 +1116,15 @@ export class CodebaseModeView {
         {
           selector: 'node.role-importer',
           style: {
-            'border-color': 'rgba(26,24,22,0.45)',
-            color: '#1d1c1a',
+            'border-color': 'rgba(245,165,36,0.8)',
+            color: '#f4f5f8',
           },
         },
         {
           selector: 'node.role-import',
           style: {
-            'border-color': 'rgba(26,24,22,0.12)',
-            color: 'rgba(26,24,22,0.55)',
+            'border-color': 'rgba(255,255,255,0.12)',
+            color: 'rgba(232,234,240,0.62)',
           },
         },
         {
@@ -1132,7 +1132,7 @@ export class CodebaseModeView {
           style: {
             'border-style': 'double',
             'border-width': 3,
-            'border-color': '#dc2626',
+            'border-color': '#e5484d',
           },
         },
         {
@@ -1141,14 +1141,14 @@ export class CodebaseModeView {
             'curve-style': 'bezier',
             'target-arrow-shape': 'triangle',
             'arrow-scale': 0.7,
-            'line-color': 'rgba(26,24,22,0.30)',
-            'target-arrow-color': 'rgba(26,24,22,0.30)',
+            'line-color': 'rgba(255,255,255,0.28)',
+            'target-arrow-color': 'rgba(255,255,255,0.28)',
             width: 1.2,
             label: 'data(label)',
             'font-family': '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
             'font-size': 8.5,
-            color: 'rgba(26,24,22,0.6)',
-            'text-background-color': 'rgba(255,255,255,0.92)',
+            color: 'rgba(232,234,240,0.62)',
+            'text-background-color': 'rgba(15,17,21,0.92)',
             'text-background-opacity': 1,
             'text-background-padding': '3px',
             'text-background-shape': 'round-rectangle',
@@ -1160,22 +1160,22 @@ export class CodebaseModeView {
           selector: 'edge.edge-type-only',
           style: {
             'line-style': 'dashed',
-            'line-color': 'rgba(26,24,22,0.18)',
-            'target-arrow-color': 'rgba(26,24,22,0.18)',
+            'line-color': 'rgba(255,255,255,0.16)',
+            'target-arrow-color': 'rgba(255,255,255,0.16)',
           },
         },
         {
           selector: 'edge.edge-dynamic',
           style: {
-            'line-color': 'rgba(194,32,64,0.75)',
-            'target-arrow-color': 'rgba(194,32,64,0.75)',
+            'line-color': 'rgba(229,72,77,0.8)',
+            'target-arrow-color': 'rgba(229,72,77,0.8)',
           },
         },
         {
           selector: 'edge.edge-cycle',
           style: {
-            'line-color': '#dc2626',
-            'target-arrow-color': '#dc2626',
+            'line-color': '#e5484d',
+            'target-arrow-color': '#e5484d',
             width: 1.6,
           },
         },
@@ -1506,19 +1506,16 @@ export class CodebaseModeView {
   private buildScanDisclosure(): HTMLElement {
     const d = el('details', { className: 'collapsible-panel scan-disclosure' }, [
       el('summary', { className: 'collapsible-summary' }, [
-        el('span', {}, ['Scan or load a codebase']),
+        el('span', {}, ['Scan your code']),
         el('span', { className: 'control-disclosure-hint' }, ['GitHub URL, local folder or codegraph file']),
       ]),
       this.scanPanel.rootEl,
     ]) as HTMLDetailsElement;
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       const narrow = window.matchMedia('(max-width: 820px)');
-      d.open = !narrow.matches;
-      narrow.addEventListener?.('change', (ev) => {
-        d.open = !ev.matches;
-      });
+      d.open = false;
     } else {
-      d.open = true;
+      d.open = false;
     }
     return d;
   }

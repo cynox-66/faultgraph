@@ -42,6 +42,11 @@ for (const p of walk(path.join(root, 'site/assets'))) {
   inputs.push([path.relative(root, p), path.join('assets', path.relative(path.join(root, 'site/assets'), p))]);
 }
 
+// Landing build is code-split: copy its hashed chunks, fonts and css under /l/.
+for (const p of walk(path.join(root, 'dist/landing/l'))) {
+  inputs.push([path.relative(root, p), path.join('l', path.relative(path.join(root, 'dist/landing/l'), p))]);
+}
+
 for (const [src] of inputs) {
   if (!fs.existsSync(path.join(root, src))) {
     console.error(`compose-site: missing input ${src}`);
