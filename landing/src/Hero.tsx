@@ -72,10 +72,11 @@ export function Silk() {
 /* ------------------------------------------------------------------ */
 type Pt = [number, number];
 type Tri = { p: Pt[]; cx: number; cy: number; ink: boolean };
-type Piece = { t: Tri; ox: number; oy: number; rot: number; dist: number; delay: number; seed: number; dur: number };
+type Piece = { ci: number; t: Tri; ox: number; oy: number; rot: number; dist: number; delay: number; seed: number; dur: number };
 
 const WORD = 'faultgraph';
 const FLY = 0.5, TOTAL = 1;
+const PAL = ['#ff3d6e', '#ff9f1c', '#ffd23f', '#2de2a6', '#35c7ff', '#9b8cff', '#ff5cf0'];
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -100,11 +101,14 @@ export function ShatterWord() {
     const bctx = base.getContext('2d')!, fctx = fx.getContext('2d')!;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const coarse = window.matchMedia('(pointer: coarse)').matches;
-    let W = 0, H = 0, dpr = 1, R = 100, tex: HTMLCanvasElement | null = null;
+    let W = 0, H = 0, dpr = 1, R = 100, HR = 135, tex: HTMLCanvasElement | null = null;
     let tris: Tri[] = [];
+    let tints: HTMLCanvasElement[] = [];
+    const heat = new Map<Tri, number>();
+    let cur: Pt | null = null, tgt: Pt | null = null, hraf = 0, hsmooth = 0;
     let pieces: Piece[] = [];
     let active = new Set<Tri>();
-    let raf = 0, t0 = 0, running = false, dead = false, hoverPt: Pt | null = null, hoverRaf = 0;
+    let raf = 0, t0 = 0, running = false, dead = false;
 
     const build = async () => {
       try { await document.fonts.load('800 200px "Bricolage Grotesque"'); } catch { /* fall back */ }
@@ -134,10 +138,19 @@ export function ShatterWord() {
       g.addColorStop(0, '#ffffff'); g.addColorStop(1, '#d9d9dc');
       t.fillStyle = g;
       t.fillText(WORD, W / 2, H * 0.78);
+      tints = PAL.map((col) => {
+        const c = document.createElement('canvas');
+        c.width = Math.round(W); c.height = Math.round(H);
+        const x = c.getContext('2d')!;
+        x.drawImage(tex!, 0, 0, tex!.width, tex!.height, 0, 0, c.width, c.height);
+        x.globalCompositeOperation = 'source-atop';
+        x.fillStyle = col; x.fillRect(0, 0, c.width, c.height);
+        return c;
+      });
 
       // tessellate: jittered lattice, two triangles per cell, only cells holding ink
       const cell = Math.max(30, Math.min(W / (coarse ? 15 : 20), 58));
-      R = Math.max(70, Math.min(W * 0.1, 120));
+      R = Math.max(70, Math.min(W * 0.1, 120)); HR = R * 1.35;
       const cols = Math.ceil(W / cell) + 1, rows = Math.ceil(H / cell) + 1;
       const rnd = rng(20261205);
       const grid: Pt[][] = [];
@@ -237,10 +250,13 @@ export function ShatterWord() {
         fctx.save();
         fctx.clip();
         fctx.drawImage(tex!, 0, 0, tex!.width, tex!.height, 0, 0, W, H);
+        const glow = Math.sin(Math.min(1, k) * Math.PI);
+        fctx.globalAlpha = alpha * (0.35 + 0.65 * glow);
+        fctx.drawImage(tints[p.ci], 0, 0, tints[p.ci].width, tints[p.ci].height, 0, 0, W, H);
         fctx.restore();
-        // burgundy edge flash while flying
-        fctx.strokeStyle = `rgba(143,15,39,${(1 - Math.abs(off - 0.5) * 1.2) * 0.9})`;
-        fctx.lineWidth = 1;
+        fctx.globalAlpha = Math.min(1, glow * 1.1);
+        fctx.strokeStyle = PAL[p.ci];
+        fctx.lineWidth = 1.5;
         poly(fctx, p.t);
         fctx.stroke();
         fctx.restore();
@@ -262,7 +278,7 @@ export function ShatterWord() {
         if (Math.hypot(t.cx - x, t.cy - y) < R) hit.push(t);
       }
       if (!hit.length) return;
-      hoverPt = null;
+      tgt = null; heat.clear();
       const r = rng((x * 7919 + y * 104729) | 0);
       if (!running) { t0 = performance.now(); }
       const start = performance.now() - t0;
@@ -273,7 +289,7 @@ export function ShatterWord() {
         const mag = R * (0.35 + 1.1 * f * f) * (0.8 + 0.4 * r());
         pieces.push({
           t, ox: (dx / d) * mag, oy: (dy / d) * mag - 8 * f,
-          rot: (r() - 0.5) * (1 + 5 * f), dist: d, seed: r(),
+          rot: (r() - 0.5) * (1 + 5 * f), dist: d, seed: r(), ci: Math.floor(((Math.atan2(dy, dx) + Math.PI) / (2 * Math.PI)) * PAL.length + r() * 1.2) % PAL.length,
           delay: start + d * 1.1, dur: 1400 + r() * 200,
         });
         active.add(t);
@@ -286,30 +302,53 @@ export function ShatterWord() {
       return [e.clientX - r.left, e.clientY - r.top];
     };
     const onDown = (e: PointerEvent) => { const p = local(e); burst(p[0], p[1]); };
-    const drawHover = () => {
-      hoverRaf = 0;
-      if (running || !hoverPt || !tex) return;
+    const hoverFrame = () => {
+      hraf = 0;
+      if (running || !tex) { return; }
+      // ease the cursor toward the pointer so the glow trails smoothly
+      if (tgt) {
+        if (!cur) cur = [tgt[0], tgt[1]];
+        cur[0] += (tgt[0] - cur[0]) * 0.45; cur[1] += (tgt[1] - cur[1]) * 0.45;
+        for (const t of tris) {
+          const d = Math.hypot(t.cx - cur[0], t.cy - cur[1]);
+          if (d < HR) {
+            const v = 1 - d / HR;
+            const h = Math.min(1, v * 1.25);
+            if ((heat.get(t) || 0) < h) heat.set(t, h);
+          }
+        }
+      }
       fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       fctx.clearRect(0, 0, W, H);
-      fctx.lineWidth = 1;
-      for (const t of tris) {
-        const d = Math.hypot(t.cx - hoverPt[0], t.cy - hoverPt[1]);
-        if (d > R) continue;
-        const a = (1 - d / R) * 0.55;
-        fctx.strokeStyle = `rgba(255,255,255,${a})`;
+      hsmooth++;
+      for (const [t, h] of heat) {
+        const ci = ((Math.floor(t.cx / 40) + Math.floor(t.cy / 40)) % PAL.length + PAL.length) % PAL.length;
+        // lift the piece slightly toward its far side, tinted
+        const dx = tgt && cur ? t.cx - cur[0] : 0, dy = tgt && cur ? t.cy - cur[1] : 0, dd = Math.hypot(dx, dy) || 1;
+        const lift = h * 5;
+        fctx.save();
+        fctx.translate(dx / dd * lift, dy / dd * lift);
         poly(fctx, t);
+        fctx.save(); fctx.clip();
+        fctx.globalAlpha = Math.min(1, h * 1.1);
+        fctx.drawImage(tints[ci], 0, 0, tints[ci].width, tints[ci].height, 0, 0, W, H);
+        fctx.restore();
+        fctx.globalAlpha = Math.min(1, h * 1.3);
+        fctx.strokeStyle = PAL[ci]; fctx.lineWidth = 1.5;
         fctx.stroke();
+        fctx.restore();
+        const nh = h * (tgt ? 0.9 : 0.82);
+        if (nh < 0.04) heat.delete(t); else heat.set(t, nh);
       }
+      if (tgt || heat.size) hraf = requestAnimationFrame(hoverFrame);
+      else { fctx.clearRect(0, 0, W, H); cur = null; }
     };
     const onMove = (e: PointerEvent) => {
       if (e.pointerType === 'touch' || running) return;
-      hoverPt = local(e);
-      if (!hoverRaf) hoverRaf = requestAnimationFrame(drawHover);
+      tgt = local(e);
+      if (!hraf) hraf = requestAnimationFrame(hoverFrame);
     };
-    const onLeave = () => {
-      hoverPt = null;
-      if (!running) fctx.clearRect(0, 0, W, H);
-    };
+    const onLeave = () => { tgt = null; };
 
     wrap.addEventListener('pointerdown', onDown);
     wrap.addEventListener('pointermove', onMove);
@@ -334,7 +373,7 @@ export function ShatterWord() {
 
     return () => {
       dead = true;
-      cancelAnimationFrame(raf); cancelAnimationFrame(hoverRaf);
+      cancelAnimationFrame(raf); cancelAnimationFrame(hraf);
       wrap.removeEventListener('pointerdown', onDown);
       wrap.removeEventListener('pointermove', onMove);
       wrap.removeEventListener('pointerleave', onLeave);
