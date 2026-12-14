@@ -13,6 +13,8 @@ import {
   REACH_CONDITION_LINE,
   reachBuckets,
   symbolReach,
+  diffModules,
+  diffText,
   reviewList,
 } from '../src/code/analyze.js';
 import { nodeFs, type ScanFs } from '../src/code/fs.js';
@@ -99,6 +101,86 @@ function buildSyntheticGraph(
 }
 
 describe('T21 Codebase analysis, iterative Tarjan, determinism, validator & reproducible sample', () => {
+  it('diffs the export surface across two scans: rename, removal and signature change', () => {
+    const build = (sources: Record<string, string>): CodeGraph => {
+      const modules = new Map<string, ReturnType<typeof extractSourceReferences>['summary']>();
+      for (const [id, text] of Object.entries(sources)) {
+        modules.set(id, extractSourceReferences(id, text).summary);
+      }
+      const resolve = (spec: string): string => `src/${spec.replace(/^\.\//, '').replace(/\.js$/, '.ts')}`;
+      const edges: CodeGraphEdge[] = [];
+      for (const [id, mod] of modules) {
+        for (const imp of mod.imports) {
+          edges.push({ from: id, to: resolve(imp.specifier), kind: 'import', type_only: imp.type_only, line: imp.line });
+        }
+      }
+      const g = buildSyntheticGraph(Object.keys(sources), edges);
+      g.files = g.files.map((f) => ({ ...f, module: modules.get(f.id) }));
+      return g;
+    };
+
+    const consumer = ["import { formatDate, loadConfig, unused } from './format.js';", 'export const a = formatDate("x");'].join('\n');
+
+    const oldGraph = build({
+      'src/format.ts': [
+        'export function formatDate(x: string): string { return x; }',
+        'export function loadConfig(): void {}',
+      ].join('\n'),
+      'src/app.ts': consumer,
+    });
+
+    const renamed = build({
+      'src/format.ts': [
+        'export function fmt(x: string): string { return x; }',
+        'export function loadConfig(): void {}',
+      ].join('\n'),
+      'src/app.ts': consumer,
+    });
+    const renamedDiff = diffModules(oldGraph, renamed);
+    assert.deepEqual(
+      renamedDiff.changes.map((c) => [c.file, c.kind, c.name, c.to]),
+      [['src/format.ts', 'renamed', 'formatDate', 'fmt']]
+    );
+
+    const removed = build({
+      'src/format.ts': ['export function loadConfig(): void {}'].join('\n'),
+      'src/app.ts': consumer,
+    });
+    const removedDiff = diffModules(oldGraph, removed);
+    assert.deepEqual(
+      removedDiff.changes.map((c) => [c.kind, c.name]),
+      [['removed', 'formatDate']]
+    );
+    // The text form carries the old name's references, because that is what a rename breaks.
+    const text = diffText(oldGraph, removed);
+    assert.match(text, /EXPORT SURFACE DIFF/);
+    assert.match(text, /src\/format\.ts: removed formatDate/);
+    assert.match(text, /references to the old name: 1 file\(s\) \(direct 1, reexported 0, type-only 0\)/);
+    assert.match(text, /BOUNDARY: export names and declaration text only/);
+
+    const signatureChanged = build({
+      'src/format.ts': [
+        'export function formatDate(x: string, y: number): string { return x; }',
+        'export function loadConfig(): void {}',
+      ].join('\n'),
+      'src/app.ts': consumer,
+    });
+    const sigDiff = diffModules(oldGraph, signatureChanged);
+    assert.deepEqual(
+      sigDiff.changes.map((c) => [c.kind, c.name]),
+      [['changed', 'formatDate']]
+    );
+
+    // A file only in one scan is reported as such, not as a pile of export changes.
+    const withExtra = build({
+      'src/format.ts': ['export function loadConfig(): void {}'].join('\n'),
+      'src/app.ts': consumer,
+      'src/new.ts': ['export const fresh = 1;'].join('\n'),
+    });
+    const extraDiff = diffModules(oldGraph, withExtra);
+    assert.deepEqual(extraDiff.only_in_new, ['src/new.ts']);
+  });
+
   it('traces one exported symbol through barrels, an aliased default import and a namespace import', () => {
     const sources: Record<string, string> = {
       'src/format.ts': [
