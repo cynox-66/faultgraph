@@ -18,7 +18,9 @@ import {
   imports,
   isScanCoverageComplete,
   looksLikeTestPath,
-  reviewList,
+  REACH_CONDITION_LINE,
+  reachBuckets,
+  type ReachBucketEntry,
 } from '../code/analyze.js';
 import type { CodeGraph, CodeGraphEdge, UnresolvedClass } from '../code/types.js';
 import { compareLex } from '../code/validate.js';
@@ -1233,18 +1235,13 @@ export class CodebaseModeView {
       .filter((e) => e.from === fileId && (this.includeTypeOnly || !e.type_only))
       .sort((a, b) => compareLex(a.to, b.to));
 
-    const byRes = importedBy(graph, fileId, {
+    const buckets = reachBuckets(graph, fileId, {
       depth: this.depth,
       includeTypeOnly: this.includeTypeOnly,
       includeDynamic: true,
     });
     const impRes = imports(graph, fileId, {
       depth: 1,
-      includeTypeOnly: this.includeTypeOnly,
-      includeDynamic: true,
-    });
-    const rev = reviewList(graph, fileId, {
-      depth: this.depth,
       includeTypeOnly: this.includeTypeOnly,
       includeDynamic: true,
     });
@@ -1292,7 +1289,55 @@ export class CodebaseModeView {
       );
     }
 
-    // Deduplicate outgoing edges by target for crisp display while preserving kinds/lines
+    // One list item per file in a bucket. Depth is shown only in Downstream, where distance is the point.
+    const bucketItem = (item: ReachBucketEntry, showDepth: boolean): HTMLElement =>
+      el(
+        'li',
+        { className: `code-detail-item${item.path.length > 2 ? ' code-detail-item-path' : ''}` },
+        [
+        el('div', { className: 'code-detail-row' }, [
+          el(
+            'button',
+            {
+              className: 'code-link-btn mono',
+              attrs: { type: 'button', 'data-file-id': item.id },
+              on: { click: () => this.selectFile(item.id) },
+            },
+            [item.id]
+          ),
+          showDepth
+            ? el('span', { className: 'code-tag code-tag-depth tabular' }, [`depth ${item.depth}`])
+            : null,
+          el(
+            'span',
+            {
+              className: item.kind === 'runtime' ? 'code-tag code-tag-runtime' : 'code-tag code-tag-type',
+            },
+            [item.kind === 'runtime' ? 'runtime' : 'type check only']
+          ),
+          item.looks_like_test
+            ? el('span', { className: 'code-tag code-tag-test' }, ['test (heuristic)'])
+            : null,
+        ]),
+        item.path.length > 2
+          ? el('div', { className: 'code-path-preview mono' }, [`path: ${item.path.join(' → ')}`])
+          : null,
+        ]
+      );
+
+    const bucketList = (
+      entries: ReachBucketEntry[],
+      showDepth: boolean,
+      emptyNote: string
+    ): HTMLElement =>
+      entries.length === 0
+        ? el('p', { className: 'verify-note' }, [emptyNote])
+        : el(
+            'ul',
+            { className: 'code-detail-list' },
+            entries.slice(0, 60).map((item) => bucketItem(item, showDepth))
+          );
+
     const groupedImports = new Map<string, CodeGraphEdge[]>();
     for (const e of directImportEdges) {
       let arr = groupedImports.get(e.to);
@@ -1316,52 +1361,36 @@ export class CodebaseModeView {
           el('dd', {}, [`${fileEntry.bytes} bytes · ${fileEntry.lines} lines (${fileEntry.ext})`]),
           el('dt', {}, ['Direct imports']),
           el('dd', {}, [String(impRes.total)]),
-          el('dt', {}, [`Imported by (depth ≤ ${this.depth})`]),
-          el('dd', {}, [`${byRes.total} file(s)`]),
+          el('dt', {}, ['Breaks / downstream']),
+          el('dd', {}, [`${buckets.breaks.length} / ${buckets.downstream.length} file(s)`]),
         ]),
         el('div', { className: 'code-inspector-actions' }, [copyBriefBtn]),
 
-        // Imported by
-        el('div', { className: 'verify-first-block' }, [
-          el('h3', {}, [`Imported by — change reach (depth ≤ ${this.depth}, total ${byRes.total})`]),
-          byRes.items.length === 0
-            ? el('p', { className: 'verify-note' }, ['No importing files found in this scan.'])
-            : el(
-                'ul',
-                { className: 'code-detail-list' },
-                byRes.items.slice(0, 60).map((item) =>
-                  el('li', { className: 'code-detail-item' }, [
-                    el('div', { className: 'code-detail-row' }, [
-                      el(
-                        'button',
-                        {
-                          className: 'code-link-btn mono',
-                          attrs: { type: 'button', 'data-file-id': item.id },
-                          on: { click: () => this.selectFile(item.id) },
-                        },
-                        [item.id]
-                      ),
-                      el('span', { className: 'code-tag code-tag-depth tabular' }, [`depth ${item.depth}`]),
-                      el(
-                        'span',
-                        { className: item.runtime_reachable ? 'code-tag code-tag-runtime' : 'code-tag code-tag-type' },
-                        [item.runtime_reachable ? 'runtime' : 'type-only reach']
-                      ),
-                      looksLikeTestPath(item.id)
-                        ? el('span', { className: 'code-tag code-tag-test' }, ['test (heuristic)'])
-                        : null,
-                    ]),
-                    item.path.length > 2
-                      ? el('div', { className: 'code-path-preview mono' }, [
-                          `path: ${item.path.join(' → ')}`,
-                        ])
-                      : null,
-                  ])
-                )
-              ),
-          byRes.items.length > 60
-            ? el('p', { className: 'verify-note' }, [`(+${byRes.total - 60} more)`])
-            : null,
+        // The condition line is not optional. Without a diff these are statements about the graph,
+        // not about a change, and the words stand alone without it.
+        el('div', { className: 'code-bucket-condition' }, [REACH_CONDITION_LINE]),
+
+        // Breaks: direct importers.
+        el('div', { className: 'verify-first-block code-bucket code-bucket-breaks' }, [
+          el('h3', {}, [`Breaks (direct importers, ${buckets.breaks.length})`]),
+          bucketList(buckets.breaks, false, 'No file imports this one directly in this scan.'),
+        ]),
+
+        // Downstream: weaker than breaks, and shown that way.
+        el('div', { className: 'verify-first-block code-bucket code-bucket-downstream' }, [
+          el('h3', {}, [`Downstream (depth 2+, ${buckets.downstream.length})`]),
+          el('p', { className: 'verify-note' }, [
+            'Weaker than breaks: these reach this file through another one, so they break only if that file passes the change through.',
+          ]),
+          bucketList(buckets.downstream, true, 'Nothing reaches this file through another file in this scan.'),
+        ]),
+
+        // No path: the rest of the scan, with the hole in the claim stated.
+        el('div', { className: 'verify-first-block code-bucket code-bucket-nopath' }, [
+          el('h3', {}, [`No path (${buckets.no_path.files} file${buckets.no_path.files === 1 ? '' : 's'})`]),
+          el('p', { className: 'verify-note' }, [
+            `No import path to this file in this scan. ${buckets.no_path.unresolved} unresolved import(s) in this scan could hide one.`,
+          ]),
         ]),
 
         // Direct imports
@@ -1419,43 +1448,6 @@ export class CodebaseModeView {
                   ])
                 )
               ),
-        ]),
-
-        // Review list
-        el('div', { className: 'verify-first-block' }, [
-          el('h3', {}, ['Review list']),
-          el('p', { className: 'verify-note' }, [
-            'Files that import this file directly or indirectly; test labels use a path-name heuristic only.',
-          ]),
-          rev.direct.length === 0 && rev.deeper.length === 0
-            ? el('p', { className: 'verify-note' }, ['No importing files to review in this scan.'])
-            : el('ul', { className: 'code-detail-list' }, [
-                ...rev.direct.slice(0, 30).map((item) =>
-                  el('li', { className: 'code-detail-item' }, [
-                    el('span', { className: 'code-tag code-tag-depth' }, ['direct']),
-                    ' ',
-                    el(
-                      'button',
-                      {
-                        className: 'code-link-btn mono',
-                        attrs: { type: 'button', 'data-file-id': item.id },
-                        on: { click: () => this.selectFile(item.id) },
-                      },
-                      [item.id]
-                    ),
-                    item.looks_like_test
-                      ? el('span', { className: 'code-tag code-tag-test' }, [
-                          'looks like a test (path heuristic)',
-                        ])
-                      : null,
-                  ])
-                ),
-                ...rev.deeper_counts.map((dc) =>
-                  el('li', { className: 'code-detail-item tabular' }, [
-                    `Depth ${dc.depth}: ${dc.count} deeper importing file(s)`,
-                  ])
-                ),
-              ]),
         ]),
 
         // Unresolved specifiers in this file
@@ -1552,4 +1544,4 @@ export class CodebaseModeView {
     }
     this.lastGraphKey = '';
   }
-}
+                  }
