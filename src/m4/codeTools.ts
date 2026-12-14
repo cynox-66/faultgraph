@@ -9,6 +9,7 @@ import {
 import {
   codeOverviewText,
   codeReachBrief,
+  symbolReachText,
   countUnresolvedByClass,
   coverageSummary,
   cycles,
@@ -269,6 +270,12 @@ export function registerCodeTools(
           .max(6)
           .optional()
           .describe('Maximum traversal depth 1..6 (default: 2)'),
+        symbol: z
+          .string()
+          .optional()
+          .describe(
+            'Optional exported name to trace instead of the whole file: returns who references that symbol, with direct, reexported or type-only per answer'
+          ),
         include_type_only: z
           .boolean()
           .optional()
@@ -304,6 +311,9 @@ export function registerCodeTools(
         let bodyText: string;
         if (direction === 'imported_by') {
           bodyText = codeReachBrief(session.graph, args.file, { depth, includeTypeOnly });
+          if (args.symbol) {
+            bodyText += symbolReachText(session.graph, args.file, args.symbol);
+          }
         } else {
           const lines = [
             `IMPORTS FOR ${sanitizeDisplayText(args.file, 180)} (up to depth ${depth}, total ${reach.total}):`,
