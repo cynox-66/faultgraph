@@ -1,67 +1,81 @@
 <div align="center">
 
-<img src="public/assets/og.png" alt="faultgraph" width="720">
+![faultgraph](https://github.com/user-attachments/assets/fcc0363c-0c7e-4e35-a537-6b225343fbd1)
 
 # faultgraph
 
 **Change one file. See what moves.**
 
-Faultgraph is a read-only change-planning workspace for JavaScript and TypeScript codebases.
-Paste a public GitHub link or scan a folder, and it maps what depends on what, then answers one question: **what can break if I change this?**
+You are about to edit a file and you do not know what else uses it. faultgraph reads the static imports in a JavaScript or TypeScript codebase and answers that one question: every file that imports the one you picked, directly and indirectly, with the import path behind each.
 
-It never runs, installs or uploads the code it reads.
+It is read-only. It never runs, installs or uploads the code it reads.
+
+```sh
+npx github:cynox-66/faultgraph scan .
+```
 
 </div>
 
----
+![The faultgraph workbench: file list on the left, focus graph in the middle, change reach on the right](https://github.com/user-attachments/assets/5ccf1dc7-378c-45c3-b722-6aff1a9f7ec7)
 
-## What it does
+## What you get back
 
-| Question it answers | How |
-| --- | --- |
-| "If I change this file, what else is touched?" | A static JS/TS import graph (`faultline.codegraph/1`), built without running repository code |
-| "Which files import this, directly or indirectly?" | Change reach walks import edges backwards from the selected file |
-| "Where are the cycles and the most-connected files?" | The codebase overview lists import cycles and top fan-in/fan-out hubs |
+Pick a file and faultgraph answers with three lists:
 
-Answers come with the import paths behind them, so you can read every step yourself.
+- **Imported by (change reach)**: every file that imports the one you picked, direct and transitive up to the depth you set, each with the import path that connects them.
+- **Imports and cycles**: what the file pulls in, runtime and type-only edges kept apart, plus the import cycles it sits in.
+- **Unresolved**: imports the scanner could not resolve, grouped by class, so the edge of the map is visible instead of guessed.
 
-![The faultgraph workbench: file explorer on the left, focus graph on the right](public/assets/app-code-map.png)
+The graph view puts the file in the middle, its importers on the left and its imports on the right. Every answer can be checked by reading the path it came from.
 
-## Use it
+## Why run it
 
-- **Browser workbench (hosted):** open the app, paste a public `github.com` URL, or explore the built-in sample. Files you load are read in your browser and never uploaded.
-- **Scan a folder on your machine:**
+- **Before a rename or a refactor.** See what a change reaches before you touch it, not after the build fails.
+- **On a PR you did not write.** Pick the changed files and read what else imports them.
+- **On a repo you just cloned.** Get the hubs, the cycles and the unresolved imports from one scan.
+- **From your AI tool.** The same questions as read-only MCP tools, so the agent can check before it edits.
 
-  ```sh
-  npx github:cynox-66/faultgraph scan .
-  ```
+## Install
 
-  Scans a JS/TS folder and opens the map on `127.0.0.1`. Nothing is installed into your project, nothing is uploaded.
-- **Offline:** download the standalone single-file workbench from the releases page and open it locally.
-- **From your AI tool:** read-only MCP tools (`scan_codebase`, `code_reach`, `code_overview`) for Claude Code, Antigravity, Codex or any MCP client. See the setup page for config snippets.
+### One command
+
+```sh
+npx github:cynox-66/faultgraph scan .
+```
+
+Scans the current folder, writes `codegraph.json`, starts a local workbench and opens it on `127.0.0.1`. Nothing is installed into your project. Needs Node 20.19+ or 22.12+.
+
+### In the browser
+
+[Open the workbench](https://faultgraph-io.vercel.app/app/), try the built-in sample, or paste a public `github.com` URL. Files are read in your browser and never uploaded.
+
+### In your AI coding tool
+
+Three read-only MCP tools: `scan_codebase`, `code_reach` and `code_overview`. Setup for Claude Code, Codex and other MCP clients is on the [setup page](https://faultgraph-io.vercel.app/setup.html). The [docs](https://faultgraph-io.vercel.app/docs) cover the data format and the limits.
+
+### Offline
+
+The [latest release](https://github.com/cynox-66/faultgraph/releases/latest) also ships the whole workbench as one self-contained HTML file. Open it and it runs with no server.
 
 ## Honest limits
 
-- The codebase map is a static import graph: no computed dynamic imports, no bundler aliases, JS/TS only. The coverage summary says exactly what could not be resolved.
-- Faultgraph never executes scanned code, never runs `npm install` on it, and never sends your files anywhere. The offline workbench persists nothing in browser storage.
-- It is not an outage predictor. Unknown stays unknown.
+- Static import analysis only. Computed dynamic imports, bundler and test-runner aliases, `import.meta.glob` and plugin registries are not followed.
+- JavaScript and TypeScript only. Imports that cannot be resolved are counted and listed by class, never guessed at.
+- It does not predict outages and it does not call a file safe. It shows the import graph and the path behind each answer, and leaves the judgement to you.
 
 ## Development
 
 ```sh
 npm ci
-npm run build      # TypeScript -> dist/
-npm run build:web  # workbench -> dist/web/
-npm run build:landing  # marketing landing -> dist/landing/
-npm test           # build + full test suite
+npm run build        # TypeScript to dist/
+npm run build:web    # workbench to dist/web/
+npm test             # build plus the full test suite
 ```
 
-Architecture, data contracts and the scanner live in `docs/` and `src/`.
-
-## Contact
-
-Questions, bugs, ideas: [GitHub Issues](https://github.com/cynox-66/faultgraph/issues) or devj2311@gmail.com.
+Architecture, data contracts and the scanner are documented in [`docs/`](docs/).
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).
+
+Questions and bugs: [GitHub Issues](https://github.com/cynox-66/faultgraph/issues) or devj2311@gmail.com.
