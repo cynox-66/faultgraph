@@ -39,6 +39,8 @@
     "serve": "node dist/src/server/cli.js",
     "scan": "node dist/src/code/cli.js scan",
     "code:reach": "node dist/src/code/cli.js reach",
+    "code:diff": "node dist/src/code/cli.js diff",
+    "code:typecheck": "node dist/src/code/cli.js typecheck",
     "code:overview": "node dist/src/code/cli.js overview",
     "build:plugin": "node scripts/build-plugin.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
