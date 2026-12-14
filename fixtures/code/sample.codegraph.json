@@ -1,6 +1,6 @@
 {
   "schema": "faultline.codegraph/1",
-  "graph_id": "cg-d447ed0bd199",
+  "graph_id": "cg-099cb022ae91",
   "root_label": "sample-project",
   "source": {
     "kind": "local-folder"
@@ -35,7 +35,8 @@
             "kind": "local",
             "local": "formatResponse",
             "type_only": false,
-            "line": 4
+            "line": 4,
+            "signature": "export function formatResponse(status: number, text: string): ApiResponse { return { status, body: `[${defaultConfig.region}] ${text}`, }; }"
           }
         ],
         "imports": [
@@ -74,7 +75,8 @@
             "kind": "local",
             "local": "handleLogin",
             "type_only": false,
-            "line": 7
+            "line": 7,
+            "signature": "export function handleLogin(session: UserSession) { if (!isSessionActive(session)) { return formatResponse(401, 'inactive'); } putCachedSession(session); return formatResponse(200, 'ok'); }"
           }
         ],
         "imports": [
@@ -135,7 +137,8 @@
             "kind": "local",
             "local": "recordAudit",
             "type_only": false,
-            "line": 3
+            "line": 3,
+            "signature": "export function recordAudit(action: string): string { return logEvent('audit', action); }"
           }
         ],
         "imports": [
@@ -166,7 +169,8 @@
             "kind": "local",
             "local": "dispatch",
             "type_only": false,
-            "line": 4
+            "line": 4,
+            "signature": "export async function dispatch(userId: string, dynamicPluginName?: string) { const audit = await import('./plugins/audit.js'); audit.recordAudit(`login:${userId}`); if (dynamicPluginName) { await import(`./plugins/${dynamicPluginName}.js`); } return handleLogin(createSession(userId)); }"
           }
         ],
         "imports": [
@@ -205,14 +209,16 @@
             "kind": "local",
             "local": "createSession",
             "type_only": false,
-            "line": 5
+            "line": 5,
+            "signature": "export function createSession(userId: string): UserSession { return { userId, token: `${defaultConfig.region}-${userId}`, issuedAt: 1, }; }"
           },
           {
             "name": "isSessionActive",
             "kind": "local",
             "local": "isSessionActive",
             "type_only": false,
-            "line": 13
+            "line": 13,
+            "signature": "export function isSessionActive(session: UserSession): boolean { return verifyToken(session.token); }"
           }
         ],
         "imports": [
@@ -259,14 +265,16 @@
             "kind": "local",
             "local": "refreshSession",
             "type_only": false,
-            "line": 9
+            "line": 9,
+            "signature": "export function refreshSession(userId: string) { return createSession(userId); }"
           },
           {
             "name": "verifyToken",
             "kind": "local",
             "local": "verifyToken",
             "type_only": false,
-            "line": 4
+            "line": 4,
+            "signature": "export function verifyToken(token: string): boolean { logEvent('tokens', `verify ${token.length}`); return token.length > 0; }"
           }
         ],
         "imports": [
@@ -305,14 +313,16 @@
             "kind": "local",
             "local": "AppConfig",
             "type_only": true,
-            "line": 1
+            "line": 1,
+            "signature": "export interface AppConfig { env: string; port: number; region: string; }"
           },
           {
             "name": "defaultConfig",
             "kind": "local",
             "local": "defaultConfig",
             "type_only": false,
-            "line": 7
+            "line": 7,
+            "signature": "export const defaultConfig: AppConfig = { env: 'dev', port: 8080, region: 'local', };"
           }
         ],
         "imports": [],
@@ -334,7 +344,8 @@
             "kind": "local",
             "local": "logEvent",
             "type_only": false,
-            "line": 3
+            "line": 3,
+            "signature": "export function logEvent(scope: string, message: string): string { return `[${defaultConfig.env}:${scope}] ${message}`; }"
           }
         ],
         "imports": [
@@ -365,14 +376,16 @@
             "kind": "local",
             "local": "ApiResponse",
             "type_only": true,
-            "line": 7
+            "line": 7,
+            "signature": "export interface ApiResponse { status: number; body: string; }"
           },
           {
             "name": "UserSession",
             "kind": "local",
             "local": "UserSession",
             "type_only": true,
-            "line": 1
+            "line": 1,
+            "signature": "export interface UserSession { userId: string; token: string; issuedAt: number; }"
           }
         ],
         "imports": [],
@@ -394,7 +407,8 @@
             "kind": "local",
             "local": "putCachedSession",
             "type_only": false,
-            "line": 6
+            "line": 6,
+            "signature": "export function putCachedSession(session: UserSession): void { entries.set(session.userId, session); saveSession(session); }"
           }
         ],
         "imports": [
@@ -433,14 +447,16 @@
             "kind": "local",
             "local": "saveSession",
             "type_only": false,
-            "line": 8
+            "line": 8,
+            "signature": "export function saveSession(session: UserSession): string { return logEvent('store', `${defaultConfig.env}:${session.userId}`); }"
           },
           {
             "name": "sessionSchema",
             "kind": "local",
             "local": "sessionSchema",
             "type_only": false,
-            "line": 6
+            "line": 6,
+            "signature": "export const sessionSchema = z.object({ userId: z.string() });"
           }
         ],
         "imports": [
@@ -495,7 +511,8 @@
             "kind": "local",
             "local": "startApp",
             "type_only": false,
-            "line": 6
+            "line": 6,
+            "signature": "export async function startApp(userId: string) { const name = path.basename(defaultConfig.region); runSync(userId); return dispatch(`${name}-${userId}`); }"
           }
         ],
         "imports": [
@@ -550,7 +567,8 @@
             "kind": "local",
             "local": "runSync",
             "type_only": false,
-            "line": 5
+            "line": 5,
+            "signature": "export function runSync(userId: string): string { saveSession({ userId, token: 'sync', issuedAt: 1 }); return logEvent('sync', String(missingHelper(userId))); }"
           }
         ],
         "imports": [
@@ -597,7 +615,8 @@
             "kind": "local",
             "local": "verifyRouter",
             "type_only": false,
-            "line": 4
+            "line": 4,
+            "signature": "export async function verifyRouter(): Promise<boolean> { const res = await dispatch(defaultConfig.env); return res.status === 200; }"
           }
         ],
         "imports": [
@@ -636,7 +655,8 @@
             "kind": "local",
             "local": "verifySession",
             "type_only": false,
-            "line": 4
+            "line": 4,
+            "signature": "export function verifySession(): boolean { const s = createSession('u1'); const r = refreshSession('u1'); return isSessionActive(s) && isSessionActive(r); }"
           }
         ],
         "imports": [
