@@ -4,6 +4,7 @@ import path from 'node:path';
 import {
   codeOverviewText,
   codeReachBrief,
+  diffText,
   coverageSummary,
   imports,
   symbolReachText,
@@ -24,6 +25,7 @@ function printUsage(): void {
       '  npm run scan -- <dir> [--out codegraph.json] [--force] [--max-files N] [--fail-on-truncate] [--fixed-meta]\n' +
       '    (--fixed-meta is for reproducible fixtures only; the timestamp is artificial and the scan is not a record of when it ran)\n' +
       '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only] [--symbol NAME]\n' +
+      '  npm run code:diff -- <old-codegraph.json> <new-codegraph.json>\n' +
       '  npm run code:overview -- <codegraph.json> [--top N]'
   );
 }
@@ -281,6 +283,25 @@ function runReachCommand(args: string[]): number {
   return 0;
 }
 
+function runDiffCommand(args: string[]): number {
+  const paths: string[] = [];
+  for (const a of args) {
+    if (a.startsWith('--')) {
+      console.error(`Unknown flag "${a}"`);
+      return 2;
+    }
+    paths.push(a);
+  }
+  if (paths.length !== 2) {
+    printUsage();
+    return 2;
+  }
+  const oldGraph = loadValidatedCodeGraph(paths[0]);
+  const newGraph = loadValidatedCodeGraph(paths[1]);
+  process.stdout.write(diffText(oldGraph, newGraph));
+  return 0;
+}
+
 function runOverviewCommand(args: string[]): number {
   let graphPath: string | undefined;
   let top = 10;
@@ -324,6 +345,8 @@ async function main(): Promise<void> {
     code = await runScanCommand(rest);
   } else if (sub === 'reach') {
     code = runReachCommand(rest);
+  } else if (sub === 'diff') {
+    code = runDiffCommand(rest);
   } else if (sub === 'overview') {
     code = runOverviewCommand(rest);
   } else {
