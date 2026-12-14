@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import {
   codeOverviewText,
   codeReachBrief,
@@ -205,7 +206,7 @@ async function runScanCommand(args: string[]): Promise<number> {
   return 0;
 }
 
-function runReachCommand(args: string[]): number {
+export function runReachCommand(args: string[]): number {
   let graphPath: string | undefined;
   let fileId: string | undefined;
   let direction: ReachDirection = 'imported_by';
@@ -285,7 +286,7 @@ function runReachCommand(args: string[]): number {
   return 0;
 }
 
-function runTypeCheckCommand(args: string[]): number {
+export function runTypeCheckCommand(args: string[]): number {
   let maxFiles = 2000;
   const positional: string[] = [];
   for (let i = 0; i < args.length; i++) {
@@ -317,7 +318,7 @@ function runTypeCheckCommand(args: string[]): number {
   return 0;
 }
 
-function runDiffCommand(args: string[]): number {
+export function runDiffCommand(args: string[]): number {
   const paths: string[] = [];
   for (const a of args) {
     if (a.startsWith('--')) {
@@ -392,7 +393,15 @@ async function main(): Promise<void> {
   process.exit(code);
 }
 
-main().catch((err: unknown) => {
-  console.error(err instanceof Error ? err.message : String(err));
-  process.exit(1);
-});
+// Only run when this file is the entry point, so the standalone CLI can import the
+// command implementations without triggering a second CLI run.
+const invokedDirectly =
+  process.argv[1] !== undefined &&
+  pathToFileURL(process.argv[1]).href === import.meta.url;
+
+if (invokedDirectly) {
+  main().catch((err: unknown) => {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  });
+}
