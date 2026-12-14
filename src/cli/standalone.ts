@@ -22,6 +22,7 @@ import { fileURLToPath } from 'node:url';
 import { nodeFs } from '../code/fs.js';
 import { scanCodebase } from '../code/scan.js';
 import { coverageSummary } from '../code/analyze.js';
+import { runDiffCommand, runReachCommand, runTypeCheckCommand } from '../code/cli.js';
 import { validateCodeGraph, formatCodeGraphErrorSummary } from '../code/validate.js';
 import { parseAllowedRootsArgs } from '../code/allowedRoots.js';
 import { DEFAULT_SERVER_PORT, startCompanionServer } from '../server/server.js';
@@ -42,10 +43,16 @@ function printUsage(): void {
       'Usage:\n' +
       '  faultgraph [scan] <dir> [--port N] [--no-open] [--out codegraph.json]\n' +
       '  faultgraph serve [--port N] [--allow-root <dir>]... [--no-open]\n' +
+      '  faultgraph reach <codegraph.json> <file> [--symbol NAME] [--depth N] [--no-type-only]\n' +
+      '  faultgraph diff <old.codegraph.json> <new.codegraph.json>\n' +
+      '  faultgraph typecheck <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
       '\n' +
       'scan: statically maps the JS/TS imports under <dir> (code is never executed),\n' +
       '  writes codegraph.json, starts the local workbench and opens it.\n' +
-      'serve: only starts the local workbench server (bound to 127.0.0.1).\n'
+      'serve: only starts the local workbench server (bound to 127.0.0.1).\n' +
+      'reach: who imports a file, or one exported symbol, with the reason for each answer.\n' +
+      'diff: the export-surface change between two scans, with the references it breaks.\n' +
+      'typecheck: type-check only the files that import the changed ones.\n'
   );
 }
 
@@ -90,6 +97,19 @@ async function main(): Promise<void> {
   if (argv.includes('--help') || argv.includes('-h')) {
     printUsage();
     return;
+  }
+
+  // Offline analysis commands share the implementation with the repo CLI.
+  if (argv[0] === 'reach' || argv[0] === 'diff' || argv[0] === 'typecheck') {
+    const sub = argv[0];
+    const subRest = argv.slice(1);
+    const code =
+      sub === 'reach'
+        ? runReachCommand(subRest)
+        : sub === 'diff'
+          ? runDiffCommand(subRest)
+          : runTypeCheckCommand(subRest);
+    process.exit(code);
   }
 
   let command = 'scan';
