@@ -1040,6 +1040,169 @@ export function codeOverviewText(graph: CodeGraph, top = 10): string {
   return `${lines.join('\n')}\n`;
 }
 
+export type ExportChangeKind = 'added' | 'removed' | 'renamed' | 'changed';
+
+export interface ExportChange {
+  file: string;
+  kind: ExportChangeKind;
+  /** Old name for removed/renamed/changed; the new name for added. */
+  name: string;
+  /** New name, for a rename. */
+  to?: string;
+  type_only: boolean;
+}
+
+export interface ModuleDiffResult {
+  changes: ExportChange[];
+  files_compared: number;
+  only_in_old: string[];
+  only_in_new: string[];
+  summary: { added: number; removed: number; renamed: number; changed: number };
+}
+
+/**
+ * Compares the export surface of two scans of the same tree. A rename is inferred when a
+ * removed name and an added name in the same file share a signature; that is a heuristic,
+ * and the only one in here.
+ */
+export function diffModules(oldGraph: CodeGraph, newGraph: CodeGraph): ModuleDiffResult {
+  const changes: ExportChange[] = [];
+  const onlyInOld: string[] = [];
+  const onlyInNew: string[] = [];
+  let filesCompared = 0;
+
+  const oldFiles = new Map(oldGraph.files.map((f) => [f.id, f]));
+  const newFiles = new Map(newGraph.files.map((f) => [f.id, f]));
+
+  for (const [id, oldFile] of oldFiles) {
+    const newFile = newFiles.get(id);
+    if (!newFile) {
+      onlyInOld.push(id);
+      continue;
+    }
+    if (!oldFile.module && !newFile.module) continue;
+    filesCompared += 1;
+    const oldExports = new Map((oldFile.module?.exports ?? []).map((e) => [e.name, e]));
+    const newExports = new Map((newFile.module?.exports ?? []).map((e) => [e.name, e]));
+
+    const removed = [...oldExports.values()].filter((e) => !newExports.has(e.name));
+    const added = [...newExports.values()].filter((e) => !oldExports.has(e.name));
+
+    for (const exp of oldExports.values()) {
+      const next = newExports.get(exp.name);
+      if (!next) continue;
+      if (exp.signature && next.signature && exp.signature !== next.signature) {
+        changes.push({ file: id, kind: 'changed', name: exp.name, type_only: next.type_only });
+      }
+    }
+
+    // A rename keeps the declaration shape and changes only the name, so compare the
+    // signature with the exported name normalised out.
+    const shape = (sig: string | undefined, name: string): string | null => {
+      if (!sig) return null;
+      return sig.split(new RegExp(`\\b${name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'g')).join('NAME');
+    };
+    const matchedAdded = new Set<string>();
+    for (const gone of removed) {
+      const goneShape = shape(gone.signature, gone.local ?? gone.name);
+      const twin = added.find(
+        (a) => !matchedAdded.has(a.name) && goneShape !== null && goneShape === shape(a.signature, a.local ?? a.name)
+      );
+      if (twin) {
+        matchedAdded.add(twin.name);
+        changes.push({
+          file: id,
+          kind: 'renamed',
+          name: gone.name,
+          to: twin.name,
+          type_only: twin.type_only,
+        });
+      } else {
+        changes.push({ file: id, kind: 'removed', name: gone.name, type_only: gone.type_only });
+      }
+    }
+    for (const fresh of added) {
+      if (matchedAdded.has(fresh.name)) continue;
+      changes.push({ file: id, kind: 'added', name: fresh.name, type_only: fresh.type_only });
+    }
+  }
+  for (const id of newFiles.keys()) {
+    if (!oldFiles.has(id)) onlyInNew.push(id);
+  }
+
+  changes.sort((a, b) =>
+    a.file !== b.file ? (a.file < b.file ? -1 : 1) : a.name < b.name ? -1 : a.name > b.name ? 1 : 0
+  );
+
+  const summary = { added: 0, removed: 0, renamed: 0, changed: 0 };
+  for (const c of changes) summary[c.kind] += 1;
+
+  return {
+    changes,
+    files_compared: filesCompared,
+    only_in_old: onlyInOld.sort(),
+    only_in_new: onlyInNew.sort(),
+    summary,
+  };
+}
+
+/**
+ * Plain-text export-surface diff, with the affected files for every removal, rename or
+ * signature change. The reference walk runs on the OLD graph, because that is where the
+ * old name still exists.
+ */
+export function diffText(
+  oldGraph: CodeGraph,
+  newGraph: CodeGraph,
+  opts: SymbolReachOptions = {}
+): string {
+  const diff = diffModules(oldGraph, newGraph);
+  const lines: string[] = [];
+  lines.push('EXPORT SURFACE DIFF');
+  lines.push(
+    `- files compared: ${diff.files_compared} | added: ${diff.summary.added}, removed: ${diff.summary.removed}, renamed: ${diff.summary.renamed}, signature changed: ${diff.summary.changed}`
+  );
+  if (diff.only_in_old.length > 0) {
+    lines.push(`- files only in the old scan: ${diff.only_in_old.slice(0, 20).map((f) => cleanData(f, 120)).join(', ')}`);
+  }
+  if (diff.only_in_new.length > 0) {
+    lines.push(`- files only in the new scan: ${diff.only_in_new.slice(0, 20).map((f) => cleanData(f, 120)).join(', ')}`);
+  }
+  if (diff.changes.length === 0) {
+    lines.push('- no export surface change found');
+  }
+  for (const change of diff.changes) {
+    const label =
+      change.kind === 'renamed'
+        ? `renamed ${cleanData(change.name, 80)} -> ${cleanData(change.to ?? '', 80)}`
+        : `${change.kind} ${cleanData(change.name, 80)}`;
+    lines.push('');
+    lines.push(`- ${cleanData(change.file, 140)}: ${label}${change.type_only ? ' (type-only)' : ''}`);
+    if (change.kind === 'added') continue;
+    const reach = symbolReach(oldGraph, change.file, change.name, opts);
+    if (reach.entries.length === 0) {
+      lines.push('  - no static reference found for the old name');
+      continue;
+    }
+    const direct = reach.entries.filter((e) => e.reason === 'direct').length;
+    const reexported = reach.entries.filter((e) => e.reason === 'reexported').length;
+    const typed = reach.entries.filter((e) => e.reason === 'type-only').length;
+    lines.push(
+      `  - references to the old name: ${reach.entries.length} file(s) (direct ${direct}, reexported ${reexported}, type-only ${typed})`
+    );
+    for (const entry of reach.entries.slice(0, 20)) {
+      lines.push(`    - ${cleanData(entry.file, 140)} (${entry.reason})`);
+    }
+    if (reach.entries.length > 20) lines.push(`    (+${reach.entries.length - 20} more)`);
+    if (reach.truncated) lines.push(`  - TRUNCATED: ${reach.truncation_reason}`);
+  }
+  lines.push('');
+  lines.push(
+    'BOUNDARY: export names and declaration text only. A body-only change is invisible here, and a rename is inferred from a matching declaration, so a rename plus an edit reads as a removal and an addition.'
+  );
+  return `${lines.join('\n')}\n`;
+}
+
 /**
  * Plain-text symbol reach: who references one exported symbol, and how the link was made.
  * Appended to the reach output when a symbol is named; it does not replace the buckets.
