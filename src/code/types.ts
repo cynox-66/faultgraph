@@ -52,6 +52,52 @@ export interface CodeGraphConfig {
   workspace_packages: string[];
 }
 
+export type ModuleExportKind = 'local' | 'reexport' | 'reexport-star' | 'reexport-namespace';
+
+/** One thing a file exports, and where it comes from when it is a re-export. */
+export interface ModuleExport {
+  /** Name importers use. '*' for a star re-export. */
+  name: string;
+  kind: ModuleExportKind;
+  /** Local declaration name, for kind 'local'. */
+  local?: string;
+  /** Source specifier, for re-exports. */
+  from?: string;
+  /** Name in the source module, for re-exports ('*' for namespace re-exports). */
+  imported?: string;
+  type_only: boolean;
+  line: number;
+}
+
+export type ModuleImportForm =
+  | 'named'
+  | 'default'
+  | 'namespace'
+  | 'side-effect'
+  | 'import-equals';
+
+/** One binding a file takes from another module. */
+export interface ModuleImport {
+  specifier: string;
+  form: ModuleImportForm;
+  /** Name in the source module ('default' for a default import, '*' for a namespace). */
+  imported?: string;
+  /** Local binding name. */
+  local?: string;
+  type_only: boolean;
+  line: number;
+}
+
+/** Per-file module surface, syntax only. */
+export interface ModuleSummary {
+  exports: ModuleExport[];
+  imports: ModuleImport[];
+  /** Property names read off namespace imports (`ns.foo`). */
+  namespace_accesses: string[];
+  /** True when a namespace binding is used in a way that cannot be followed statically. */
+  namespace_escapes: boolean;
+}
+
 export interface CodeGraphFile {
   id: string;
   ext: string;
@@ -59,6 +105,8 @@ export interface CodeGraphFile {
   lines: number;
   parse_errors: number;
   digest: string;
+  /** Export/import surface. Absent on graphs scanned before summaries existed. */
+  module?: ModuleSummary;
 }
 
 export interface CodeGraphEdge {
