@@ -6,6 +6,7 @@
     "src/code/extract.ts",
     "src/code/fs.ts",
     "src/code/limits.ts",
+    "src/code/modules.ts",
     "src/code/scan.ts",
     "src/code/validate.ts",
     "src/core/mapSession.ts",
@@ -14,5 +15,5 @@
     "src/m4/handlers.ts",
     "src/m4/server.ts"
   ],
-  "sha256": "ea597aa7dd0ee96db85bfcea9a9781f9f05b195ac9b134bd61040507b986b691"
+  "sha256": "042dea1105333de8cca0c62aa6fa68297422738f1437d9881eb6dd205be79c8a"
 }
