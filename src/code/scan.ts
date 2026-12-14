@@ -738,6 +738,7 @@ export async function scanCodebase(
       lines,
       parse_errors: extracted.parseErrors,
       digest,
+      module: extracted.summary,
     });
     extractedByFile.set(item.id, extracted);
   }

@@ -625,6 +625,229 @@ export function reachBuckets(
   };
 }
 
+/** How a file was linked to the changed symbol. */
+export type SymbolReason = 'direct' | 'reexported' | 'type-only';
+
+export interface SymbolReachEntry {
+  file: string;
+  reason: SymbolReason;
+  /** Symbol name as it reaches this file (the exported name at the hop that linked it). */
+  symbol: string;
+  /** Files the link passed through, changed file first. */
+  via: string[];
+  /** True when every hop on the way here was type-only. */
+  type_only: boolean;
+}
+
+export interface SymbolReachResult {
+  file: string;
+  symbol: string;
+  entries: SymbolReachEntry[];
+  truncated: boolean;
+  truncation_reason: string | null;
+  /** Files visited by the walk, for budget reporting. */
+  visited: number;
+}
+
+export interface SymbolReachOptions {
+  /** Maximum (file, symbol) pairs to visit. Defaults to CODE_LIMITS.maxListOutput. */
+  maxVisited?: number;
+  /** Maximum entries to return. */
+  maxEntries?: number;
+}
+
+interface ModuleIndex {
+  /** specifier -> resolved target file, per importing file and line. */
+  targetByLine: Map<string, string>;
+  /** files that re-export `name` from `from` (resolved), keyed by `${from}#${name}`. */
+  reexports: Map<string, { file: string; as: string; type_only: boolean }[]>;
+  /** star re-exports: `from` -> files that `export * from` it. */
+  starReexports: Map<string, { file: string; type_only: boolean }[]>;
+  /** importers: `${target}#${importedName}` -> importers. */
+  importers: Map<string, { file: string; type_only: boolean }[]>;
+  /** namespace importers: target -> files importing a namespace. */
+  namespaceImporters: Map<string, { file: string; accesses: Set<string>; escapes: boolean; type_only: boolean }[]>;
+}
+
+function buildModuleIndex(graph: CodeGraph): ModuleIndex {
+  const targetByLine = new Map<string, string>();
+  for (const e of graph.edges) {
+    targetByLine.set(`${e.from}#${e.line}`, e.to);
+  }
+  const index: ModuleIndex = {
+    targetByLine,
+    reexports: new Map(),
+    starReexports: new Map(),
+    importers: new Map(),
+    namespaceImporters: new Map(),
+  };
+
+  const add = <T>(map: Map<string, T[]>, key: string, value: T): void => {
+    const arr = map.get(key);
+    if (arr) arr.push(value);
+    else map.set(key, [value]);
+  };
+
+  for (const file of graph.files) {
+    const summary = file.module;
+    if (!summary) continue;
+    for (const imp of summary.imports) {
+      const target = targetByLine.get(`${file.id}#${imp.line}`);
+      if (!target) continue;
+      if (imp.form === 'namespace') {
+        add(index.namespaceImporters, target, {
+          file: file.id,
+          accesses: new Set(summary.namespace_accesses),
+          escapes: summary.namespace_escapes,
+          type_only: imp.type_only,
+        });
+        continue;
+      }
+      if (!imp.imported) continue;
+      add(index.importers, `${target}#${imp.imported}`, {
+        file: file.id,
+        type_only: imp.type_only,
+      });
+    }
+    for (const exp of summary.exports) {
+      if (!exp.from) continue;
+      const target = targetByLine.get(`${file.id}#${exp.line}`);
+      if (!target) continue;
+      if (exp.kind === 'reexport-star') {
+        add(index.starReexports, target, { file: file.id, type_only: exp.type_only });
+      } else if (exp.kind === 'reexport' && exp.imported) {
+        add(index.reexports, `${target}#${exp.imported}`, {
+          file: file.id,
+          as: exp.name,
+          type_only: exp.type_only,
+        });
+      }
+    }
+  }
+  return index;
+}
+
+/**
+ * Symbol-level reverse walk: who references `symbol` exported by `fileId`, following
+ * re-export edges (barrels) with a visited set. Syntax only, no type checker.
+ *
+ * The budget is the only cap. There is no depth number: a hub file that blows the budget
+ * reports why it stopped instead of silently cutting the list short.
+ */
+export function symbolReach(
+  graph: CodeGraph,
+  fileId: string,
+  symbol: string,
+  opts: SymbolReachOptions = {}
+): SymbolReachResult {
+  assertFileExists(graph, fileId);
+  const maxVisited = Math.max(1, opts.maxVisited ?? CODE_LIMITS.maxListOutput);
+  const maxEntries = Math.max(1, opts.maxEntries ?? CODE_LIMITS.maxListOutput);
+  const index = buildModuleIndex(graph);
+
+  const byFile = new Map<string, SymbolReachEntry>();
+  const visited = new Set<string>();
+  const queue: { file: string; symbol: string; via: string[]; typeOnly: boolean }[] = [
+    { file: fileId, symbol, via: [fileId], typeOnly: false },
+  ];
+  let truncated = false;
+  let truncationReason: string | null = null;
+
+  while (queue.length > 0) {
+    if (visited.size >= maxVisited) {
+      truncated = true;
+      truncationReason = `hit the ${maxVisited} symbol budget`;
+      break;
+    }
+    const node = queue.shift()!;
+    const key = `${node.file}#${node.symbol}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
+
+    const record = (
+      file: string,
+      reason: SymbolReason,
+      linkedSymbol: string,
+      via: string[],
+      typeOnly: boolean
+    ): void => {
+      const existing = byFile.get(file);
+      const candidate: SymbolReachEntry = {
+        file,
+        reason,
+        symbol: linkedSymbol,
+        via,
+        type_only: typeOnly,
+      };
+      if (!existing) {
+        byFile.set(file, candidate);
+        return;
+      }
+      // Keep the strongest reason: direct beats reexported beats type-only.
+      const rank = (r: SymbolReason): number => (r === 'direct' ? 3 : r === 'reexported' ? 2 : 1);
+      if (rank(candidate.reason) > rank(existing.reason)) byFile.set(file, candidate);
+      else if (rank(candidate.reason) === rank(existing.reason) && candidate.via.length < existing.via.length) {
+        byFile.set(file, candidate);
+      }
+    };
+
+    // 1) Direct importers of this file and symbol.
+    for (const importer of index.importers.get(key) ?? []) {
+      const typeOnly = node.typeOnly || importer.type_only;
+      record(
+        importer.file,
+        typeOnly ? 'type-only' : node.via.length > 1 ? 'reexported' : 'direct',
+        node.symbol,
+        [...node.via, importer.file],
+        typeOnly
+      );
+    }
+
+    // 2) Namespace importers: `ns.foo` is a reference; an escaped namespace could be anything.
+    for (const importer of index.namespaceImporters.get(node.file) ?? []) {
+      if (!importer.accesses.has(node.symbol) && !importer.escapes) continue;
+      const typeOnly = node.typeOnly || importer.type_only;
+      record(
+        importer.file,
+        typeOnly ? 'type-only' : node.via.length > 1 ? 'reexported' : 'direct',
+        node.symbol,
+        [...node.via, importer.file],
+        typeOnly
+      );
+    }
+
+    // 3) Re-export hops: this file re-exports the symbol from somewhere, so keep walking outward
+    //    under the name this file publishes.
+    // A re-exporting file breaks too when the name it re-exports disappears, so it is an
+    // answer in its own right, and the walk continues outward under the name it publishes.
+    for (const re of index.reexports.get(key) ?? []) {
+      const typeOnly = node.typeOnly || re.type_only;
+      record(re.file, typeOnly ? 'type-only' : 'reexported', re.as, [...node.via, re.file], typeOnly);
+      queue.push({ file: re.file, symbol: re.as, via: [...node.via, re.file], typeOnly });
+    }
+    // `export *` never re-exports a default.
+    const starTargets = node.symbol === 'default' ? [] : index.starReexports.get(node.file) ?? [];
+    for (const star of starTargets) {
+      const typeOnly = node.typeOnly || star.type_only;
+      record(star.file, typeOnly ? 'type-only' : 'reexported', node.symbol, [...node.via, star.file], typeOnly);
+      queue.push({ file: star.file, symbol: node.symbol, via: [...node.via, star.file], typeOnly });
+    }
+  }
+
+  const entries = [...byFile.values()]
+    .sort((a, b) => (a.file < b.file ? -1 : a.file > b.file ? 1 : 0))
+    .slice(0, maxEntries);
+
+  return {
+    file: fileId,
+    symbol,
+    entries,
+    truncated,
+    truncation_reason: truncationReason,
+    visited: visited.size,
+  };
+}
+
 export function isScanCoverageComplete(graph: CodeGraph): boolean {
   return (
     graph.config.paths_aliases_applied &&
@@ -814,6 +1037,43 @@ export function codeOverviewText(graph: CodeGraph, top = 10): string {
 
   lines.push('');
   lines.push(`BOUNDARY: ${CODE_DISCLAIMER_LINE}`);
+  return `${lines.join('\n')}\n`;
+}
+
+/**
+ * Plain-text symbol reach: who references one exported symbol, and how the link was made.
+ * Appended to the reach output when a symbol is named; it does not replace the buckets.
+ */
+export function symbolReachText(
+  graph: CodeGraph,
+  fileId: string,
+  symbol: string,
+  opts: SymbolReachOptions = {}
+): string {
+  const res = symbolReach(graph, fileId, symbol, opts);
+  const lines: string[] = [];
+  lines.push('');
+  lines.push(`SYMBOL REACH FOR ${cleanData(fileId, 180)}#${cleanData(symbol, 80)}:`);
+  lines.push(
+    '- reason per answer: direct (imports the symbol from this file), reexported (reaches it through a barrel or re-export), type-only (the link is type-only, so it breaks the type check and not the runtime)'
+  );
+  if (res.entries.length === 0) {
+    lines.push('- no static reference found in this scan');
+  } else {
+    for (const entry of res.entries) {
+      const chain =
+        entry.via.length > 2
+          ? ` path: ${entry.via.map((p) => cleanData(p, 120)).join(' -> ')}`
+          : '';
+      const testTag = looksLikeTestPath(entry.file) ? ' [looks like a test (path heuristic)]' : '';
+      lines.push(
+        `- ${cleanData(entry.file, 140)} (${entry.reason}, ${entry.type_only ? 'type-only' : 'runtime'})${testTag}${chain}`
+      );
+    }
+  }
+  if (res.truncated) {
+    lines.push(`TRUNCATED: ${res.truncation_reason ?? 'budget reached'}; ${res.visited} symbol(s) visited.`);
+  }
   return `${lines.join('\n')}\n`;
 }
 

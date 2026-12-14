@@ -1,5 +1,6 @@
 import ts from 'typescript';
-import type { EdgeKind } from './types.js';
+import { summarizeModule } from './modules.js';
+import type { EdgeKind, ModuleSummary } from './types.js';
 
 if (!ts.version.startsWith('5.')) {
   throw new Error(`Faultgraph needs TypeScript 5.x; found ${ts.version}`);
@@ -19,6 +20,8 @@ export interface ExtractedReference {
 export interface FileExtractionResult {
   references: ExtractedReference[];
   parseErrors: number;
+  /** Export/import surface for the symbol-level walk. */
+  summary: ModuleSummary;
 }
 
 export function scriptKindFromPath(filePath: string): ts.ScriptKind {
@@ -239,5 +242,5 @@ export function extractSourceReferences(
 
   visit(sourceFile);
 
-  return { references, parseErrors };
+  return { references, parseErrors, summary: summarizeModule(sourceFile) };
 }
