@@ -31,6 +31,20 @@ function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {
 }
 
 /**
+ * A stable fingerprint of a declaration: its text with whitespace collapsed and comments
+ * removed, so reformatting does not read as a change but a changed parameter list does.
+ */
+function signatureOf(sourceFile: ts.SourceFile, node: ts.Node): string {
+  return node
+    .getText(sourceFile)
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/\/\/[^\n]*/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 400);
+}
+
+/**
  * Per-file module summary: what this file exports (local and re-exported, with the source
  * specifier and the name it re-exports), what it imports (imported name, local name, form,
  * type-only), and how any namespace import is used. Syntax only; no type checker.
@@ -124,6 +138,7 @@ export function summarizeModule(sourceFile: ts.SourceFile): ModuleSummary {
           local: declarationName(stmt) ?? 'default',
           type_only: isTypeOnlyDeclaration(stmt),
           line: lineOf(sourceFile, stmt),
+          signature: signatureOf(sourceFile, stmt),
         });
       } else if (ts.isVariableStatement(stmt)) {
         for (const decl of stmt.declarationList.declarations) {
@@ -135,6 +150,7 @@ export function summarizeModule(sourceFile: ts.SourceFile): ModuleSummary {
               local: name,
               type_only: false,
               line: lineOf(sourceFile, stmt),
+              signature: signatureOf(sourceFile, stmt),
             });
           }
         }
@@ -147,6 +163,7 @@ export function summarizeModule(sourceFile: ts.SourceFile): ModuleSummary {
             local: name,
             type_only: isTypeOnlyDeclaration(stmt),
             line: lineOf(sourceFile, stmt),
+            signature: signatureOf(sourceFile, stmt),
           });
         }
       }
