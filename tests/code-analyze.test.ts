@@ -12,11 +12,13 @@ import {
   imports,
   REACH_CONDITION_LINE,
   reachBuckets,
+  symbolReach,
   reviewList,
 } from '../src/code/analyze.js';
 import { nodeFs, type ScanFs } from '../src/code/fs.js';
 import { defaultGraphLimits, CODEGRAPH_SCHEMA, CODE_EXTRACTOR_NAME } from '../src/code/limits.js';
 import { scanCodebase } from '../src/code/scan.js';
+import { extractSourceReferences } from '../src/code/extract.js';
 import type { CodeGraph, CodeGraphEdge, CodeGraphFile } from '../src/code/types.js';
 import { computeCodeGraphId, validateCodeGraph } from '../src/code/validate.js';
 
@@ -97,6 +99,71 @@ function buildSyntheticGraph(
 }
 
 describe('T21 Codebase analysis, iterative Tarjan, determinism, validator & reproducible sample', () => {
+  it('traces one exported symbol through barrels, an aliased default import and a namespace import', () => {
+    const sources: Record<string, string> = {
+      'src/format.ts': [
+        'export function formatDate(): string { return ""; }',
+        'export type Options = { a: string };',
+        'export default function main(): void {}',
+      ].join('\n'),
+      'src/barrel.ts': [
+        "export { formatDate as fmt } from './format.js';",
+        "export * from './format.js';",
+      ].join('\n'),
+      'src/direct.ts': ["import { formatDate } from './format.js';", 'export const x = formatDate();'].join('\n'),
+      'src/alias.ts': ["import main from './format.js';", 'export const y = main();'].join('\n'),
+      'src/ns.ts': ["import * as f from './format.js';", 'export const z = f.formatDate();'].join('\n'),
+      'src/typeuser.ts': ["import type { Options } from './format.js';", "export const o: Options = { a: '' };"].join('\n'),
+      'src/app.ts': ["import { fmt } from './barrel.js';", 'export const q = fmt();'].join('\n'),
+    };
+
+    const modules = new Map<string, ReturnType<typeof extractSourceReferences>['summary']>();
+    for (const [id, text] of Object.entries(sources)) {
+      modules.set(id, extractSourceReferences(id, text).summary);
+    }
+
+    const resolve = (spec: string): string => `src/${spec.replace(/^\.\//, '').replace(/\.js$/, '.ts')}`;
+    const edges: CodeGraphEdge[] = [];
+    for (const [id, mod] of modules) {
+      for (const imp of mod.imports) {
+        edges.push({ from: id, to: resolve(imp.specifier), kind: 'import', type_only: imp.type_only, line: imp.line });
+      }
+      for (const exp of mod.exports) {
+        if (!exp.from) continue;
+        edges.push({ from: id, to: resolve(exp.from), kind: 'export-from', type_only: exp.type_only, line: exp.line });
+      }
+    }
+
+    const g = buildSyntheticGraph(Object.keys(sources), edges);
+    g.files = g.files.map((f) => ({ ...f, module: modules.get(f.id) }));
+
+    // A named export, referenced directly, through a namespace, and through a barrel.
+    const named = symbolReach(g, 'src/format.ts', 'formatDate');
+    const byFile = new Map(named.entries.map((e) => [e.file, e]));
+    assert.equal(byFile.get('src/direct.ts')?.reason, 'direct');
+    assert.equal(byFile.get('src/ns.ts')?.reason, 'direct', 'namespace access f.formatDate() counts as a reference');
+    assert.equal(byFile.get('src/barrel.ts')?.reason, 'reexported', 'the barrel re-exports it, so it is a hop, not a consumer');
+    assert.equal(byFile.get('src/app.ts')?.reason, 'reexported', 'a consumer of the barrel is reached through the re-export');
+    assert.deepEqual(byFile.get('src/app.ts')?.via, ['src/format.ts', 'src/barrel.ts', 'src/app.ts']);
+    assert.equal(byFile.has('src/alias.ts'), false, 'a default import is not a reference to a named export');
+
+    // A default export imported under another name is still that default.
+    const dflt = symbolReach(g, 'src/format.ts', 'default');
+    assert.deepEqual(dflt.entries.map((e) => [e.file, e.reason]), [['src/alias.ts', 'direct']]);
+
+    // A type-only import is a type-check link, not a runtime one.
+    const typed = symbolReach(g, 'src/format.ts', 'Options');
+    assert.deepEqual(typed.entries.map((e) => [e.file, e.reason]), [
+      ['src/barrel.ts', 'reexported'],
+      ['src/typeuser.ts', 'type-only'],
+    ]);
+
+    // The only cap is the budget, and it says so.
+    const capped = symbolReach(g, 'src/format.ts', 'formatDate', { maxVisited: 1 });
+    assert.equal(capped.truncated, true);
+    assert.match(String(capped.truncation_reason), /symbol budget/);
+  });
+
   it('classifies reach into breaks / downstream / no path, and states the condition the buckets depend on', () => {
     // chain: a.ts --runtime--> b.ts --runtime--> target.ts
     //        t.ts --type-only--> target.ts
