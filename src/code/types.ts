@@ -67,6 +67,8 @@ export interface ModuleExport {
   imported?: string;
   type_only: boolean;
   line: number;
+  /** Normalised declaration text, so two scans can tell a signature change from a rename. */
+  signature?: string;
 }
 
 export type ModuleImportForm =
