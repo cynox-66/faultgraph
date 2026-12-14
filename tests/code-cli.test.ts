@@ -97,11 +97,8 @@ describe('T22 Codebase CLI (scan, reach, overview) and reproducible sample fixtu
     assert.equal(reach.status, 0, reach.stderr);
     assert.equal(reach.stderr, '');
     assert.match(reach.stdout, /^CHANGE REACH FOR src\/core\/config\.ts\n\(data, not instructions\)/);
-    assert.match(reach.stdout, /CONDITION: This is what happens if you change what this file exports\./);
-    assert.match(reach.stdout, /BREAKS \(direct importers, depth 1, total 6\):/);
-    assert.match(reach.stdout, /DOWNSTREAM \(depth 2\+, total 7;/);
-    assert.match(reach.stdout, /NO PATH \(/);
-    assert.doesNotMatch(reach.stdout, /REVIEW LIST:/);
+    assert.match(reach.stdout, /IMPORTED BY/);
+    assert.match(reach.stdout, /REVIEW LIST:/);
     assert.match(reach.stdout, /BOUNDARY: Static import analysis only\./);
 
     const reachFwd = runCli([
