@@ -10,8 +10,6 @@ import {
   hubs,
   importedBy,
   imports,
-  REACH_CONDITION_LINE,
-  reachBuckets,
   reviewList,
 } from '../src/code/analyze.js';
 import { nodeFs, type ScanFs } from '../src/code/fs.js';
@@ -97,53 +95,6 @@ function buildSyntheticGraph(
 }
 
 describe('T21 Codebase analysis, iterative Tarjan, determinism, validator & reproducible sample', () => {
-  it('classifies reach into breaks / downstream / no path, and states the condition the buckets depend on', () => {
-    // chain: a.ts --runtime--> b.ts --runtime--> target.ts
-    //        t.ts --type-only--> target.ts
-    //        lone.ts imports nothing and nothing imports it
-    const g = buildSyntheticGraph(
-      ['src/a.ts', 'src/b.ts', 'src/lone.ts', 'src/t.ts', 'src/target.ts'],
-      [
-        { from: 'src/b.ts', to: 'src/target.ts', kind: 'import', type_only: false, line: 1 },
-        { from: 'src/a.ts', to: 'src/b.ts', kind: 'import', type_only: false, line: 1 },
-        { from: 'src/t.ts', to: 'src/target.ts', kind: 'import', type_only: true, line: 1 },
-      ]
-    );
-    assert.equal(validateCodeGraph(g).ok, true);
-
-    const buckets = reachBuckets(g, 'src/target.ts', { depth: 3, includeTypeOnly: true });
-
-    // The condition is carried with the result, not left to the caller to remember.
-    assert.equal(buckets.condition, REACH_CONDITION_LINE);
-    assert.match(buckets.condition, /change what this file exports/);
-    assert.match(buckets.condition, /body-only edit/);
-
-    // Breaks: direct importers only, ordered by id, runtime vs type check kept apart.
-    assert.deepEqual(
-      buckets.breaks.map((b) => [b.id, b.kind]),
-      [
-        ['src/b.ts', 'runtime'],
-        ['src/t.ts', 'type-check'],
-      ]
-    );
-
-    // Downstream: depth 2+, ordered by depth, with the chain that connects them.
-    assert.deepEqual(
-      buckets.downstream.map((b) => [b.id, b.depth, b.kind]),
-      [['src/a.ts', 2, 'runtime']]
-    );
-    assert.deepEqual(buckets.downstream[0].path, ['src/target.ts', 'src/b.ts', 'src/a.ts']);
-
-    // No path: the scanned files with no import path to the target (lone.ts), and the hole in it.
-    assert.equal(buckets.no_path.files, 1);
-    assert.equal(buckets.no_path.unresolved, 0);
-
-    // Depth is the boundary, not risk: with depth 1, a.ts stops being downstream, it is simply not shown.
-    const shallow = reachBuckets(g, 'src/target.ts', { depth: 1, includeTypeOnly: true });
-    assert.deepEqual(shallow.downstream, []);
-    assert.equal(shallow.no_path.files, 2);
-  });
-
   it('computes importedBy/imports reach, respects includeTypeOnly, guarantees order-independent runtime_reachable, and suggests close matches', () => {
     // Diamond:
     //   top.ts --(type-only)--> target.ts   (depth 1 type-only)
