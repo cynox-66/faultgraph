@@ -10,6 +10,7 @@ import {
   symbolReachText,
   type ReachDirection,
 } from './analyze.js';
+import { typeCheckCone, typeCheckText } from './typecheck.js';
 import { nodeFs } from './fs.js';
 import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
@@ -26,6 +27,7 @@ function printUsage(): void {
       '    (--fixed-meta is for reproducible fixtures only; the timestamp is artificial and the scan is not a record of when it ran)\n' +
       '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only] [--symbol NAME]\n' +
       '  npm run code:diff -- <old-codegraph.json> <new-codegraph.json>\n' +
+      '  npm run code:typecheck -- <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
       '  npm run code:overview -- <codegraph.json> [--top N]'
   );
 }
@@ -283,6 +285,38 @@ function runReachCommand(args: string[]): number {
   return 0;
 }
 
+function runTypeCheckCommand(args: string[]): number {
+  let maxFiles = 2000;
+  const positional: string[] = [];
+  for (let i = 0; i < args.length; i++) {
+    const a = args[i];
+    if (a === '--max-files') {
+      const next = args[i + 1];
+      const num = Number(next);
+      if (!next || !Number.isInteger(num) || num < 1) {
+        console.error('--max-files must be a positive integer');
+        return 2;
+      }
+      maxFiles = num;
+      i += 1;
+    } else if (a.startsWith('--')) {
+      console.error(`Unknown flag "${a}"`);
+      return 2;
+    } else {
+      positional.push(a);
+    }
+  }
+  if (positional.length < 3) {
+    printUsage();
+    return 2;
+  }
+  const [rootDir, graphPath, ...changed] = positional;
+  const graph = loadValidatedCodeGraph(graphPath);
+  const result = typeCheckCone(rootDir, graph, changed, { maxFiles });
+  process.stdout.write(typeCheckText(result, changed));
+  return 0;
+}
+
 function runDiffCommand(args: string[]): number {
   const paths: string[] = [];
   for (const a of args) {
@@ -345,6 +379,8 @@ async function main(): Promise<void> {
     code = await runScanCommand(rest);
   } else if (sub === 'reach') {
     code = runReachCommand(rest);
+  } else if (sub === 'typecheck') {
+    code = runTypeCheckCommand(rest);
   } else if (sub === 'diff') {
     code = runDiffCommand(rest);
   } else if (sub === 'overview') {
