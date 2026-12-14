@@ -1,6 +1,6 @@
 {
   "schema": "faultline.codegraph/1",
-  "graph_id": "cg-4b8fc913c1b7",
+  "graph_id": "cg-d447ed0bd199",
   "root_label": "sample-project",
   "source": {
     "kind": "local-folder"
@@ -27,7 +27,38 @@
       "bytes": 248,
       "lines": 10,
       "parse_errors": 0,
-      "digest": "e8d19f514a1a6d6e"
+      "digest": "e8d19f514a1a6d6e",
+      "module": {
+        "exports": [
+          {
+            "name": "formatResponse",
+            "kind": "local",
+            "local": "formatResponse",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/config",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "@core/types",
+            "form": "named",
+            "imported": "ApiResponse",
+            "local": "ApiResponse",
+            "type_only": true,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/api/handlers.ts",
@@ -35,7 +66,60 @@
       "bytes": 442,
       "lines": 14,
       "parse_errors": 0,
-      "digest": "e08b9c0cc6692385"
+      "digest": "e08b9c0cc6692385",
+      "module": {
+        "exports": [
+          {
+            "name": "handleLogin",
+            "kind": "local",
+            "local": "handleLogin",
+            "type_only": false,
+            "line": 7
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "../auth/session.js",
+            "form": "named",
+            "imported": "isSessionActive",
+            "local": "isSessionActive",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "../data/cache.js",
+            "form": "named",
+            "imported": "putCachedSession",
+            "local": "putCachedSession",
+            "type_only": false,
+            "line": 2
+          },
+          {
+            "specifier": "./formatter.js",
+            "form": "named",
+            "imported": "formatResponse",
+            "local": "formatResponse",
+            "type_only": false,
+            "line": 3
+          },
+          {
+            "specifier": "undeclared-metrics-agent",
+            "form": "side-effect",
+            "type_only": false,
+            "line": 4
+          },
+          {
+            "specifier": "@core/types",
+            "form": "named",
+            "imported": "UserSession",
+            "local": "UserSession",
+            "type_only": true,
+            "line": 5
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/api/plugins/audit.ts",
@@ -43,7 +127,30 @@
       "bytes": 134,
       "lines": 6,
       "parse_errors": 0,
-      "digest": "e2e3307e171a061e"
+      "digest": "e2e3307e171a061e",
+      "module": {
+        "exports": [
+          {
+            "name": "recordAudit",
+            "kind": "local",
+            "local": "recordAudit",
+            "type_only": false,
+            "line": 3
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/logger",
+            "form": "named",
+            "imported": "logEvent",
+            "local": "logEvent",
+            "type_only": false,
+            "line": 1
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/api/router.ts",
@@ -51,7 +158,38 @@
       "bytes": 402,
       "lines": 14,
       "parse_errors": 0,
-      "digest": "d1f48c189a786dff"
+      "digest": "d1f48c189a786dff",
+      "module": {
+        "exports": [
+          {
+            "name": "dispatch",
+            "kind": "local",
+            "local": "dispatch",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "../auth/session.js",
+            "form": "named",
+            "imported": "createSession",
+            "local": "createSession",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "./handlers.js",
+            "form": "named",
+            "imported": "handleLogin",
+            "local": "handleLogin",
+            "type_only": false,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/auth/session.ts",
@@ -59,7 +197,53 @@
       "bytes": 399,
       "lines": 16,
       "parse_errors": 0,
-      "digest": "c4c5a441a9bf9d81"
+      "digest": "c4c5a441a9bf9d81",
+      "module": {
+        "exports": [
+          {
+            "name": "createSession",
+            "kind": "local",
+            "local": "createSession",
+            "type_only": false,
+            "line": 5
+          },
+          {
+            "name": "isSessionActive",
+            "kind": "local",
+            "local": "isSessionActive",
+            "type_only": false,
+            "line": 13
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/config",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "@core/types",
+            "form": "named",
+            "imported": "UserSession",
+            "local": "UserSession",
+            "type_only": true,
+            "line": 2
+          },
+          {
+            "specifier": "./tokens.js",
+            "form": "named",
+            "imported": "verifyToken",
+            "local": "verifyToken",
+            "type_only": false,
+            "line": 3
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/auth/tokens.ts",
@@ -67,7 +251,45 @@
       "bytes": 303,
       "lines": 12,
       "parse_errors": 0,
-      "digest": "117c81d67a86c81a"
+      "digest": "117c81d67a86c81a",
+      "module": {
+        "exports": [
+          {
+            "name": "refreshSession",
+            "kind": "local",
+            "local": "refreshSession",
+            "type_only": false,
+            "line": 9
+          },
+          {
+            "name": "verifyToken",
+            "kind": "local",
+            "local": "verifyToken",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/logger",
+            "form": "named",
+            "imported": "logEvent",
+            "local": "logEvent",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "./session.js",
+            "form": "named",
+            "imported": "createSession",
+            "local": "createSession",
+            "type_only": false,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/core/config.ts",
@@ -75,7 +297,28 @@
       "bytes": 173,
       "lines": 12,
       "parse_errors": 0,
-      "digest": "cdabc558c385e2b8"
+      "digest": "cdabc558c385e2b8",
+      "module": {
+        "exports": [
+          {
+            "name": "AppConfig",
+            "kind": "local",
+            "local": "AppConfig",
+            "type_only": true,
+            "line": 1
+          },
+          {
+            "name": "defaultConfig",
+            "kind": "local",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 7
+          }
+        ],
+        "imports": [],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/core/logger.ts",
@@ -83,7 +326,30 @@
       "bytes": 170,
       "lines": 6,
       "parse_errors": 0,
-      "digest": "9ef877fc3d1c94ef"
+      "digest": "9ef877fc3d1c94ef",
+      "module": {
+        "exports": [
+          {
+            "name": "logEvent",
+            "kind": "local",
+            "local": "logEvent",
+            "type_only": false,
+            "line": 3
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "./config.js",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 1
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/core/types.ts",
@@ -91,7 +357,28 @@
       "bytes": 156,
       "lines": 11,
       "parse_errors": 0,
-      "digest": "899b103b9ca4a6a3"
+      "digest": "899b103b9ca4a6a3",
+      "module": {
+        "exports": [
+          {
+            "name": "ApiResponse",
+            "kind": "local",
+            "local": "ApiResponse",
+            "type_only": true,
+            "line": 7
+          },
+          {
+            "name": "UserSession",
+            "kind": "local",
+            "local": "UserSession",
+            "type_only": true,
+            "line": 1
+          }
+        ],
+        "imports": [],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/data/cache.ts",
@@ -99,7 +386,38 @@
       "bytes": 269,
       "lines": 10,
       "parse_errors": 0,
-      "digest": "a6cdea0cb2797c44"
+      "digest": "a6cdea0cb2797c44",
+      "module": {
+        "exports": [
+          {
+            "name": "putCachedSession",
+            "kind": "local",
+            "local": "putCachedSession",
+            "type_only": false,
+            "line": 6
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/types",
+            "form": "named",
+            "imported": "UserSession",
+            "local": "UserSession",
+            "type_only": true,
+            "line": 1
+          },
+          {
+            "specifier": "./store.js",
+            "form": "named",
+            "imported": "saveSession",
+            "local": "saveSession",
+            "type_only": false,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/data/store.ts",
@@ -107,7 +425,61 @@
       "bytes": 357,
       "lines": 11,
       "parse_errors": 0,
-      "digest": "72bec2125f526f81"
+      "digest": "72bec2125f526f81",
+      "module": {
+        "exports": [
+          {
+            "name": "saveSession",
+            "kind": "local",
+            "local": "saveSession",
+            "type_only": false,
+            "line": 8
+          },
+          {
+            "name": "sessionSchema",
+            "kind": "local",
+            "local": "sessionSchema",
+            "type_only": false,
+            "line": 6
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/config",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "@core/logger",
+            "form": "named",
+            "imported": "logEvent",
+            "local": "logEvent",
+            "type_only": false,
+            "line": 2
+          },
+          {
+            "specifier": "@core/types",
+            "form": "named",
+            "imported": "UserSession",
+            "local": "UserSession",
+            "type_only": true,
+            "line": 3
+          },
+          {
+            "specifier": "zod",
+            "form": "named",
+            "imported": "z",
+            "local": "z",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/index.ts",
@@ -115,7 +487,54 @@
       "bytes": 325,
       "lines": 11,
       "parse_errors": 0,
-      "digest": "5af7b2d6f961c730"
+      "digest": "5af7b2d6f961c730",
+      "module": {
+        "exports": [
+          {
+            "name": "startApp",
+            "kind": "local",
+            "local": "startApp",
+            "type_only": false,
+            "line": 6
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "node:path",
+            "form": "default",
+            "imported": "default",
+            "local": "path",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "@core/config",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 2
+          },
+          {
+            "specifier": "./api/router.js",
+            "form": "named",
+            "imported": "dispatch",
+            "local": "dispatch",
+            "type_only": false,
+            "line": 3
+          },
+          {
+            "specifier": "./jobs/sync.js",
+            "form": "named",
+            "imported": "runSync",
+            "local": "runSync",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "src/jobs/sync.ts",
@@ -123,7 +542,46 @@
       "bytes": 308,
       "lines": 9,
       "parse_errors": 0,
-      "digest": "51ed5c41407a2e10"
+      "digest": "51ed5c41407a2e10",
+      "module": {
+        "exports": [
+          {
+            "name": "runSync",
+            "kind": "local",
+            "local": "runSync",
+            "type_only": false,
+            "line": 5
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "@core/logger",
+            "form": "named",
+            "imported": "logEvent",
+            "local": "logEvent",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "../data/store.js",
+            "form": "named",
+            "imported": "saveSession",
+            "local": "saveSession",
+            "type_only": false,
+            "line": 2
+          },
+          {
+            "specifier": "./missing-helper.js",
+            "form": "named",
+            "imported": "missingHelper",
+            "local": "missingHelper",
+            "type_only": false,
+            "line": 3
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "tests/router.test.ts",
@@ -131,7 +589,38 @@
       "bytes": 233,
       "lines": 8,
       "parse_errors": 0,
-      "digest": "52cef4653156a7f9"
+      "digest": "52cef4653156a7f9",
+      "module": {
+        "exports": [
+          {
+            "name": "verifyRouter",
+            "kind": "local",
+            "local": "verifyRouter",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "../src/api/router.js",
+            "form": "named",
+            "imported": "dispatch",
+            "local": "dispatch",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "@core/config",
+            "form": "named",
+            "imported": "defaultConfig",
+            "local": "defaultConfig",
+            "type_only": false,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     },
     {
       "id": "tests/session.test.ts",
@@ -139,7 +628,46 @@
       "bytes": 293,
       "lines": 9,
       "parse_errors": 0,
-      "digest": "890a36e4d870bfc9"
+      "digest": "890a36e4d870bfc9",
+      "module": {
+        "exports": [
+          {
+            "name": "verifySession",
+            "kind": "local",
+            "local": "verifySession",
+            "type_only": false,
+            "line": 4
+          }
+        ],
+        "imports": [
+          {
+            "specifier": "../src/auth/session.js",
+            "form": "named",
+            "imported": "createSession",
+            "local": "createSession",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "../src/auth/session.js",
+            "form": "named",
+            "imported": "isSessionActive",
+            "local": "isSessionActive",
+            "type_only": false,
+            "line": 1
+          },
+          {
+            "specifier": "../src/auth/tokens.js",
+            "form": "named",
+            "imported": "refreshSession",
+            "local": "refreshSession",
+            "type_only": false,
+            "line": 2
+          }
+        ],
+        "namespace_accesses": [],
+        "namespace_escapes": false
+      }
     }
   ],
   "edges": [
