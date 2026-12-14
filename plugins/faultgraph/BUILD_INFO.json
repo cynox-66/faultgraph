@@ -15,5 +15,127 @@
     "src/m4/handlers.ts",
     "src/m4/server.ts"
   ],
-  "sha256": "e1eadfc6681a0c31c667dded637cfdbc3c38975ba00fbae34c38fff2333296a3"
+  "sha256": "e1eadfc6681a0c31c667dded637cfdbc3c38975ba00fbae34c38fff2333296a3",
+  "outputs": [
+    {
+      "path": "THIRD_PARTY_LICENSES.md",
+      "sha256": "e20b189b6ef7e84e6ce40f5a0bea629267bb91e4fa12d0c3d4a9874a302e1ccc"
+    },
+    {
+      "path": "dist/src/m4/app/index.html",
+      "sha256": "9c165a823fd97edf1153a48e76fd6df60d2810c74f44bcbfef9a303375f1a6cd"
+    },
+    {
+      "path": "dist/src/m4/assets/app-code-map.png",
+      "sha256": "2f6ac3023d53d306896b612a4eff464ddb6479fbe66aa0d0cf3c85066ad2ee45"
+    },
+    {
+      "path": "dist/src/m4/assets/apple-touch-icon.png",
+      "sha256": "630a50e591a2e906c75973c6384eb6c9fb61362aadd628e0402c1b261a6cd84e"
+    },
+    {
+      "path": "dist/src/m4/assets/favicon.svg",
+      "sha256": "2b75d582bd8bfb95b897a50192effb014248b1e6d763b9e0e59528d11c9f62f1"
+    },
+    {
+      "path": "dist/src/m4/assets/fonts/Bricolage-Grotesque.woff2",
+      "sha256": "85f55a58a31e61a2e19e8bb25fed503181bf2a6b4cab76c589992cfaac377447"
+    },
+    {
+      "path": "dist/src/m4/assets/fonts/Geist-Mono.woff2",
+      "sha256": "cd8800999070b729e1cc0bf7a48da6c3ac096a044251171b9a7574b56d96d4b4"
+    },
+    {
+      "path": "dist/src/m4/assets/fonts/Geist.woff2",
+      "sha256": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e"
+    },
+    {
+      "path": "dist/src/m4/assets/og.png",
+      "sha256": "c649d4e73d0b6cf91bcba4f6068a5e19dd9ca35a980ad006727810676bd20609"
+    },
+    {
+      "path": "dist/src/m4/cli.mjs",
+      "sha256": "75745cacd4464d0564dd119794a9571934dd35ec926ebc6f815ee7acaa475b40"
+    },
+    {
+      "path": "dist/src/m4/compare.html",
+      "sha256": "caa061d5a41a37c29eb00c1b41e30d6da3f610632e9d7570a7f99df969074c78"
+    },
+    {
+      "path": "dist/src/m4/docs.html",
+      "sha256": "b59218caa858bbcc3d94bd0318416ebc6d17e7a26fa3e31c9cc10f9e11d53eff"
+    },
+    {
+      "path": "dist/src/m4/faq.html",
+      "sha256": "8a7b72822e5114cd40ebd0f76bb960a4bec6e978899a079e521b70ca023db95e"
+    },
+    {
+      "path": "dist/src/m4/how-it-works.html",
+      "sha256": "b6ef325eca15832beeb1bcb854aee994c6af2c7611e992bda82f38aa9a87cc23"
+    },
+    {
+      "path": "dist/src/m4/index.html",
+      "sha256": "daf66a4e589876347ebe332c7e03ab40e1b75c4806ab51db78d5b45b2b72e206"
+    },
+    {
+      "path": "dist/src/m4/l/Bricolage-Grotesque-C23fTOVi.woff2",
+      "sha256": "85f55a58a31e61a2e19e8bb25fed503181bf2a6b4cab76c589992cfaac377447"
+    },
+    {
+      "path": "dist/src/m4/l/Geist-DjL33-gN.woff2",
+      "sha256": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e"
+    },
+    {
+      "path": "dist/src/m4/l/Geist-Mono-X_5orZeX.woff2",
+      "sha256": "cd8800999070b729e1cc0bf7a48da6c3ac096a044251171b9a7574b56d96d4b4"
+    },
+    {
+      "path": "dist/src/m4/l/GraphPlayground-D6hFFDdq.js",
+      "sha256": "3d17e2d2e6b0374c45cac118bf78b8d2bdf4d6c2a944b2bdb2aa2eabf83499c5"
+    },
+    {
+      "path": "dist/src/m4/l/index-C4HtL0Le.css",
+      "sha256": "baf195133ba1992977e6c8467a96f76b2767af6d7369532f146b29e79a9bdaaa"
+    },
+    {
+      "path": "dist/src/m4/l/index-DKGSQOOX.js",
+      "sha256": "35fb6097312ae988df44c8ea725fbf995001d14ce852093ea0615cce35224572"
+    },
+    {
+      "path": "dist/src/m4/maps.html",
+      "sha256": "bc26a8ea207d72308d240f3565c48bb673f7f37a10640d5499ca801bfb019f4d"
+    },
+    {
+      "path": "dist/src/m4/pricing.html",
+      "sha256": "cdd92ca3a47a7fa096d5ef762fdf14cd65ee35b0c62b261c4f3be6166f39cb3c"
+    },
+    {
+      "path": "dist/src/m4/robots.txt",
+      "sha256": "7ee501cfc2fb629743d5fa5288530b626d644dc73a5a02852fb492bc5614242f"
+    },
+    {
+      "path": "dist/src/m4/setup.html",
+      "sha256": "1b9b36a966ef9ddd2d63a09f71d63fee933f98f74d39cd3ca99cb7e2f8b458e0"
+    },
+    {
+      "path": "dist/src/m4/site.css",
+      "sha256": "deeb27ad565c5eb87f74ac813924c3912a187c6fa9bc805b981879e87df74000"
+    },
+    {
+      "path": "dist/src/m4/site.js",
+      "sha256": "3b8d2aa1a6f27387015ad465724c72f11921f7f68adf1c5087c51c6bbad4e9ba"
+    },
+    {
+      "path": "dist/src/m4/sitemap.xml",
+      "sha256": "448702078cfcf87163d00861cb46c3db4fdc1dbcd55f39036992fcdc3d0d3d28"
+    },
+    {
+      "path": "dist/src/m4/use-cases.html",
+      "sha256": "31f49a9cb574ccc2412fb47d5f38fc821c56ff3da57e593880afbe4af2e6bdfb"
+    },
+    {
+      "path": "dist/src/m4/why-faultgraph.html",
+      "sha256": "876d554fc206b03aec7397333478297c51748221664762fa839938275126db93"
+    }
+  ]
 }

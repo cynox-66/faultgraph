@@ -5,6 +5,6 @@ dist/
 .playwright-mcp/
 
 # prebuilt plugin bundle is committed on purpose (scripts/build-plugin.mjs)
-!plugins/faultline/dist/
+!plugins/faultgraph/dist/
 .vercel
 .env*

@@ -43,6 +43,30 @@ describe('prebuilt plugin bundle (plugins/faultgraph)', () => {
     assert.equal(h.digest('hex'), info.sha256, 'plugin bundle is stale: run npm run build:plugin and commit the result');
   });
 
+  it('ships every file the build emits, with matching contents', () => {
+    const info = readJson(path.join(plug, 'BUILD_INFO.json')) as { outputs?: { path: string; sha256: string }[] };
+    assert.ok(Array.isArray(info.outputs) && info.outputs.length > 0, 'BUILD_INFO.json records the emitted files: run npm run build:plugin');
+    const onDisk = new Set<string>();
+    const walk = (dir: string) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const p = path.join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (!e.name.startsWith('.')) onDisk.add(path.relative(plug, p).split(path.sep).join('/'));
+      }
+    };
+    walk(path.join(plug, 'dist'));
+    onDisk.add('THIRD_PARTY_LICENSES.md');
+    const recorded = new Map(info.outputs.map((o) => [o.path, o.sha256]));
+    const missing = [...recorded.keys()].filter((f) => !onDisk.has(f));
+    const extra = [...onDisk].filter((f) => !recorded.has(f));
+    assert.deepEqual(missing, [], 'files the build emits are missing from the repo: check .gitignore, then rebuild and commit them');
+    assert.deepEqual(extra, [], 'files present that the build did not emit: rebuild and commit, or remove them');
+    for (const [f, sha] of recorded) {
+      const actual = crypto.createHash('sha256').update(fs.readFileSync(path.join(plug, f))).digest('hex');
+      assert.equal(actual, sha, `${f} does not match the build output: run npm run build:plugin and commit the result`);
+    }
+  });
+
   it('ships third-party notices for every bundled package and a pointer in the bundle', () => {
     const doc = fs.readFileSync(path.join(plug, 'THIRD_PARTY_LICENSES.md'), 'utf8');
     for (const pkg of ['@modelcontextprotocol/sdk', 'typescript', 'zod', 'ajv']) assert.ok(doc.includes(`## ${pkg} `), `${pkg} notice present`);
