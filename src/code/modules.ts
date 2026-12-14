@@ -35,8 +35,32 @@ function lineOf(sourceFile: ts.SourceFile, node: ts.Node): number {
  * removed, so reformatting does not read as a change but a changed parameter list does.
  */
 function signatureOf(sourceFile: ts.SourceFile, node: ts.Node): string {
-  return node
-    .getText(sourceFile)
+  // The header only, never the body: a body-only edit is not a surface change, and a rename
+  // inside a body must not ripple into unrelated exports.
+  const header = (from: ts.Node, body: ts.Node): string =>
+    sourceFile.text.slice(from.getStart(sourceFile), body.getStart(sourceFile));
+
+  let text: string;
+  if (ts.isVariableStatement(node)) {
+    text = node.declarationList.declarations
+      .map((decl) => {
+        const init = decl.initializer;
+        if (init && (ts.isArrowFunction(init) || ts.isFunctionExpression(init)) && init.body) {
+          return header(decl, init.body);
+        }
+        return decl.getText(sourceFile);
+      })
+      .join(' ');
+  } else {
+    const withBody = node as ts.Node & { body?: ts.Node };
+    if (withBody.body && (ts.isFunctionDeclaration(node) || ts.isMethodDeclaration(node))) {
+      text = header(node, withBody.body);
+    } else {
+      text = node.getText(sourceFile);
+    }
+  }
+
+  return text
     .replace(/\/\*[\s\S]*?\*\//g, ' ')
     .replace(/\/\/[^\n]*/g, ' ')
     .replace(/\s+/g, ' ')

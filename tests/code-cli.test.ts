@@ -92,6 +92,32 @@ describe('T22 Codebase CLI (scan, reach, overview) and reproducible sample fixtu
     assert.equal(badUsage.stdout, '');
   });
 
+  it('the published binary exposes reach, diff and typecheck', () => {
+    const standalone = path.join(repoRoot, 'dist/src/cli/standalone.js');
+    const help = spawnSync(process.execPath, [standalone, '--help'], { encoding: 'utf8' });
+    assert.match(help.stderr, /faultgraph reach <codegraph\.json> <file>/);
+    assert.match(help.stderr, /faultgraph diff <old\.codegraph\.json> <new\.codegraph\.json>/);
+    assert.match(help.stderr, /faultgraph typecheck <dir> <codegraph\.json>/);
+
+    const reach = spawnSync(
+      process.execPath,
+      [standalone, 'reach', sampleCodeGraphPath, 'src/core/config.ts', '--symbol', 'defaultConfig'],
+      { encoding: 'utf8' }
+    );
+    assert.equal(reach.status, 0, reach.stderr);
+    assert.match(reach.stdout, /SYMBOL REACH FOR src\/core\/config\.ts#defaultConfig/);
+    assert.match(reach.stdout, /src\/api\/formatter\.ts \(direct, runtime\)/);
+
+    const diff = spawnSync(
+      process.execPath,
+      [standalone, 'diff', sampleCodeGraphPath, sampleCodeGraphPath],
+      { encoding: 'utf8' }
+    );
+    assert.equal(diff.status, 0, diff.stderr);
+    assert.match(diff.stdout, /EXPORT SURFACE DIFF/);
+    assert.match(diff.stdout, /no export surface change found/);
+  });
+
   it('reach and overview print structured plain text with clean stdout/stderr discipline', () => {
     const reach = runCli(['reach', sampleCodeGraphPath, 'src/core/config.ts', '--depth', '2']);
     assert.equal(reach.status, 0, reach.stderr);
