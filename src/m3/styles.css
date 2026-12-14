@@ -852,6 +852,21 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   font-size: 12.5px;
 }
 .verify-first-block { display: flex; flex-direction: column; gap: 6px; }
+
+/* Reach buckets: the condition line, and Downstream drawn weaker than Breaks on purpose. */
+.code-bucket-condition {
+  margin: 2px 0 8px;
+  padding: 8px 10px;
+  border-left: 2px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--text2);
+  font-size: 12.5px;
+  line-height: 1.45;
+}
+.code-bucket-breaks h3 { color: var(--text); }
+.code-bucket-downstream h3,
+.code-bucket-nopath h3 { color: var(--text2); font-weight: 600; }
+.code-bucket-downstream .code-detail-item { opacity: 0.72; }
 .verify-item {
   background: rgba(255, 255, 255, 0.035);
   border: 1px solid var(--border);
@@ -1159,6 +1174,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 }
 .code-path-wrap { display: flex; flex-direction: column; gap: 8px; }
 .code-path-preview { font: 12px var(--mono); color: var(--text2); word-break: break-all; }
+.code-detail-item-path { white-space: normal; overflow: visible; text-overflow: clip; }
+.code-detail-item-path .code-path-preview { white-space: normal; overflow-wrap: anywhere; }
 .code-muted-line { color: var(--muted); font-size: 12.5px; }
 .code-not-followed-note { color: var(--uncertain); font-size: 12px; }
 .code-disclaimer-bar {
