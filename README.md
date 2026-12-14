@@ -61,12 +61,12 @@ The [latest release](https://github.com/cynox-66/faultgraph/releases/latest) als
 
 ## When you have a diff
 
-The three lists answer "what does this file reach". These answer the narrower question: what does *this change* break. They run from a checkout, on a `codegraph.json` you have already scanned.
+The three lists answer "what does this file reach". These answer the narrower question: what does *this change* break. All three are in the `faultgraph` binary and work on a `codegraph.json` you have already scanned.
 
 ### One symbol
 
 ```sh
-npm run code:reach -- codegraph.json src/core/config.ts --symbol defaultConfig
+npx github:cynox-66/faultgraph reach codegraph.json src/core/config.ts --symbol defaultConfig
 ```
 
 ```
@@ -85,7 +85,7 @@ Every answer carries the reason and the chain. The walk follows barrels, so a co
 ### Two scans
 
 ```sh
-npm run code:diff -- old.codegraph.json new.codegraph.json
+npx github:cynox-66/faultgraph diff old.codegraph.json new.codegraph.json
 ```
 
 ```
@@ -103,7 +103,7 @@ A rename is inferred when a removed name and an added name in the same file shar
 ### The types, on the cone only
 
 ```sh
-npm run code:typecheck -- . codegraph.json src/core/config.ts
+npx github:cynox-66/faultgraph typecheck . codegraph.json src/core/config.ts
 ```
 
 ```
@@ -121,7 +121,7 @@ The program is rooted at the files that import the changed ones, capped at 2000 
 - **It cannot tell a body-only edit from a signature change.** Without a diff every bucket is a statement about the import graph, not about your change. That is why the condition line sits above the lists.
 - **It cannot tell which export you touched.** A file that imports this one is listed as a whole file. Namespace imports and property access (`import * as x` then `x.thing`) are not resolved to a specific export, so that file lands in the list, not a symbol.
 - **No path means no path found in this scan.** An unresolved import can hide one, which is why that count sits beside the list.
-- `diff` and `typecheck` are not in the published CLI yet: they run from a checkout. A body-only edit is invisible to `diff`, and a pre-existing type error inside the cone is reported by `typecheck` as if it were the change's.
+- A body-only edit is invisible to `diff`, and a pre-existing type error inside the cone is reported by `typecheck` as if it were the change's.
 - It does not predict outages and it does not call a file safe. It shows the import graph and the path behind each answer, and leaves the judgement to you.
 
 ## Development
