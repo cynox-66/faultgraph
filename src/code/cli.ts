@@ -6,6 +6,7 @@ import {
   codeReachBrief,
   coverageSummary,
   imports,
+  symbolReachText,
   type ReachDirection,
 } from './analyze.js';
 import { nodeFs } from './fs.js';
@@ -22,7 +23,7 @@ function printUsage(): void {
     'Usage:\n' +
       '  npm run scan -- <dir> [--out codegraph.json] [--force] [--max-files N] [--fail-on-truncate] [--fixed-meta]\n' +
       '    (--fixed-meta is for reproducible fixtures only; the timestamp is artificial and the scan is not a record of when it ran)\n' +
-      '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only]\n' +
+      '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only] [--symbol NAME]\n' +
       '  npm run code:overview -- <codegraph.json> [--top N]'
   );
 }
@@ -206,6 +207,7 @@ function runReachCommand(args: string[]): number {
   let direction: ReachDirection = 'imported_by';
   let depth = 2;
   let includeTypeOnly = true;
+  let symbol: string | undefined;
 
   for (let i = 0; i < args.length; i++) {
     const a = args[i];
@@ -228,6 +230,14 @@ function runReachCommand(args: string[]): number {
       i += 1;
     } else if (a === '--no-type-only') {
       includeTypeOnly = false;
+    } else if (a === '--symbol') {
+      const next = args[i + 1];
+      if (!next) {
+        console.error('--symbol needs a name');
+        return 2;
+      }
+      symbol = next;
+      i += 1;
     } else if (a.startsWith('--')) {
       console.error(`Unknown flag "${a}"`);
       return 2;
@@ -248,7 +258,10 @@ function runReachCommand(args: string[]): number {
 
   const graph = loadValidatedCodeGraph(graphPath);
   if (direction === 'imported_by') {
-    process.stdout.write(codeReachBrief(graph, fileId, { depth, includeTypeOnly }));
+    const brief = codeReachBrief(graph, fileId, { depth, includeTypeOnly });
+    process.stdout.write(
+      symbol ? `${brief}${symbolReachText(graph, fileId, symbol)}` : brief
+    );
   } else {
     const res = imports(graph, fileId, { depth, includeTypeOnly });
     const lines = [
