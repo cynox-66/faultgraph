@@ -20,11 +20,13 @@ npx github:cynox-66/faultgraph scan .
 
 ## What you get back
 
-Pick a file and faultgraph answers with three lists:
+Pick a file and faultgraph answers with three lists, under one condition: **this is what happens if you change what this file exports**. A body-only edit breaks nobody, and the lists say so.
 
-- **Imported by (change reach)**: every file that imports the one you picked, direct and transitive up to the depth you set, each with the import path that connects them.
-- **Imports and cycles**: what the file pulls in, runtime and type-only edges kept apart, plus the import cycles it sits in.
-- **Unresolved**: imports the scanner could not resolve, grouped by class, so the edge of the map is visible instead of guessed.
+- **Breaks**: files that import this one directly. They hold a binding from it, so a change to what it exports lands on them first. Type-only importers are marked as a type check break, not a runtime one.
+- **Downstream**: files that reach it through another file, ordered by depth with the chain that connects them. Weaker than breaks, and shown that way: they break only if a file in between passes the change through.
+- **No path**: scanned files with no import path to it, with the unresolved-import count beside it, because that count is the hole in the claim.
+
+Below the three lists: what the file imports, any import cycle it sits in, and the imports in it that could not be resolved.
 
 The graph view puts the file in the middle, its importers on the left and its imports on the right. Every answer can be checked by reading the path it came from.
 
@@ -61,6 +63,9 @@ The [latest release](https://github.com/cynox-66/faultgraph/releases/latest) als
 
 - Static import analysis only. Computed dynamic imports, bundler and test-runner aliases, `import.meta.glob` and plugin registries are not followed.
 - JavaScript and TypeScript only. Imports that cannot be resolved are counted and listed by class, never guessed at.
+- **It cannot tell a body-only edit from a signature change.** Without a diff every bucket is a statement about the import graph, not about your change. That is why the condition line sits above the lists.
+- **It cannot tell which export you touched.** A file that imports this one is listed as a whole file. Namespace imports and property access (`import * as x` then `x.thing`) are not resolved to a specific export, so that file lands in the list, not a symbol.
+- **No path means no path found in this scan.** An unresolved import can hide one, which is why that count sits beside the list.
 - It does not predict outages and it does not call a file safe. It shows the import graph and the path behind each answer, and leaves the judgement to you.
 
 ## Development
