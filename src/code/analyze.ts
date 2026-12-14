@@ -560,71 +560,6 @@ export function reviewList(
   };
 }
 
-/** The condition every bucket in the reach result depends on. */
-export const REACH_CONDITION_LINE =
-  'This is what happens if you change what this file exports. A body-only edit breaks nobody.';
-
-export interface ReachBucketEntry {
-  id: string;
-  depth: number;
-  /** runtime: a runtime import sits on every path to it. type-check: every path to it is type-only. */
-  kind: 'runtime' | 'type-check';
-  path: string[];
-  looks_like_test: boolean;
-}
-
-export interface ReachBuckets {
-  file: string;
-  condition: string;
-  breaks: ReachBucketEntry[];
-  downstream: ReachBucketEntry[];
-  no_path: { files: number; unresolved: number };
-  truncated: boolean;
-}
-
-/**
- * Three buckets over the existing import graph, for the no-diff case.
- * - breaks: direct importers (depth 1). They hold a binding from this file, so a change to what it
- *   exports lands on them first.
- * - downstream: importers at depth 2 and up, ordered by depth, each with the chain that connects them.
- *   They break only if a file in between passes the change through, so they are weaker than breaks.
- * - no_path: scanned files with no static import path to this file. `unresolved` is the hole in it.
- */
-export function reachBuckets(
-  graph: CodeGraph,
-  fileId: string,
-  opts: ReachOptions = {}
-): ReachBuckets {
-  assertFileExists(graph, fileId);
-  const reach = importedBy(graph, fileId, opts);
-
-  const toEntry = (item: ReachItem): ReachBucketEntry => ({
-    id: item.id,
-    depth: item.depth,
-    kind: item.runtime_reachable ? 'runtime' : 'type-check',
-    path: item.path,
-    looks_like_test: looksLikeTestPath(item.id),
-  });
-
-  const breaks = reach.items.filter((i) => i.depth === 1).map(toEntry);
-  const downstream = reach.items
-    .filter((i) => i.depth > 1)
-    .map(toEntry)
-    .sort((a, b) => (a.depth !== b.depth ? a.depth - b.depth : compareLex(a.id, b.id)));
-
-  return {
-    file: fileId,
-    condition: REACH_CONDITION_LINE,
-    breaks,
-    downstream,
-    no_path: {
-      files: Math.max(0, graph.stats.files - 1 - reach.total),
-      unresolved: graph.stats.unresolved,
-    },
-    truncated: reach.truncated,
-  };
-}
-
 export function isScanCoverageComplete(graph: CodeGraph): boolean {
   return (
     graph.config.paths_aliases_applied &&
@@ -834,8 +769,9 @@ export function codeReachBrief(
     Math.min(CODE_LIMITS.maxListOutput, Math.floor(opts.maxResults ?? CODE_LIMITS.maxListOutput))
   );
 
+  const byRes = importedBy(graph, fileId, { depth, includeTypeOnly, includeDynamic, maxResults });
   const impRes = imports(graph, fileId, { depth: 1, includeTypeOnly, includeDynamic, maxResults });
-  const buckets = reachBuckets(graph, fileId, { depth, includeTypeOnly, includeDynamic, maxResults });
+  const rev = reviewList(graph, fileId, { depth, includeTypeOnly, includeDynamic, maxResults });
   const cyc = cycles(graph, { includeTypeOnly });
   const relevantCycles = cyc.including_type_only.filter((c) => c.members.includes(fileId));
 
@@ -859,47 +795,24 @@ export function codeReachBrief(
   }
 
   lines.push('');
-  lines.push(`CONDITION: ${REACH_CONDITION_LINE}`);
-  lines.push('');
-  lines.push(`BREAKS (direct importers, depth 1, total ${buckets.breaks.length}):`);
-  if (buckets.breaks.length === 0) {
-    lines.push('- none in this scan');
+  lines.push(`IMPORTED BY (up to depth ${depth}, total ${byRes.total}):`);
+  const directImporters = byRes.items.filter((i) => i.depth === 1);
+  if (directImporters.length === 0) {
+    lines.push('- depth 1: none in this scan');
   } else {
-    for (const item of buckets.breaks) {
-      const kindTag = item.kind === 'runtime' ? 'runtime' : 'type check only';
-      const testTag = item.looks_like_test ? ' [looks like a test (path heuristic)]' : '';
-      lines.push(`- ${cleanData(item.id, 140)} (${kindTag})${testTag}`);
+    for (const item of directImporters) {
+      const reachTag = item.runtime_reachable ? 'runtime' : 'type-only reach';
+      const testTag = looksLikeTestPath(item.id) ? ' [looks like a test (path heuristic)]' : '';
+      lines.push(`- depth 1: ${cleanData(item.id, 140)} (${item.via}, ${reachTag})${testTag}`);
     }
   }
-
-  lines.push('');
-  lines.push(
-    `DOWNSTREAM (depth 2+, total ${buckets.downstream.length}; weaker than breaks, they break only if a file in between passes the change through):`
-  );
-  if (buckets.downstream.length === 0) {
-    lines.push('- none in this scan');
-  } else {
-    for (const item of buckets.downstream.slice(0, 40)) {
-      const kindTag = item.kind === 'runtime' ? 'runtime' : 'type check only';
-      const chain =
-        item.path.length > 2
-          ? ` path: ${item.path.map((p) => cleanData(p, 120)).join(' -> ')}`
-          : '';
-      const testTag = item.looks_like_test ? ' [looks like a test (path heuristic)]' : '';
-      lines.push(`- depth ${item.depth}: ${cleanData(item.id, 140)} (${kindTag})${testTag}${chain}`);
-    }
-    if (buckets.downstream.length > 40) {
-      lines.push(`(+${buckets.downstream.length - 40} more)`);
-    }
+  if (rev.deeper_counts.length > 0) {
+    const summary = rev.deeper_counts.map((d) => `depth ${d.depth}: ${d.count}`).join(', ');
+    lines.push(`- depth 2+ counts: ${summary}`);
   }
-
-  lines.push('');
-  lines.push(
-    `NO PATH (${buckets.no_path.files} scanned files with no import path to this file; ${buckets.no_path.unresolved} unresolved imports in this scan):`
-  );
-  lines.push(
-    '- no path means no path found in this scan. An unresolved import can hide one.'
-  );
+  if (byRes.truncated) {
+    lines.push(`(+${byRes.total - byRes.items.length} more)`);
+  }
 
   lines.push('');
   lines.push(`IMPORTS (direct, total ${impRes.total}):`);
@@ -924,6 +837,27 @@ export function codeReachBrief(
       const tag = c.type_only_cycle ? '[type-only cycle]' : '[runtime cycle]';
       lines.push(
         `- ${tag} (${c.members.length} files): ${c.example_path.map((m) => cleanData(m, 120)).join(' -> ')}`
+      );
+    }
+  }
+
+  lines.push('');
+  lines.push('REVIEW LIST:');
+  if (rev.direct.length === 0 && rev.deeper.length === 0) {
+    lines.push('- no importing files found in this scan');
+  } else {
+    for (const item of rev.direct) {
+      const reachTag = item.runtime_reachable ? 'runtime' : 'type-only reach';
+      const testTag = item.looks_like_test ? ' — looks like a test (path heuristic)' : '';
+      lines.push(`- [direct] ${cleanData(item.id, 140)} (${reachTag})${testTag}`);
+    }
+    for (const dc of rev.deeper_counts) {
+      lines.push(`- [depth ${dc.depth}] ${dc.count} file(s)`);
+    }
+    const testDeeper = rev.deeper.filter((d) => d.looks_like_test).slice(0, 20);
+    for (const td of testDeeper) {
+      lines.push(
+        `- [depth ${td.depth}] ${cleanData(td.id, 140)} — looks like a test (path heuristic)`
       );
     }
   }
