@@ -90,7 +90,7 @@ describe('key scan', () => {
     });
     try {
       const scan = scanKeys(root);
-      const verdict = judgeKeyRemoval(scan, 'SMTP_HOST');
+      const verdict = judgeKeyRemoval(scan, 'SMTP_HOST', 'schema-and-environment');
       assert.equal(verdict.verdict, 'raw-reads-survive');
       assert.deepEqual(verdict.declared_in_shipped_dotenv, ['.env']);
     } finally {
@@ -105,7 +105,7 @@ describe('key scan', () => {
       'apps/web/lib/mail.ts': 'const host = process.env.SMTP_HOST;\n',
     });
     try {
-      assert.equal(judgeKeyRemoval(scanKeys(root), 'SMTP_HOST').verdict, 'raw-reads-break');
+      assert.equal(judgeKeyRemoval(scanKeys(root), 'SMTP_HOST', 'schema-and-environment').verdict, 'raw-reads-break');
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }
@@ -120,15 +120,31 @@ describe('key scan', () => {
       'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
     });
     try {
-      const a = judgeKeyRemoval(scanKeys(documented), 'SMTP_HOST');
+      const a = judgeKeyRemoval(scanKeys(documented), 'SMTP_HOST', 'schema-and-environment');
       assert.equal(a.verdict, 'unknown');
       assert.match(a.reason, /documents it rather than setting it/);
-      const b = judgeKeyRemoval(scanKeys(platform), 'SMTP_HOST');
+      const b = judgeKeyRemoval(scanKeys(platform), 'SMTP_HOST', 'schema-and-environment');
       assert.equal(b.verdict, 'unknown');
       assert.match(b.reason, /no keys at all|ships no \.env file/);
     } finally {
       fs.rmSync(documented, { recursive: true, force: true });
       fs.rmSync(platform, { recursive: true, force: true });
+    }
+  });
+
+  it('never abstains on a schema-only change: the environment is untouched', () => {
+    const root = project({
+      '.env.example': 'SMTP_HOST=mail\n',
+      'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
+      'apps/web/lib/mail.ts': 'const host = process.env.SMTP_HOST;\n',
+    });
+    try {
+      const scan = scanKeys(root);
+      const verdict = judgeKeyRemoval(scan, 'SMTP_HOST', 'schema-only');
+      assert.equal(verdict.verdict, 'raw-reads-survive');
+      assert.match(verdict.reason, /schema only/);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
     }
   });
 

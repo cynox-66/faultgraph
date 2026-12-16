@@ -264,6 +264,14 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
 
 export type KeyRemovalVerdict = 'raw-reads-survive' | 'raw-reads-break' | 'unknown';
 
+/**
+ * Which change is being asked about. Removing a key from a schema and removing
+ * the variable from the environment are two different changes with two
+ * different answers, and the tool cannot decide which one happened by looking
+ * at the repository. The caller has to say.
+ */
+export type KeyChangeKind = 'schema-only' | 'schema-and-environment';
+
 export interface KeyRemovalJudgement {
   key: string;
   declared_in_schema: boolean;
@@ -292,7 +300,11 @@ export interface KeyRemovalJudgement {
  *    example file: the environment is not in the repository (a platform sets it),
  *    so neither can be established -> unknown, which belongs in Check these.
  */
-export function judgeKeyRemoval(scan: KeyScan, key: string): KeyRemovalJudgement {
+export function judgeKeyRemoval(
+  scan: KeyScan,
+  key: string,
+  change: KeyChangeKind = 'schema-only'
+): KeyRemovalJudgement {
   const declared = scan.declared.filter((d) => d.key === key);
   const shippedFiles = scan.env_files.filter((f) => f.shipped);
   const inShipped = declared.filter((d) => d.kind === 'dotenv' && scan.env_files.some((f) => f.shipped && f.path === d.source)).map((d) => d.source);
@@ -305,6 +317,13 @@ export function judgeKeyRemoval(scan: KeyScan, key: string): KeyRemovalJudgement
     declared_in_example: [...new Set(inExample)].sort(),
     shipped_dotenv_files: shippedFiles.length,
   };
+  // A schema-only change never touches the environment, so a raw read keeps its
+  // value whatever the repository ships. This is the case the tool used to
+  // abstain on and should not have: it was answering a question about the
+  // environment that the change never asked.
+  if (change === 'schema-only') {
+    return { ...base, verdict: 'raw-reads-survive', reason: `the change removes ${key} from the schema only, so process.env still carries it and a raw read keeps its value` };
+  }
   if (inShipped.length > 0) {
     return { ...base, verdict: 'raw-reads-survive', reason: `${key} is still set in ${[...new Set(inShipped)].join(', ')}, so a raw read keeps its value` };
   }
