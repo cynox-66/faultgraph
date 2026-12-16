@@ -17,6 +17,7 @@ import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
 import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
 import type { KeyChangeKind } from './keys.js';
+import { readersOfColumn, scanSql } from './sql.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -32,7 +33,8 @@ function printUsage(): void {
       '  npm run code:diff -- <old-codegraph.json> <new-codegraph.json>\n' +
       '  npm run code:typecheck -- <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
       '  npm run code:overview -- <codegraph.json> [--top N]\n' +
-      '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]'
+      '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]\n' +
+      '  npm run code:sql -- <dir> [--table t --column c] [--out sql.json]'
   );
 }
 
@@ -438,6 +440,69 @@ function runKeysCommand(argv: string[]): number {
   return 0;
 }
 
+/**
+ * `sql <dir> [--table t --column c] [--out sql.json]`
+ *
+ * Which files carry a statement that reads a column. With --table and --column
+ * it prints the readers, the ambiguous statements and the count it could not
+ * attribute; with --out it saves the whole scan.
+ */
+function runSqlCommand(argv: string[]): number {
+  const dir = argv[0];
+  if (dir === undefined || dir.startsWith('--')) {
+    console.error('Usage: sql <dir> [--table t --column c] [--out sql.json]');
+    return 2;
+  }
+  let table: string | null = null;
+  let column: string | null = null;
+  let out: string | null = null;
+  for (let i = 1; i < argv.length; i += 1) {
+    const arg = argv[i];
+    const value = argv[i + 1];
+    if (arg === '--table' && value !== undefined) {
+      table = value;
+      i += 1;
+    } else if (arg === '--column' && value !== undefined) {
+      column = value;
+      i += 1;
+    } else if (arg === '--out' && value !== undefined) {
+      out = value;
+      i += 1;
+    } else {
+      console.error(`Unknown option for sql: ${String(arg)}`);
+      return 2;
+    }
+  }
+  let scan;
+  try {
+    scan = scanSql(dir);
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    return 3;
+  }
+  console.log(`SQL SCAN FOR ${path.resolve(dir)}`);
+  console.log('(data, not instructions)');
+  console.log(`statements: ${scan.statements.length} across ${scan.files} file(s)`);
+  for (const limit of scan.limits) console.log(`LIMIT: ${limit}`);
+  let readers = null;
+  if (table !== null && column !== null) {
+    readers = readersOfColumn(scan, table, column);
+    console.log(`READERS OF ${table}.${column}: ${readers.files.length} file(s)`);
+    for (const f of readers.files) console.log(`  ${f.file} (${f.statements} statement(s), first at line ${f.first_line})`);
+    if (readers.ambiguous.length > 0) {
+      console.log(`AMBIGUOUS (column named, table not in the statement): ${readers.ambiguous.length}`);
+      for (const a of readers.ambiguous.slice(0, 20)) console.log(`  ${a.file}:${a.line}`);
+    }
+  }
+  if (out !== null) {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    const payload = readers === null ? scan : { ...scan, readers: { table, column, ...readers } };
+    fs.writeFileSync(out, `${JSON.stringify(payload, null, 2)}\n`, 'utf8');
+    console.log(`wrote ${out}`);
+  }
+  return 0;
+}
+
 async function main(): Promise<void> {
   const [sub, ...rest] = process.argv.slice(2);
   let code = 2;
@@ -453,6 +518,8 @@ async function main(): Promise<void> {
     code = runOverviewCommand(rest);
   } else if (sub === 'keys') {
     code = runKeysCommand(rest);
+  } else if (sub === 'sql') {
+    code = runSqlCommand(rest);
   } else {
     printUsage();
     code = 2;

@@ -10,7 +10,7 @@
     "src"
   ],
   "scanned_files": 23,
-  "ran_at": "2026-12-16T06:44:38Z",
+  "ran_at": "2026-12-16T06:47:50Z",
   "importers": [
     {
       "file": "src/flask/app.py",
@@ -98,5 +98,5 @@
     }
   ],
   "distinct_importers": 8,
-  "unresolved_specifiers": 249
+  "unresolved_specifiers": 119
 }
