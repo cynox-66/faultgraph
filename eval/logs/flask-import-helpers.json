@@ -1,0 +1,102 @@
+{
+  "oracle": "py-import-resolve",
+  "repo_root": "/tmp/pyrepos/flask",
+  "python": "3.10.12",
+  "moved": {
+    "from": "src/flask/helpers.py",
+    "to": "src/flask/helpers2.py"
+  },
+  "include": [
+    "src"
+  ],
+  "scanned_files": 23,
+  "ran_at": "2026-12-16T06:44:38Z",
+  "importers": [
+    {
+      "file": "src/flask/app.py",
+      "line": 38,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/app.py",
+      "line": 39,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/app.py",
+      "line": 40,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/app.py",
+      "line": 41,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/app.py",
+      "line": 42,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/blueprints.py",
+      "line": 9,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "line": 24,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/cli.py",
+      "line": 25,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/ctx.py",
+      "line": 13,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "line": 25,
+      "specifier": "..helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/sansio/app.py",
+      "line": 26,
+      "specifier": "..helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/sansio/scaffold.py",
+      "line": 18,
+      "specifier": "..helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/templating.py",
+      "line": 12,
+      "specifier": ".helpers",
+      "form": "relative"
+    },
+    {
+      "file": "src/flask/wrappers.py",
+      "line": 12,
+      "specifier": ".helpers",
+      "form": "relative"
+    }
+  ],
+  "distinct_importers": 8,
+  "unresolved_specifiers": 249
+}
