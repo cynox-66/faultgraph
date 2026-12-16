@@ -148,6 +148,23 @@ breaks at runtime. A file the oracle cannot read whole is excluded from the
 score rather than counted either way, and a file outside the oracle's `--include`
 scope is reported as excluded when a candidate answers it.
 
+## The blind spot this key keeps finding
+
+Three times now a name has reached a statement or a type without being written
+where a reader would look for it: a Prisma select attributed to its model by
+`satisfies Prisma.ModelSelect` rather than by a client call, an env read
+attributed by a destructuring pattern rather than by `env.KEY`, and immich's
+table renames built as `{ oldName, newName }` pairs and interpolated into
+`ALTER TABLE` inside a loop. In each case a text reader sees nothing while an
+executed oracle sees the truth, and in each case the answer was to read the
+declaration the name comes from rather than to widen a pattern.
+
+The raw SQL reader takes a `--migrations` directory for the same reason: a bare
+column reference over a multi-table `FROM` list belongs to the one table in that
+block that declares it, and only the migrations say which tables declare what.
+It abstains when two tables declare the column, and when the map does not know
+the column at all.
+
 ## What this key does not cover yet
 
 Written down here because a reader should not have to discover it:

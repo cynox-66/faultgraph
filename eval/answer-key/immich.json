@@ -3,7 +3,8 @@
   "written_at": "2026-12-16",
   "reading": [
     "Immich is here for two edges: its 40 generated .sql query files (raw SQL, answered by Postgres) and its src/* path alias (imports, answered by TypeScript).",
-    "The SQL schema is built from the repo's own migrations, so a query that fails before the change is excluded rather than counted."
+    "The SQL schema is built from the repo's own migrations, so a query that fails before the change is excluded rather than counted.",
+    "A name that exists only as a value in a data structure and is interpolated into a statement later cannot be seen by a text reader, while an executed oracle sees it. Three blind spots of this family have been found in this key: a Prisma select attributed by type rather than by a call, an env read attributed by a destructuring pattern rather than by a member access, and immich's table renames built as { oldName, newName } pairs and interpolated into ALTER TABLE. Each is answered only when the reader reads the declaration the name comes from."
   ],
   "repos": [
     {
