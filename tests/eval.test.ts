@@ -254,6 +254,38 @@ describe('scoring', () => {
     assert.ok(markdown.includes('A `-` cell means nothing was measured there. It is not a zero.'));
   });
 
+  it('counts a file the oracle could not read whole neither way', () => {
+    const blind = baseCase({
+      scope: {
+        include: ['src'],
+        exclude: [{ file: 'src/three.ts', reason: 'Postgres could not resolve 2 of its statements' }],
+        note: 'fixture scope',
+      },
+    });
+    assert.equal(inScope(blind, 'src/three.ts'), false);
+    assert.equal(inScope(blind, 'src/one.ts'), true);
+
+    const answers: CandidateAnswers = {
+      schema: CANDIDATE_ANSWERS_SCHEMA,
+      cases: [
+        {
+          id: 'case-01',
+          answers: [
+            { file: 'src/one.ts', verdict: 'will_break' },
+            { file: 'src/three.ts', verdict: 'will_break' },
+          ],
+        },
+      ],
+    };
+    const report = scoreKey(keyWith([blind]), answers);
+    const c = report.cases[0];
+    assert.ok(c);
+    assert.equal(c.outOfScope, 1);
+    assert.equal(c.falsePositives, 0);
+    assert.equal(c.truePositives, 1);
+    assert.equal(c.unanswered, 1);
+  });
+
   it('matches a scope prefix on a path boundary only', () => {
     const c = baseCase();
     assert.equal(inScope(c, 'src/one.ts'), true);

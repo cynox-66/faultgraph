@@ -72,6 +72,13 @@ oracle could see. An answer about a file outside that scope is counted as
 answer with a false positive would measure the key's blindness instead of the
 answer.
 
+`scope.exclude` names files inside those prefixes that the oracle could not read
+whole, each with the error it hit. A database oracle is the case that needs it:
+if Postgres could not resolve a statement in a file before the change, the file
+cannot be called unaffected, and it is scored neither way rather than counted as
+a false positive. The list is produced from the oracle's own log by
+`eval/oracles/sql-key-from-log.mjs`, not typed by hand.
+
 ## Reproducing a verified answer
 
 ```bash

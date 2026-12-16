@@ -9,15 +9,21 @@ import path from 'node:path';
  * one question: given a change to a column, which files carry a statement that
  * reads it.
  *
- * It is deliberately conservative in one direction and explicit about the
- * other:
- *  - a file is only reported when the statement both names the column and has
- *    the table in scope, either literally or through an alias bound in the same
- *    statement. A bare column name in a file that never mentions the table is
- *    not enough, because every table has an `id`.
- *  - anything it cannot attribute is reported as a warning rather than dropped,
- *    so a reader can tell "nothing reads this" from "I could not tell".
+ * Attribution is done on a parse tree from the real Postgres parser
+ * (`pgsql-parser`, MIT, libpg_query behind WASM), not on matching text. The
+ * parser is loaded lazily and only when a SQL scan is asked for, so a normal
+ * scan or an MCP call never carries it.
+ *
+ * Where the parse fails, the statement is reported as `unparsed` and its file
+ * is a Check these, never a silent pass: a query the parser could not read is
+ * not evidence that nothing reads the column.
  */
+
+export interface SqlColumnRef {
+  /** Qualifier as written, lower-cased, or null when the reference is bare. */
+  qualifier: string | null;
+  column: string;
+}
 
 export interface SqlStatement {
   /** Repository-relative path, forward slashes. */
@@ -25,30 +31,31 @@ export interface SqlStatement {
   /** 1-based line where the statement starts. */
   line: number;
   text: string;
-  /** Tables the statement names, lower-cased. */
-  tables: string[];
-  /** Column references found as "table"."column" or "alias"."column". */
-  qualified: { qualifier: string; column: string }[];
+  parsed: boolean;
   /** Alias or table name -> the table it binds, lower-cased. */
   bindings: Record<string, string>;
-  /** Bare quoted column names, with the qualifier when there was one. */
-  columns: string[];
+  /** Distinct tables the statement names, lower-cased. */
+  tables: string[];
+  refs: SqlColumnRef[];
+  /** Why the parse failed, when it did. */
+  error: string | null;
 }
 
 export interface SqlScan {
   statements: SqlStatement[];
   files: number;
-  /** Files that look like SQL but could not be read as text. */
+  parsed: number;
+  unparsed: number;
+  /** Parse coverage over the statements found. */
+  coverage: number | null;
   skipped: string[];
   limits: string[];
 }
 
 export interface ColumnReaders {
-  /** Files whose statements read the column. */
   files: { file: string; statements: number; first_line: number }[];
-  /** Statements that name the column but not the table, so attribution is a guess. */
+  /** Files whose only mention of the column is in a statement that would not parse. */
   ambiguous: { file: string; line: number }[];
-  /** Statements that name the table but not the column. */
   silent: number;
 }
 
@@ -56,12 +63,10 @@ const SQL_FILE = /\.sql$/i;
 const SOURCE_EXT = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.next', 'coverage', '.git', 'out', 'vendor', '__pycache__']);
 
-/** SQL string literals inside application code: template literals and plain strings that start like a statement. */
+/** SQL string literals inside application code. */
 const SQL_STRING = /(?:sql|raw|query|execute)\s*[`(]\s*`([\s\S]*?)`|`(\s*(?:select|insert|update|delete|with)\b[\s\S]*?)`|["'](\s*(?:select|insert|update|delete|with)\b[^"']*)["']/gi;
 
-const TABLE_REF = /\b(?:from|join|into|update)\s+"?([a-zA-Z_][\w]*(?:\.[a-zA-Z_][\w]*)?)"?/gi;
-const ALIAS = /\b(?:from|join)\s+"?([a-zA-Z_][\w]*)"?\s+(?:as\s+)?([a-zA-Z_]\w*)/gi;
-const QUALIFIED_COL = /"?([a-zA-Z_][\w]*)"?\."([a-zA-Z_][\w]*)"?/g;
+const STATEMENT_START = /^(select|insert|update|delete|with|create|alter|drop|comment|grant|do|begin|set)\b/i;
 
 function toPosix(p: string): string {
   return p.split(path.sep).join('/');
@@ -92,84 +97,300 @@ function walk(root: string, out: { sql: string[]; source: string[]; skipped: str
   }
 }
 
-function lineOf(text: string, index: number): number {
-  let line = 1;
-  for (let i = 0; i < index && i < text.length; i += 1) if (text.charCodeAt(i) === 10) line += 1;
-  return line;
-}
-
-/** Split a `.sql` file on its `-- name` comment lines, which is how generated query files separate statements. */
-function splitSqlFile(text: string): { line: number; text: string }[] {
+/**
+ * Split a `.sql` file into statements.
+ *
+ * A generated query file separates statements with a `-- Name` line, but a
+ * statement can also carry its own comment, and a `--` inside one must not
+ * hide the statement from the parser. A line only starts a new statement when
+ * it is a top-level comment AND the next non-comment line begins a statement;
+ * comments inside a statement are stripped from its text instead.
+ */
+export function splitSqlFile(text: string): { line: number; text: string }[] {
+  const lines = text.split('\n');
   const chunks: { line: number; text: string }[] = [];
   let current: string[] = [];
   let startLine = 1;
-  const lines = text.split('\n');
+  let sawBody = false;
+
+  const flush = () => {
+    const body = current.join('\n').trim();
+    if (body) chunks.push({ line: startLine, text: body });
+    current = [];
+    sawBody = false;
+  };
+
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i] ?? '';
-    if (/^\s*--\s/.test(line)) {
-      const body = current.join('\n').trim();
-      if (body) chunks.push({ line: startLine, text: body });
-      current = [];
+    const isComment = /^\s*--/.test(line);
+    if (isComment) {
+      if (!sawBody) {
+        // A comment before any statement body is a header: start counting here.
+        startLine = i + 2;
+        continue;
+      }
+      // A comment after a body: a new statement starts only if a statement
+      // keyword follows the comment block.
+      let j = i + 1;
+      while (j < lines.length && /^\s*--/.test(lines[j] ?? '')) j += 1;
+      const next = (lines[j] ?? '').trim();
+      if (next === '' || STATEMENT_START.test(next)) {
+        flush();
+        startLine = j + 1;
+      }
+      continue;
+    }
+    if (line.trim() === '' && !sawBody) {
       startLine = i + 2;
       continue;
     }
-    if (current.length === 0 && line.trim() === '') startLine = i + 2;
+    if (line.trim() !== '') sawBody = true;
     current.push(line);
   }
-  const body = current.join('\n').trim();
-  if (body) chunks.push({ line: startLine, text: body });
+  flush();
   return chunks;
 }
 
-function analyse(file: string, line: number, text: string): SqlStatement {
-  const tables = new Set<string>();
-  TABLE_REF.lastIndex = 0;
-  for (;;) {
-    const m = TABLE_REF.exec(text);
-    if (m === null) break;
-    if (m[1]) tables.add(m[1].toLowerCase().split('.').pop() ?? m[1].toLowerCase());
+/**
+ * A generated query file can hold several statements in one block with no
+ * semicolons between them: a transaction is written `begin` / `delete ...` /
+ * `commit` on consecutive lines. The parser reads one statement at a time, so
+ * the block has to be cut again.
+ *
+ * Cutting on clause keywords alone does not work, because the same file puts
+ * `set`, `where` and `values` at column 0 as well. So the cut is chosen by
+ * asking the parser: of the ways to split the block at column-0 keyword lines,
+ * take the one with the fewest pieces where every piece parses. A fragment
+ * does not parse, so a wrong cut cannot pass.
+ *
+ * This runs only after the whole block has failed, and it reports nothing
+ * unless every piece parses. A block it cannot settle stays unparsed, which is
+ * already a Check these, and never becomes a silent pass.
+ */
+const STATEMENT_LINE =
+  /^(select|insert|update|delete|with|begin|commit|rollback|set|show|create|alter|drop|truncate|grant|comment|explain|analyze|vacuum|refresh|copy|do|call|values|table|notify|listen|prepare|execute|lock|savepoint|release|start|end)\b/i;
+
+export async function splitCompoundStatement(
+  text: string,
+  parse: (sql: string) => Promise<unknown>
+): Promise<{ offset: number; text: string }[] | null> {
+  const lines = text.split('\n');
+  const cuts: number[] = [0];
+  for (let i = 1; i < lines.length; i += 1) {
+    const line = lines[i] ?? '';
+    if (/^[A-Za-z]/.test(line) && STATEMENT_LINE.test(line)) cuts.push(i);
   }
-  const aliases = new Map<string, string>();
-  ALIAS.lastIndex = 0;
-  for (;;) {
-    const m = ALIAS.exec(text);
-    if (m === null) break;
-    const [, table, alias] = m;
-    if (table && alias && alias.toLowerCase() !== 'on' && alias.toLowerCase() !== 'where') {
-      aliases.set(alias.toLowerCase(), (table.split('.').pop() ?? table).toLowerCase());
+  if (cuts.length === 1) return null;
+  cuts.push(lines.length);
+
+  const memo = new Map<string, boolean>();
+  const segment = async (from: number, to: number): Promise<string | null> => {
+    const body = lines.slice(cuts[from], cuts[to]).join('\n').trim();
+    if (body === '') return null;
+    let ok = memo.get(body);
+    if (ok === undefined) {
+      try {
+        await parse(body);
+        ok = true;
+      } catch {
+        ok = false;
+      }
+      memo.set(body, ok);
+    }
+    return ok ? body : null;
+  };
+
+  const count = cuts.length;
+  const dist: number[] = new Array(count).fill(Number.POSITIVE_INFINITY);
+  const prev: number[] = new Array(count).fill(-1);
+  dist[0] = 0;
+  for (let to = 1; to < count; to += 1) {
+    for (let from = 0; from < to; from += 1) {
+      const d = dist[from];
+      if (d === undefined || d === Number.POSITIVE_INFINITY || d + 1 >= (dist[to] ?? Number.POSITIVE_INFINITY)) continue;
+      if ((await segment(from, to)) === null) continue;
+      dist[to] = d + 1;
+      prev[to] = from;
     }
   }
-  const qualified: { qualifier: string; column: string }[] = [];
-  const columns = new Set<string>();
-  QUALIFIED_COL.lastIndex = 0;
-  for (;;) {
-    const m = QUALIFIED_COL.exec(text);
-    if (m === null) break;
-    const [, qualifier, column] = m;
-    if (!qualifier || !column) continue;
-    qualified.push({ qualifier: qualifier.toLowerCase(), column });
-    columns.add(column);
+  const pieces = dist[count - 1];
+  if (pieces === undefined || !Number.isFinite(pieces) || pieces < 2) return null;
+
+  const parts: { offset: number; text: string }[] = [];
+  for (let to = count - 1; to > 0; to = prev[to] ?? 0) {
+    const from = prev[to] ?? 0;
+    const body = await segment(from, to);
+    if (body === null) return null;
+    parts.push({ offset: cuts[from] ?? 0, text: body });
   }
-  const bindings: Record<string, string> = {};
-  for (const table of tables) bindings[table] = table;
-  for (const [alias, table] of aliases) bindings[alias] = table;
-  return {
-    file,
-    line,
-    text,
-    tables: [...tables].sort(),
-    qualified,
-    bindings,
-    columns: [...columns].sort(),
-  };
+  parts.reverse();
+  return parts;
 }
 
-export function scanSql(root: string): SqlScan {
+interface Node {
+  [key: string]: unknown;
+}
+
+function isNode(value: unknown): value is Node {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** Walk a libpg_query tree, collecting table bindings and column references. */
+function collect(tree: unknown): { bindings: Record<string, string>; refs: SqlColumnRef[] } {
+  const bindings: Record<string, string> = {};
+  const refs: SqlColumnRef[] = [];
+
+  const visit = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) visit(item);
+      return;
+    }
+    if (!isNode(value)) return;
+
+    const rangeVar = value.RangeVar;
+    if (isNode(rangeVar)) {
+      const relname = typeof rangeVar.relname === 'string' ? rangeVar.relname.toLowerCase() : null;
+      const schemaname = typeof rangeVar.schemaname === 'string' ? rangeVar.schemaname.toLowerCase() : null;
+      // The parser flattens a message with one field, so the alias arrives as
+      // either `{ aliasname }` or `{ Alias: { aliasname } }`.
+      const aliasNode = rangeVar.alias;
+      const aliasRaw = isNode(aliasNode)
+        ? isNode(aliasNode.Alias)
+          ? aliasNode.Alias.aliasname
+          : aliasNode.aliasname
+        : null;
+      const aliasName = typeof aliasRaw === 'string' ? aliasRaw.toLowerCase() : null;
+      const table = relname;
+      if (table) {
+        bindings[table] = table;
+        if (schemaname) bindings[`${schemaname}.${table}`] = table;
+        if (aliasName) bindings[aliasName] = table;
+      }
+    }
+
+    const columnRef = value.ColumnRef;
+    if (isNode(columnRef) && Array.isArray(columnRef.fields)) {
+      const parts: string[] = [];
+      for (const field of columnRef.fields) {
+        if (!isNode(field)) continue;
+        const str = field.String;
+        const name = isNode(str) ? (typeof str.sval === 'string' ? str.sval : str.str) : null;
+        if (typeof name === 'string') parts.push(name);
+        else if (isNode(field.A_Star)) parts.push('*');
+      }
+      if (parts.length === 0) return;
+      const column = parts[parts.length - 1];
+      if (column === undefined || column === '*') return;
+      const qualifier = parts.length > 1 ? (parts[parts.length - 2] ?? '').toLowerCase() : null;
+      refs.push({ qualifier, column });
+    }
+
+    for (const key of Object.keys(value)) {
+      if (key === 'RangeVar' || key === 'ColumnRef') continue;
+      visit(value[key]);
+    }
+  };
+
+  /**
+   * A column written by a statement is not a `ColumnRef`: `UPDATE t SET c = ...`
+   * and `INSERT INTO t (c, ...)` name the column in a `ResTarget`, so a rename
+   * breaks them the same way it breaks a read. They are collected here, bound to
+   * the table the statement writes to.
+   */
+  const collectAssignments = (value: unknown): void => {
+    if (Array.isArray(value)) {
+      for (const item of value) collectAssignments(item);
+      return;
+    }
+    if (!isNode(value)) return;
+    for (const key of ['UpdateStmt', 'InsertStmt']) {
+      const stmt = value[key];
+      if (!isNode(stmt)) continue;
+      const relation = stmt.relation;
+      const relname = isNode(relation) && typeof relation.relname === 'string' ? relation.relname.toLowerCase() : null;
+      const aliasNode = isNode(relation) ? relation.alias : null;
+      const aliasRaw = isNode(aliasNode)
+        ? isNode(aliasNode.Alias)
+          ? aliasNode.Alias.aliasname
+          : aliasNode.aliasname
+        : null;
+      const qualifier = typeof aliasRaw === 'string' ? aliasRaw.toLowerCase() : relname;
+      if (qualifier === null) continue;
+      // The relation of an UPDATE or INSERT is not a `RangeVar` node in the
+      // tree, so it is bound here as well as in `visit`.
+      if (relname !== null) {
+        bindings[relname] = relname;
+        if (typeof aliasRaw === 'string') bindings[qualifier] = relname;
+      }
+      for (const list of [stmt.targetList, stmt.cols]) {
+        if (!Array.isArray(list)) continue;
+        for (const item of list) {
+          if (!isNode(item) || !isNode(item.ResTarget)) continue;
+          const name = item.ResTarget.name;
+          if (typeof name === 'string') refs.push({ qualifier, column: name });
+        }
+      }
+    }
+    for (const key of Object.keys(value)) collectAssignments(value[key]);
+  };
+
+  visit(tree);
+  collectAssignments(tree);
+  return { bindings, refs };
+}
+
+type Parser = (sql: string) => Promise<unknown>;
+let parserPromise: Promise<Parser> | null = null;
+
+/** Load the parser on first use, so nothing else pays for it. */
+async function getParser(): Promise<Parser> {
+  if (parserPromise === null) {
+    parserPromise = import('pgsql-parser').then((mod) => {
+      const candidate = (mod as { parse?: Parser; default?: { parse?: Parser } }).parse ?? (mod as { default?: { parse?: Parser } }).default?.parse;
+      if (typeof candidate !== 'function') throw new Error('pgsql-parser did not export parse()');
+      return candidate;
+    });
+  }
+  return parserPromise;
+}
+
+export async function scanSql(root: string): Promise<SqlScan> {
   const realRoot = path.resolve(root);
   const found = { sql: [] as string[], source: [] as string[], skipped: [] as string[] };
   walk(realRoot, found);
+  const parse = await getParser();
 
   const statements: SqlStatement[] = [];
+  const record = async (file: string, line: number, text: string): Promise<void> => {
+    const tree = await parse(text);
+    const { bindings, refs } = collect(tree);
+    const tables = [...new Set(Object.values(bindings))].sort();
+    statements.push({ file, line, text, parsed: true, bindings, tables, refs, error: null });
+  };
+
+  const analyse = async (file: string, line: number, text: string): Promise<void> => {
+    try {
+      await record(file, line, text);
+      return;
+    } catch (err) {
+      const parts = await splitCompoundStatement(text, parse);
+      if (parts !== null) {
+        for (const part of parts) await record(file, line + part.offset, part.text);
+        return;
+      }
+      statements.push({
+        file,
+        line,
+        text,
+        parsed: false,
+        bindings: {},
+        tables: [],
+        refs: [],
+        error: err instanceof Error ? err.message.split('\n')[0] ?? err.message : String(err),
+      });
+    }
+  };
+
   for (const abs of found.sql) {
     const rel = toPosix(path.relative(realRoot, abs));
     let text: string;
@@ -179,7 +400,7 @@ export function scanSql(root: string): SqlScan {
       found.skipped.push(rel);
       continue;
     }
-    for (const chunk of splitSqlFile(text)) statements.push(analyse(rel, chunk.line, chunk.text));
+    for (const chunk of splitSqlFile(text)) await analyse(rel, chunk.line, chunk.text);
   }
 
   for (const abs of found.source) {
@@ -197,17 +418,23 @@ export function scanSql(root: string): SqlScan {
       if (m === null) break;
       const body = m[1] ?? m[2] ?? m[3];
       if (!body || !/\b(select|insert|update|delete)\b/i.test(body)) continue;
-      statements.push(analyse(rel, lineOf(text, m.index), body));
+      const before = text.slice(0, m.index).split('\n').length;
+      await analyse(rel, before, body);
     }
   }
 
+  const parsed = statements.filter((s) => s.parsed).length;
   return {
     statements,
     files: found.sql.length + found.source.length,
+    parsed,
+    unparsed: statements.length - parsed,
+    coverage: statements.length === 0 ? null : parsed / statements.length,
     skipped: found.skipped.sort(),
     limits: [
-      'A statement assembled from several strings at runtime is not reconstructed; it appears only if one piece looks like a statement on its own.',
+      'A statement assembled from several strings at runtime is not reconstructed; it appears only if one piece parses on its own.',
       'A column read through an ORM builder (Prisma, Kysely, Drizzle) is not a SQL string and is not seen here.',
+      'A statement the parser could not read is reported as unparsed and its file is Check these, never Not affected.',
     ],
   };
 }
@@ -218,29 +445,33 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string): C
   const byFile = new Map<string, { statements: number; first_line: number }>();
   const ambiguous: { file: string; line: number }[] = [];
   let silent = 0;
+
   for (const st of scan.statements) {
-    // A qualified reference is only a read of this table when the qualifier
-    // resolves to it: `e."deletedAt"` is a read of asset_exif when e is an alias
-    // for asset_exif, whatever else the statement mentions.
-    const qualifiedHit = st.qualified.some((q) => q.column === column && st.bindings[q.qualifier] === wanted);
-    // An unqualified column belongs to the only table in scope, and to no
-    // particular table when the statement joins several.
-    const bareMention = new RegExp(`(^|[^.\\w])"?${column}"?(?![.\\w])`).test(st.text);
+    if (!st.parsed) {
+      if (new RegExp(`(^|[^.\\w])"?${column}"?($|[^.\\w])`).test(st.text)) {
+        ambiguous.push({ file: st.file, line: st.line });
+      }
+      continue;
+    }
+    const qualifiedHit = st.refs.some((r) => r.column === column && r.qualifier !== null && st.bindings[r.qualifier] === wanted);
     const singleTable = st.tables.length === 1 && st.tables[0] === wanted;
-    const mentionsColumn = qualifiedHit || (bareMention && singleTable);
-    const mentionsTable = st.tables.includes(wanted);
-    if (mentionsColumn) {
+    const bareHit = st.refs.some((r) => r.column === column && r.qualifier === null) && singleTable;
+    if (qualifiedHit || bareHit) {
       const existing = byFile.get(st.file);
       if (existing) existing.statements += 1;
       else byFile.set(st.file, { statements: 1, first_line: st.line });
       continue;
     }
-    if (mentionsColumn && !mentionsTable) {
+    // The column is named without a table in a statement that names several:
+    // the scan cannot say which table it belongs to, so the file is Check these
+    // rather than silent or Not affected.
+    if (st.refs.some((r) => r.column === column && r.qualifier === null) && st.tables.length > 1) {
       ambiguous.push({ file: st.file, line: st.line });
       continue;
     }
-    if (mentionsTable && !mentionsColumn) silent += 1;
+    if (st.tables.includes(wanted)) silent += 1;
   }
+
   return {
     files: [...byFile.entries()]
       .map(([file, info]) => ({ file, statements: info.statements, first_line: info.first_line }))

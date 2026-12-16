@@ -57,6 +57,7 @@
     "@neondatabase/serverless": "1.2.2",
     "cytoscape": "^3.35.0",
     "jszip": "^3.10.1",
+    "pgsql-parser": "^18.4.11",
     "typescript": "5.9.3",
     "zod": "^4.6.7"
   },
