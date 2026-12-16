@@ -75,7 +75,11 @@ for (const c of args.cases) {
     // carries no environment at all does the answer abstain.
     const judgement = scan.key_removal?.[c.key];
     listed = [...byFile.entries()].map(([file, rs]) => {
-      const typed = rs.some((r) => r.form === 'typed-env');
+      // `const { KEY } = env` is a typed read through a destructuring pattern:
+      // the binding carries the type the schema declares, so it breaks for the
+      // same reason `env.KEY` does. Missing this once made the answer call a
+      // breaking file safe, which is the one error this key refuses to make.
+      const typed = rs.some((r) => r.form === 'typed-env' || r.form === 'typed-env.destructured');
       const forms = [...new Set(rs.map((r) => r.form))].join(', ');
       const lines = rs.map((r) => r.line).join(', ');
       if (typed) {

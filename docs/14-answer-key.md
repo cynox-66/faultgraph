@@ -668,11 +668,16 @@ least three verified per edge type. The report prints both, so a share carried
 by one edge type cannot pass for the rule:
 
 ```
-verified share: 22 of 25 cases (88.0%); per edge type: import 10/10, env 3/4, config 3/3, schema 2/4, raw_sql 4/4
+verified share: 23 of 26 cases (88.5%); per edge type: import 10/10, env 4/5, config 3/3, schema 2/4, raw_sql 4/4
 ```
 
 All five edge types carry at least two verified cases, and the share is past the
-85 floor. The three cases that stay judgement are named rather than absorbed: one
+85 floor. The env edge gained its fourth verified case from a destructured read:
+`const { AUTHZED_TOKEN: token } = env` in formbricks is a typed read through an
+aliasing pattern, and the case exists because the tool could answer that shape
+and no case measured it. It paid for itself immediately, by catching the tool
+answering that file `not_affected` - a breaking file called safe, the one error
+this key does not allow. The three cases that stay judgement are named rather than absorbed: one
 env case where the oracle and the hand read disagree and neither has been shown
 wrong, which is an oracle being honest about its own blind spot rather than an
 unfinished item, and the two documenso schema cases, which cannot be generated in
