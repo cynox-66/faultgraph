@@ -32,43 +32,36 @@
         "detail": "delete WEBAPP_URL from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "env-schema-consumers",
+        "command": "node eval/oracles/env-schema-consumers.mjs --repo-root <checkout> --schema apps/web/lib/env/server-schema.ts --key WEBAPP_URL --include apps --include packages --tsconfig apps/web/tsconfig.json --out eval/logs/formbricks-env-webapp-url.json",
+        "log": "eval/logs/formbricks-env-webapp-url.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+        "note": "TypeScript's AST finds the files that import the env module; the compiler decides, by comparing diagnostics before and after the key leaves the schema, so a file's unrelated missing dependencies cancel."
       },
       "expected": [
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+          "reason": "reads WEBAPP_URL from the env schema: Property 'WEBAPP_URL' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/lib/getPublicUrl.ts",
           "verdict": "will_break",
-          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+          "reason": "reads WEBAPP_URL from the env schema: Property 'WEBAPP_URL' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/modules/auth/lib/auth-cookies.ts",
           "verdict": "will_break",
-          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+          "reason": "reads WEBAPP_URL from the env schema: Property 'WEBAPP_URL' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/modules/auth/lib/oauth-urls.ts",
           "verdict": "will_break",
-          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
-        },
-        {
-          "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
-          "verdict": "not_affected",
-          "reason": "reads process.env.WEBAPP_URL at line 117, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
-        },
-        {
-          "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "not_affected",
-          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
+          "reason": "reads WEBAPP_URL from the env schema: Property 'WEBAPP_URL' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         }
-      ]
+      ],
+      "scope_note": "TypeScript 5.9.3 under apps/web/tsconfig.json (moduleResolution Bundler) compiled the env module and the 65 files that import it twice, once as they are and once with WEBAPP_URL deleted from apps/web/lib/env/server-schema.ts; only the diagnostics that appeared the second time count, so a file's unrelated missing dependencies cancel. 4 file(s) break and are the expected set."
     },
     {
       "id": "formbricks-env-02",
@@ -118,7 +111,8 @@
           "verdict": "not_affected",
           "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
         }
-      ]
+      ],
+      "scope_note": "This case stays judgement: the env oracle reproduces the other three cases exactly and disagrees with the hand read on one file here (packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts), which reads env.NEXTAUTH_SECRET without importing the env module through any specifier the oracle recognises. Neither side has been shown wrong, so the case is not counted as verified."
     },
     {
       "id": "formbricks-env-03",
@@ -137,28 +131,26 @@
         "detail": "delete SMTP_HOST from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "env-schema-consumers",
+        "command": "node eval/oracles/env-schema-consumers.mjs --repo-root <checkout> --schema apps/web/lib/env/server-schema.ts --key SMTP_HOST --include apps --include packages --tsconfig apps/web/tsconfig.json --out eval/logs/formbricks-env-smtp-host.json",
+        "log": "eval/logs/formbricks-env-smtp-host.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+        "note": "TypeScript's AST finds the files that import the env module; the compiler decides, by comparing diagnostics before and after the key leaves the schema, so a file's unrelated missing dependencies cancel."
       },
       "expected": [
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env.SMTP_HOST, which the t3-env schema would no longer declare"
+          "reason": "reads SMTP_HOST from the env schema: Property 'SMTP_HOST' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/lib/telemetry/usage-update.ts",
           "verdict": "will_break",
-          "reason": "reads env.SMTP_HOST, which the t3-env schema would no longer declare"
-        },
-        {
-          "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "not_affected",
-          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
+          "reason": "reads SMTP_HOST from the env schema: Property 'SMTP_HOST' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         }
-      ]
+      ],
+      "scope_note": "TypeScript 5.9.3 under apps/web/tsconfig.json (moduleResolution Bundler) compiled the env module and the 65 files that import it twice, once as they are and once with SMTP_HOST deleted from apps/web/lib/env/server-schema.ts; only the diagnostics that appeared the second time count, so a file's unrelated missing dependencies cancel. 2 file(s) break and are the expected set."
     },
     {
       "id": "formbricks-env-04",
@@ -177,53 +169,36 @@
         "detail": "delete ENCRYPTION_KEY from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "env-schema-consumers",
+        "command": "node eval/oracles/env-schema-consumers.mjs --repo-root <checkout> --schema apps/web/lib/env/server-schema.ts --key ENCRYPTION_KEY --include apps --include packages --tsconfig apps/web/tsconfig.json --out eval/logs/formbricks-env-encryption-key.json",
+        "log": "eval/logs/formbricks-env-encryption-key.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+        "note": "TypeScript's AST finds the files that import the env module; the compiler decides, by comparing diagnostics before and after the key leaves the schema, so a file's unrelated missing dependencies cancel."
       },
       "expected": [
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "reason": "reads ENCRYPTION_KEY from the env schema: Property 'ENCRYPTION_KEY' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/lib/utils/single-use-surveys.test.ts",
           "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "reason": "reads ENCRYPTION_KEY from the env schema: Property 'ENCRYPTION_KEY' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/lib/utils/single-use-surveys.ts",
           "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "reason": "reads ENCRYPTION_KEY from the env schema: Property 'ENCRYPTION_KEY' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         },
         {
           "file": "apps/web/modules/survey/link/lib/single-use-link.test.ts",
           "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
-        },
-        {
-          "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
-          "verdict": "not_affected",
-          "reason": "reads process.env.ENCRYPTION_KEY at line 176, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
-        },
-        {
-          "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
-          "verdict": "not_affected",
-          "reason": "reads process.env.ENCRYPTION_KEY, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
-        },
-        {
-          "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
-          "verdict": "not_affected",
-          "reason": "reads process.env.ENCRYPTION_KEY, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
-        },
-        {
-          "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "not_affected",
-          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
+          "reason": "reads ENCRYPTION_KEY from the env schema: Property 'ENCRYPTION_KEY' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
         }
-      ]
+      ],
+      "scope_note": "TypeScript 5.9.3 under apps/web/tsconfig.json (moduleResolution Bundler) compiled the env module and the 65 files that import it twice, once as they are and once with ENCRYPTION_KEY deleted from apps/web/lib/env/server-schema.ts; only the diagnostics that appeared the second time count, so a file's unrelated missing dependencies cancel. 4 file(s) break and are the expected set."
     }
   ]
 }

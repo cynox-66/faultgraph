@@ -57,9 +57,18 @@ function rowFor(label: string, rows: EdgeTypeScore[]): string {
 export function verifiedShare(report: ScoreReport): string {
   const total = report.totals.verifiedCases + report.totals.judgementCases;
   const share = total === 0 ? '-' : pct(report.totals.verifiedCases / total);
-  const perEdge = [...report.verified, ...report.judgement]
-    .filter((r) => r.verifiedCases + r.judgementCases > 0)
-    .map((r) => `${r.edgeType} ${r.verifiedCases}/${r.verifiedCases + r.judgementCases}`)
+  // One entry per edge type, not one per table: an edge type with some verified
+  // and some judgement cases appears in both lists.
+  const byEdge = new Map<string, { verified: number; total: number }>();
+  for (const row of [...report.verified, ...report.judgement]) {
+    const entry = byEdge.get(row.edgeType) ?? { verified: 0, total: 0 };
+    entry.verified += row.verifiedCases;
+    entry.total += row.verifiedCases + row.judgementCases;
+    byEdge.set(row.edgeType, entry);
+  }
+  const perEdge = [...byEdge.entries()]
+    .filter(([, v]) => v.total > 0)
+    .map(([edge, v]) => `${edge} ${v.verified}/${v.total}`)
     .join(', ');
   return `verified share: ${report.totals.verifiedCases} of ${total} cases (${share}); per edge type: ${perEdge}`;
 }

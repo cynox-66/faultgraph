@@ -557,6 +557,36 @@ A mock names a module the runner resolves, so a key that leaves the map breaks
 the test file too. With that added the oracle and the hand read agree file for
 file.
 
+### The env edge, and a differential compiler
+
+`eval/oracles/env-schema-consumers.mjs` answers an env case: a key leaves the
+t3-env schema, so which files stop type-checking? TypeScript's AST finds the
+files that import the env module, and the compiler decides. The program is
+compiled twice over the same files, once as they are and once with the key
+deleted, and only the diagnostics that appear the second time count.
+
+That differential is what makes a narrow program honest. formbricks is not
+installed here, so its consumers carry 2,278 baseline diagnostics about their own
+missing dependencies, and every one of them appears in both passes and cancels.
+A file that gains a diagnostic which is not about the key is reported rather than
+silently trusted.
+
+It reproduces three of the four cases exactly: `WEBAPP_URL` 4 files, `SMTP_HOST`
+2, `ENCRYPTION_KEY` 4, no file named that the hand read did not have and none
+missed. The fourth, `NEXTAUTH_SECRET`, is left as judgement: the oracle finds
+three of the key's four files and misses
+`packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts`,
+which reads `env.NEXTAUTH_SECRET` without importing the env module through any
+specifier the oracle recognises. Neither side has been shown wrong, so the case
+is not counted.
+
+The first version of the oracle deleted every key that followed the one it meant
+to delete, because the pattern that removed an entry also swallowed the lines
+below it. That showed up as fifteen files "breaking" on keys the case never
+mentioned. The removal is line-based now: an entry owns the lines indented
+further than its own, and stops at the next line at the same or a lower
+indentation.
+
 ### The schema edge, and a sixth repository for it
 
 Prisma was the one edge with no oracle that runs without an application install,
@@ -588,10 +618,10 @@ least three verified per edge type. The report prints both, so a share carried
 by one edge type cannot pass for the rule:
 
 ```
-verified share: 17 of 23 cases (73.9%); per edge type: import 10/10, config 3/3, raw_sql 4/4, env 0/4, schema 0/2
+verified share: 20 of 23 cases (87.0%); per edge type: import 10/10, env 3/4, config 3/3, raw_sql 4/4, schema 0/2
 ```
 
-Three of the five edge types are done. `env` and `schema` have no verified case,
-and `schema` is the Prisma edge stage three has not built yet, so the 73.9% is
-the honest distance to the 85: two edge types still need an oracle that does not
-read faultgraph before they can count.
+Four of the five edge types are done, and the share is past the 85 floor. It is
+past it with two honest gaps named rather than closed: one env case that the
+oracle and the hand read disagree on, and the schema edge, whose oracle exists
+and whose cases do not yet.

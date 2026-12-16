@@ -1,0 +1,294 @@
+{
+  "oracle": "env-schema-consumers",
+  "repo_root": "/tmp/repos/formbricks",
+  "schema": "apps/web/lib/env/server-schema.ts",
+  "key": "SMTP_HOST",
+  "change": "delete SMTP_HOST from the schema at apps/web/lib/env/server-schema.ts",
+  "typescript": "5.9.3",
+  "tsconfig": "apps/web/tsconfig.json",
+  "module_resolution": "Bundler",
+  "ran_at": "2026-12-16T07:19:22.341Z",
+  "scanned_files": 8727,
+  "program_files": 73,
+  "baseline_diagnostics": 2278,
+  "totals": {
+    "consumers": 65,
+    "will_break": 2,
+    "not_affected": 63,
+    "unresolved": 0
+  },
+  "will_break": [
+    {
+      "file": "apps/web/lib/constants.ts",
+      "specifier": "./env",
+      "line": 3,
+      "diagnostics": [
+        "Property 'SMTP_HOST' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'.",
+        "Property 'SMTP_HOST' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
+      ]
+    },
+    {
+      "file": "apps/web/lib/telemetry/usage-update.ts",
+      "specifier": "@/lib/env",
+      "line": 6,
+      "diagnostics": [
+        "Property 'SMTP_HOST' does not exist on type 'Readonly<{ AUTHZED_CONSISTENCY?: \"minimize_latency\" | \"fully_consistent\" | undefined; AUTHZED_ENDPOINT?: string | undefined; AUTHZED_SYSTEM_KEY?: string | undefined; AUTHZED_TOKEN?: string | undefined; ... 176 more ...; PASSWORD_RESET_TOKEN_LIFETIME_MINUTES: number; }>'."
+      ]
+    }
+  ],
+  "not_affected": [
+    {
+      "file": "apps/web/app/api/(internal)/v1/hub/taxonomy-policy/route.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/app/health/ready/route.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/app/middleware/domain-utils.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/app/plain/lib/config.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/app/plain/lib/identity.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/instrumentation.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/integration/feedback-provenance.integration.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/ai/service.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/ai/timeout.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/authzed/backfill-cli.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/authzed/client.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/authzed/config.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/authzed/scope-readiness.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/authzed/upgrade-cli.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/csp/request-csp.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/env-sdk-survey-limit.test.ts",
+      "specifier": "./env"
+    },
+    {
+      "file": "apps/web/lib/env.test.ts",
+      "specifier": "./env"
+    },
+    {
+      "file": "apps/web/lib/env.ts",
+      "specifier": "./env/runtime-values"
+    },
+    {
+      "file": "apps/web/lib/getPublicUrl.ts",
+      "specifier": "./env"
+    },
+    {
+      "file": "apps/web/lib/jobs/config.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/proxy-dispatcher.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/survey/visibility/gates.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/survey/visibility/limit.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/survey/visibility/limit.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/telemetry/usage-update.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/upgrade/compatibility.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/upgrade/online/runtime.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/upgrade/pause-delivery.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/utils/single-use-surveys.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/lib/utils/single-use-surveys.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/auth/lib/auth-cookies.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/auth/lib/mcp-dcr-redirect-policy.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/auth/lib/oauth-urls.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/auth/lib/secondary-storage.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/analysis/api/lib/cube-config.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/billing/api/lib/stripe-client.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/billing/lib/stripe-billing-catalog.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/billing/lib/stripe-client.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/billing/page.tsx",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/data-retention/sweep/constants.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/knowledge-graphs/lib/context-delivery.integration.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/license-check/lib/development-key.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/license-check/lib/development-license.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/license-check/lib/license-config.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/license-check/lib/license-fetch.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/license-check/lib/license.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/unify-feedback/topics-subtopics/lib/organization-ai.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/email-authoring-context.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/retention/process-workflow-run-retention-job.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/runner/deliver-http-request-job.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/runner/effects.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/runner/process-workflow-run-job.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/ee/workflows/lib/runner/reconcile-stuck-running-runs.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/hub/hub-client.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/hub/hub-client.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/survey/archive/lib/constants.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/survey/link/lib/single-use-link.test.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/survey/link/lib/single-use-link.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/modules/survey/scheduling/lib/constants.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/scripts/docker/validate-env.ts",
+      "specifier": "../../lib/env"
+    },
+    {
+      "file": "apps/web/scripts/document-import-eval.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/scripts/qsf-import-eval.ts",
+      "specifier": "@/lib/env"
+    },
+    {
+      "file": "apps/web/scripts/typegen.ts",
+      "specifier": "../lib/env"
+    }
+  ],
+  "unresolved": []
+}
