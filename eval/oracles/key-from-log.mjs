@@ -81,7 +81,30 @@ function fromExportsMap() {
   return { expected, exclude, scope_note: scopeNote };
 }
 
-const builders = { 'sql-query-probe': fromSqlProbe, 'exports-map-resolve': fromExportsMap };
+function fromEnvConsumers() {
+  const expected = log.will_break.map((w) => ({
+    file: withPrefix(w.file),
+    verdict: 'will_break',
+    reason: `reads ${log.key} from the env schema: ${w.diagnostics[0] ?? 'the type no longer has the key'}`,
+  }));
+  const exclude = log.unresolved.map((u) => ({
+    file: withPrefix(u.file),
+    reason: `gained a diagnostic that is not about ${log.key} (${u.diagnostics[0] ?? 'unknown'}), so it is not called unaffected`,
+  }));
+  const scopeNote =
+    `TypeScript ${log.typescript} under ${log.tsconfig} (moduleResolution ${log.module_resolution}) compiled the env module and the ` +
+    `${log.totals.consumers} files that import it twice, once as they are and once with ${log.key} deleted from ${log.schema}; ` +
+    `only the diagnostics that appeared the second time count, so a file's unrelated missing dependencies cancel. ` +
+    `${log.totals.will_break} file(s) break and are the expected set` +
+    (exclude.length > 0 ? `; ${exclude.length} could not be resolved whole and are listed under scope.exclude.` : '.');
+  return { expected, exclude, scope_note: scopeNote };
+}
+
+const builders = {
+  'sql-query-probe': fromSqlProbe,
+  'exports-map-resolve': fromExportsMap,
+  'env-schema-consumers': fromEnvConsumers,
+};
 const build = builders[log.oracle];
 if (build === undefined) throw new Error(`unknown oracle "${log.oracle}"; known: ${Object.keys(builders).join(', ')}`);
 
