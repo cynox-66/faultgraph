@@ -195,3 +195,28 @@ Two things worth knowing about how that number was produced:
   end) does not apply to stage one as written here: there is no tool yet whose
   score could be contaminated by having seen the key. It applies from the first
   run of a candidate that was tuned on the key, and that is a stage-4 decision.
+
+## Known answer-changing defects, written down as tests
+
+Both of these were found while measuring the baseline. Each one shortens a real
+blast radius without saying so, which is the failure mode the key exists to
+catch. They are `tests/eval-findings.test.ts`, skipped with the reason and the
+measurement in the skip text, so they stay visible until they are fixed.
+
+**A scan rooted at a subdirectory loses the project's path aliases.** Immich's
+`tsconfig.json` sits at `server/`. Scanning `server` applies the `src/*` alias
+and produces 753 files and 4072 edges; scanning `server/src` finds no tsconfig,
+falls back to no aliases, and produces 1 edge out of 622 files, with 4030
+imports unresolved as `bare-undeclared`. The tool reports the fallback in its
+warnings, but the answer a user reads is a short blast radius either way.
+
+**A truncated scan does not carry its truncation into the answer.** Supabase's
+studio scan hits the 5000-file cap. The scan output says so; the reach brief a
+user reads next to the answer does not, and the same run also reports `TS6053`
+because `apps/studio/tsconfig.json` extends `tsconfig/base.json`, which resolves
+through a workspace package that is not installed. The scan still found every
+importer the oracle found, but a reader cannot tell whether either warning
+mattered.
+
+Neither is fixed in this change: both are behaviour changes in the scanner, and
+they belong in their own change with their own measurement against the key.
