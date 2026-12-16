@@ -79,6 +79,16 @@ cannot be called unaffected, and it is scored neither way rather than counted as
 a false positive. The list is produced from the oracle's own log by
 `eval/oracles/sql-key-from-log.mjs`, not typed by hand.
 
+**Every case states the premises the change rests on.** `premise` is a list of
+`{check, result}`: the assumption without which the change means nothing, and
+what checking it showed. A field rename assumes the field is not pinned to a
+different column by `@map`; a file move assumes the project's own resolver
+follows the new path. Neither is visible in the verdicts, and both would make a
+whole case silently wrong, so the format asks for them instead of leaving them to
+whoever remembers. `documenso-schema-01` is the case that taught this: its schema
+has no `@map` anywhere, which is why the rename really is a column rename, and
+nobody had written that down.
+
 ## Reproducing a verified answer
 
 ```bash

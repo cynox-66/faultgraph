@@ -87,6 +87,16 @@ export interface AnswerKeyCase {
   repo: string;
   edge_type: EdgeType;
   scope: AnswerKeyScope;
+  /**
+   * What the change assumes before it means anything, and how that was checked.
+   *
+   * A field rename only breaks a database read if the field is not pinned to a
+   * different column by `@map`; a file move only breaks an import if the
+   * resolver the project uses follows the moved path. A case that skips this is
+   * one premise away from being silently wrong, so the format asks for the check
+   * rather than leaving it to whoever remembers.
+   */
+  premise?: { check: string; result: string }[];
   change: {
     kind: string;
     /** One line a reader can understand without opening the repo. */
@@ -307,6 +317,21 @@ export function validateAnswerKey(input: unknown): ValidationIssue[] {
             if (!isNonEmptyString(entry.reason)) push(`${ewhere}.reason`, 'required: why the oracle is blind here');
           });
         }
+      }
+    }
+    if (c.premise !== undefined) {
+      if (!Array.isArray(c.premise)) {
+        push(`${where}.premise`, 'must be an array when present');
+      } else {
+        (c.premise as unknown[]).forEach((entry, k) => {
+          const pwhere = `${where}.premise[${k}]`;
+          if (!isRecord(entry)) {
+            push(pwhere, 'must be an object');
+            return;
+          }
+          if (!isNonEmptyString(entry.check)) push(`${pwhere}.check`, 'required: the assumption, in one line');
+          if (!isNonEmptyString(entry.result)) push(`${pwhere}.result`, 'required: what the check showed');
+        });
       }
     }
     if (!isRecord(c.change)) {

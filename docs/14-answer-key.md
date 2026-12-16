@@ -557,6 +557,30 @@ A mock names a module the runner resolves, so a key that leaves the map breaks
 the test file too. With that added the oracle and the hand read agree file for
 file.
 
+### The schema edge, and a sixth repository for it
+
+Prisma was the one edge with no oracle that runs without an application install,
+so the first question was whether it needs one at all. It does not, if the
+schema's generators run in-process. `prisma generate` needs only the CLI and the
+schema: with `prisma@7.10.1` and `@prisma/client@7.10.1` in a scratch directory
+and a copy of the schema, generation finishes in about a second, with no
+application install, no database and no lockfile.
+
+documenso cannot be used that way. Its schema declares four generators
+(`prisma-client-js`, `prisma-kysely`, `prisma-json-types-generator`,
+`zod-prisma-types`), and Prisma spawns the last three through `/bin/sh`; in this
+environment that spawn fails with `Permission denied` even with the packages
+installed and the binaries executable. Only the built-in client generator runs.
+
+So documenso stays in the key for the edges it already serves, and a sixth
+repository is added for the schema edge alone: **elie222/inbox-zero at
+`a865dc93`**, 106 models, 335 migrations, and a single `prisma-client` generator
+confirmed by running it rather than by reading the schema. It is in the key for
+one reason, which its `why` field will say.
+
+It also carries 23 `@map` and 13 `@@map` directives, which is why the premise
+check is a field in the case format rather than a habit.
+
 ### How much of the key is verified
 
 The launch rule is 85% of the headline cases independently verified, with at
