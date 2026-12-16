@@ -71,7 +71,8 @@ def resolve(spec, package, root):
         target = spec
     finder = importlib.machinery.PathFinder()
     parts = target.split(".")
-    path = [root]
+    # Search exactly where Python would: the path this run put the checkout on.
+    path = [entry for entry in sys.path if entry]
     spec_obj = finder.find_spec(parts[0], path)
     if spec_obj is None:
         return None
@@ -95,8 +96,11 @@ def main():
     if not os.path.exists(old_abs):
         raise SystemExit(f"moved file does not exist in the checkout: {old_abs}")
 
-    if root not in sys.path:
-        sys.path.insert(0, root)
+    # A src/ layout puts the package one level down, so the scanned
+    # directories go on the path as well as the root.
+    for entry in [root] + [os.path.join(root, inc) for inc in args.include]:
+        if entry not in sys.path:
+            sys.path.insert(0, entry)
 
     importers = []
     unresolved = 0

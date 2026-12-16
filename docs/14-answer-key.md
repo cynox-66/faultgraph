@@ -328,3 +328,28 @@ Env, three revisions of the same tool on the same key:
 The middle row was the honest-looking one and it was the wrong one. A tool that
 abstains because it cannot see the environment is adding nothing when the change
 never touches the environment.
+
+## Python: the static-resolution row
+
+Three Python repositories at pinned commits, on the import edge: pallets/flask
+(8 importers of `src/flask/helpers.py`), encode/fastapi (2 of
+`fastapi/dependencies/utils.py`) and python-poetry/poetry (19 of
+`src/poetry/utils/helpers.py`). The oracle is
+`eval/oracles/py_import_resolve.py`: Python's own import machinery (`importlib`
+`PathFinder`, `importlib.util.resolve_name` for relative imports), nothing
+installed. Logs in `eval/logs/`.
+
+Two metrics, never blended. **Static resolution** is which modules stop
+resolving, and Python's import machinery is the oracle, so every Python case is
+verified on that row. **Verified breakage** is whether the code actually breaks,
+which needs a type checker or a real test suite per case; that row is empty for
+Python until it is settled whether Pyright can carry it. A missing diagnostic is
+not proof of safety.
+
+The tool does not read Python yet, so its static-resolution row for these cases
+is 0% recall with every case unanswered.
+
+The first version of that oracle searched only the repository root, which loses
+a `src/` layout, and poetry came back with 0 importers and 2053 unresolved
+imports. It was wrong, not empty; with the search path matched to what Python
+actually uses it found 19.
