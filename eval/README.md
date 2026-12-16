@@ -98,6 +98,12 @@ node eval/oracles/ts-module-resolve.mjs \
   --include server --move server/src/utils/misc.ts:server/src/utils/misc.renamed.ts \
   --out /tmp/misc.json
 
+# Python imports: which files stop importing when a module moves
+python3 eval/oracles/py_import_resolve.py \
+  --repo-root /checkouts/flask \
+  --move src/flask/helpers.py:src/flask/helpers2.py --include src \
+  --out /tmp/helpers.json
+
 # raw SQL: which query files stop resolving when a column is renamed
 node eval/oracles/sql-query-probe.mjs \
   --repo-root /checkouts/immich \
@@ -107,8 +113,33 @@ node eval/oracles/sql-query-probe.mjs \
   --out /tmp/deletedat.json
 ```
 
-Both scripts print what they scanned and what they could not resolve, so a
+All of them print what they scanned and what they could not resolve, so a
 disagreement shows up as a diff rather than an argument.
+
+## Scoring a reader against the Python cases
+
+The Python half of the key has three cases (flask, fastapi, poetry), each a
+module moving inside its own tree. The candidate answer comes from faultgraph's
+own import scan, which reads every `import` and `from ... import` statement and
+resolves the module name against the files in the checkout:
+
+```bash
+npm run build
+node eval/candidates/faultgraph-python.mjs --key eval/answer-key/python.json \
+  --repo flask=/checkouts/flask --repo fastapi=/checkouts/fastapi \
+  --repo poetry=/checkouts/poetry --out /tmp/python-answers.json
+```
+
+What that scan does not do, and therefore never claims: an import built from a
+string at runtime (`importlib`, `__import__`), and a module that a distribution
+installs rather than the tree provides. A file it never mentions is left
+unanswered, never `not_affected`.
+
+The oracle is Python's own import machinery, so these cases are the static
+resolution metric: they establish which imports stop resolving, not which code
+breaks at runtime. A file the oracle cannot read whole is excluded from the
+score rather than counted either way, and a file outside the oracle's `--include`
+scope is reported as excluded when a candidate answers it.
 
 ## What this key does not cover yet
 

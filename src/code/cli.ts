@@ -19,6 +19,7 @@ import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
 import type { KeyChangeKind } from './keys.js';
 import { readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
+import { pyImporters, pyModuleOf, scanPython } from './python.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -574,6 +575,61 @@ async function runSqlCommand(argv: string[]): Promise<number> {
   return 0;
 }
 
+async function runPythonCommand(argv: string[]): Promise<number> {
+  let dir: string | null = null;
+  let move: string | null = null;
+  let out: string | null = null;
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i] ?? '';
+    const next = argv[i + 1];
+    if (arg === '--move' && next !== undefined) {
+      move = next;
+      i += 1;
+    } else if (arg === '--out' && next !== undefined) {
+      out = next;
+      i += 1;
+    } else if (arg.startsWith('--')) {
+      console.error(`Unknown option for python: ${arg}`);
+      return 2;
+    } else if (dir === null) {
+      dir = arg;
+    } else {
+      console.error(`Unknown argument for python: ${arg}`);
+      return 2;
+    }
+  }
+  if (dir === null || move === null) {
+    console.error('Usage: python <dir> --move <old>:<new> [--out python.json]');
+    return 2;
+  }
+  const [from, to] = move.split(':');
+  if (from === undefined || to === undefined) {
+    console.error('--move takes old:new, both repository-relative');
+    return 2;
+  }
+  const scan = scanPython(dir);
+  const module = pyModuleOf(dir, from);
+  if (module === null) {
+    console.error(`${from} does not provide a module name, so no import can name it`);
+    return 1;
+  }
+  const importers = pyImporters(scan, module);
+  const moved = pyModuleOf(dir, to);
+  console.log(`MOVE ${from} -> ${to}`);
+  console.log(`MODULE ${module} (new name ${String(moved)}); still provided by another file: ${importers.nameStillProvided ? 'yes' : 'no'}`);
+  console.log(`IMPORTERS: ${importers.files.length} file(s)`);
+  for (const f of importers.files) {
+    const where = f.imports.map((i) => `${i.form} ${i.raw} at line ${i.line}`).join('; ');
+    console.log(`  ${f.file} (${where})`);
+  }
+  if (out !== null) {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(out, `${JSON.stringify({ schema: 'python-importers/1', from, to, module, ...importers }, null, 2)}\n`, 'utf8');
+    console.log(`wrote ${out}`);
+  }
+  return 0;
+}
+
 async function main(): Promise<void> {
   const [sub, ...rest] = process.argv.slice(2);
   let code = 2;
@@ -589,6 +645,8 @@ async function main(): Promise<void> {
     code = runOverviewCommand(rest);
   } else if (sub === 'keys') {
     code = runKeysCommand(rest);
+  } else if (sub === 'python') {
+    code = await runPythonCommand(rest);
   } else if (sub === 'prisma') {
     code = runPrismaCommand(rest);
   } else if (sub === 'sql') {
