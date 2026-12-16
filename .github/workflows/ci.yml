@@ -1,0 +1,48 @@
+name: CI
+
+# Every pull request and every push to main runs the repo's own release gate
+# (`npm run verify`, test T29 in docs/08-testing.md) and then the exact build
+# Vercel runs, so a broken build is caught on the PR instead of on the deploy.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: verify (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # The two lines of package.json "engines".
+        node: ['20.19.0', '22']
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: Verify (typecheck, build, web build, 89 tests, bundle limits, licenses)
+        run: npm run verify
+
+      - name: Build the deploy artifact Vercel serves
+        run: |
+          npm run build:landing
+          node scripts/compose-site.mjs
