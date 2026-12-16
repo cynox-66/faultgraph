@@ -440,7 +440,7 @@ export async function scanSql(root: string): Promise<SqlScan> {
 }
 
 /** Which files read a column, given the table it belongs to. */
-export function readersOfColumn(scan: SqlScan, table: string, column: string): ColumnReaders {
+export function readersOfColumn(scan: SqlScan, table: string, column: string, columnMap?: ColumnMap): ColumnReaders {
   const wanted = table.toLowerCase();
   const byFile = new Map<string, { statements: number; first_line: number }>();
   const ambiguous: { file: string; line: number }[] = [];
@@ -462,10 +462,19 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string): C
       else byFile.set(st.file, { statements: 1, first_line: st.line });
       continue;
     }
-    // The column is named without a table in a statement that names several:
-    // the scan cannot say which table it belongs to, so the file is Check these
-    // rather than silent or Not affected.
+    // The column is named without a table in a statement that names several.
+    // With the migrations in hand the statement is decided the way the database
+    // decides it: the column belongs to the one table in the block that has it.
+    // If two tables have it, or the map does not know the column, the answer is
+    // Check these rather than a guess.
     if (st.refs.some((r) => r.column === column && r.qualifier === null) && st.tables.length > 1) {
+      const sole = columnMap === undefined ? null : soleTableFor(columnMap, st.tables, column);
+      if (sole !== null && sole === wanted) {
+        const existing = byFile.get(st.file);
+        if (existing) existing.statements += 1;
+        else byFile.set(st.file, { statements: 1, first_line: st.line });
+        continue;
+      }
       ambiguous.push({ file: st.file, line: st.line });
       continue;
     }
@@ -479,4 +488,168 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string): C
     ambiguous: ambiguous.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line),
     silent,
   };
+}
+
+/**
+ * Which tables declare which columns, read from the migrations.
+ *
+ * A bare column reference (`"ownerId" in ($2)`) is attributed by the database,
+ * not by the text: Postgres resolves it against the tables in its own query
+ * block. To answer the same question without a server, the scan needs to know
+ * which of those tables has the column, and the migrations are where that is
+ * written down.
+ *
+ * Only the statements that change the shape of a table are read: CREATE TABLE,
+ * ADD COLUMN, DROP COLUMN and RENAME COLUMN. A column this map has not seen is
+ * not a column that does not exist - it is one the map cannot speak for, and
+ * the caller treats it that way.
+ */
+export interface ColumnMap {
+  /** lower-case column -> lower-case tables that declare it */
+  column: Map<string, Set<string>>;
+  tables: number;
+  files: number;
+  limits: string[];
+}
+
+const MIGRATION_EXT = new Set(['.sql', '.ts', '.js', '.mjs', '.cjs']);
+
+function normalise(name: string): string {
+  return name.replace(/"/g, '').trim().toLowerCase();
+}
+
+/** The parenthesised body of a CREATE TABLE, with nested parens kept whole. */
+function balancedBody(text: string, openIndex: number): string | null {
+  let depth = 0;
+  for (let i = openIndex; i < text.length; i += 1) {
+    const ch = text[i];
+    if (ch === '(') depth += 1;
+    else if (ch === ')') {
+      depth -= 1;
+      if (depth === 0) return text.slice(openIndex + 1, i);
+    }
+  }
+  return null;
+}
+
+export function readColumnMap(migrationsDir: string): ColumnMap {
+  const column = new Map<string, Set<string>>();
+  const limits: string[] = [];
+  const files: string[] = [];
+  const stack = [path.resolve(migrationsDir)];
+  while (stack.length > 0) {
+    const dir = stack.pop();
+    if (dir === undefined) break;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      continue;
+    }
+    for (const entry of entries) {
+      const abs = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        stack.push(abs);
+        continue;
+      }
+      if (!MIGRATION_EXT.has(path.extname(entry.name))) continue;
+      files.push(abs);
+    }
+  }
+  files.sort();
+  const add = (table: string, col: string): void => {
+    const key = col.toLowerCase();
+    const set = column.get(key) ?? new Set<string>();
+    set.add(table.toLowerCase());
+    column.set(key, set);
+  };
+  const remove = (table: string, col: string): void => {
+    column.get(col.toLowerCase())?.delete(table.toLowerCase());
+  };
+
+  for (const file of files) {
+    let text: string;
+    try {
+      text = fs.readFileSync(file, 'utf8');
+    } catch {
+      continue;
+    }
+    const createTable = /create\s+table\s+(?:if\s+not\s+exists\s+)?("[^"]+"|[\w.]+)\s*\(/gi;
+    for (;;) {
+      const m = createTable.exec(text);
+      if (m === null) break;
+      const table = normalise(m[1] ?? '');
+      const body = balancedBody(text, m.index + m[0].length - 1);
+      if (body === null || table === '') continue;
+      // A CREATE TABLE body is comma-separated at the top level: one line may
+      // hold the whole table, and a nested paren (a numeric(10,2), a check)
+      // must not be mistaken for the next column.
+      const parts: string[] = [];
+      let depth = 0;
+      let current = '';
+      for (const ch of body) {
+        if (ch === '(') depth += 1;
+        else if (ch === ')') depth -= 1;
+        if (ch === ',' && depth === 0) {
+          parts.push(current);
+          current = '';
+          continue;
+        }
+        current += ch;
+      }
+      parts.push(current);
+      for (const rawLine of parts) {
+        const line = rawLine.trim();
+        // A constraint line names no column of its own.
+        if (/^(constraint|primary\s+key|unique|foreign\s+key|check|exclude)\b/i.test(line)) continue;
+        const col = /^("[^"]+"|[\w$]+)/.exec(line)?.[1];
+        if (col === undefined) continue;
+        add(table, normalise(col));
+      }
+    }
+    const alterAdd = /alter\s+table\s+(?:only\s+)?("[^"]+"|[\w.]+)\s+add\s+(?:column\s+)?(?:if\s+not\s+exists\s+)?("[^"]+"|[\w$]+)/gi;
+    for (;;) {
+      const m = alterAdd.exec(text);
+      if (m === null) break;
+      add(normalise(m[1] ?? ''), normalise(m[2] ?? ''));
+    }
+    const alterDrop = /alter\s+table\s+(?:only\s+)?("[^"]+"|[\w.]+)\s+drop\s+(?:column\s+)?(?:if\s+exists\s+)?("[^"]+"|[\w$]+)/gi;
+    for (;;) {
+      const m = alterDrop.exec(text);
+      if (m === null) break;
+      remove(normalise(m[1] ?? ''), normalise(m[2] ?? ''));
+    }
+    // A table can be renamed after it is created, and the queries follow the new
+    // name: every column of the old name belongs to the new one.
+    const tableRename = /alter\s+table\s+(?:only\s+)?("[^"]+"|[\w.]+)\s+rename\s+to\s+("[^"]+"|[\w.]+)/gi;
+    for (;;) {
+      const m = tableRename.exec(text);
+      if (m === null) break;
+      const from = normalise(m[1] ?? '');
+      const to = normalise(m[2] ?? '');
+      for (const holders of column.values()) {
+        if (holders.delete(from)) holders.add(to);
+      }
+    }
+    const alterRename = /alter\s+table\s+(?:only\s+)?("[^"]+"|[\w.]+)\s+rename\s+(?:column\s+)?("[^"]+"|[\w$]+)\s+to\s+("[^"]+"|[\w$]+)/gi;
+    for (;;) {
+      const m = alterRename.exec(text);
+      if (m === null) break;
+      const table = normalise(m[1] ?? '');
+      remove(table, normalise(m[2] ?? ''));
+      add(table, normalise(m[3] ?? ''));
+    }
+  }
+
+  limits.push('A column added by a migration this scan cannot parse is missing from the map, so a bare reference to it stays Check these rather than being attributed.');
+  limits.push('A view or a table created outside the migrations directory is not in the map.');
+  return { column, tables: new Set([...column.values()].flatMap((s) => [...s])).size, files: files.length, limits };
+}
+
+/** The one table in the statement that declares the column, when exactly one does. */
+export function soleTableFor(columnMap: ColumnMap, tables: readonly string[], column: string): string | null {
+  const holders = columnMap.column.get(column.toLowerCase());
+  if (holders === undefined) return null;
+  const hits = tables.filter((t) => holders.has(t.toLowerCase()));
+  return hits.length === 1 ? (hits[0] ?? null) : null;
 }
