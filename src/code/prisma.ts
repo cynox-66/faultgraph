@@ -195,6 +195,7 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
     if (!source.includes(field)) continue;
     const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
     const reads: { line: number; shape: string }[] = [];
+    let attributedRead = false;
     // A select is often built once and reused: `const baseSelect = { signature: true }`
     // passed later as `select: baseSelect`. The field is named in the declaration,
     // not at the call, so the declaration is resolved by name.
@@ -225,6 +226,25 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
       }
       return false;
     };
+    // A select is also attributed to a model by its type rather than by a call:
+    // `const rawSelect = {...} satisfies Prisma.EmailAccountSelect`. The object
+    // never reaches a Prisma call in that file, but the compiler checks it
+    // against the model, so a field named inside it is a read of that model.
+    const attributed = new Set<ts.ObjectLiteralExpression>();
+    const noteAttribution = (expression: ts.Node | undefined, typeNode: ts.Node | undefined): void => {
+      if (expression === undefined || typeNode === undefined) return;
+      if (!ts.isObjectLiteralExpression(expression)) return;
+      const typeText = typeNode.getText();
+      const pattern = new RegExp(`\\bPrisma\\.${model}(Select|Include|WhereInput|WhereUniqueInput|CreateInput|UncheckedCreateInput|UpdateInput|UncheckedUpdateInput|OrderByWithRelationInput|GetPayload)\\b`);
+      if (pattern.test(typeText)) attributed.add(expression);
+    };
+    const collectAttributed = (node: ts.Node): void => {
+      if (ts.isSatisfiesExpression(node) || ts.isAsExpression(node)) noteAttribution(node.expression, node.type);
+      if (ts.isVariableDeclaration(node)) noteAttribution(node.initializer, node.type);
+      ts.forEachChild(node, collectAttributed);
+    };
+    collectAttributed(sf);
+
     const visit = (node: ts.Node): void => {
       // `select: baseSelect` is a property assignment whose value is an identifier.
       if (ts.isPropertyAssignment(node) && (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))) {
@@ -252,6 +272,22 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
               }
             }
           }
+        }
+      }
+      if (ts.isObjectLiteralExpression(node) && attributed.has(node)) {
+        for (const prop of node.properties) {
+          const name =
+            ts.isShorthandPropertyAssignment(prop) || ts.isPropertyAssignment(prop)
+              ? ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name)
+                ? prop.name.text
+                : null
+              : null;
+          if (name !== field) continue;
+          const line = sf.getLineAndCharacterOfPosition(prop.getStart()).line + 1;
+          // The type reference names the model, so this read is not ambiguous
+          // even when the file never spells the model's client name.
+          attributedRead = true;
+          reads.push({ line, shape: `Prisma.${model} literal (checked against the model at line ${sf.getLineAndCharacterOfPosition(node.getStart()).line + 1})` });
         }
       }
       if (ts.isObjectLiteralExpression(node)) {
@@ -283,7 +319,7 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
     visit(sf);
     if (reads.length === 0) continue;
     const rel = toPosix(path.relative(realRoot, file));
-    if (modelRef.test(source)) readers.files.push({ file: rel, reads });
+    if (attributedRead || modelRef.test(source)) readers.files.push({ file: rel, reads });
     else readers.ambiguous.push({ file: rel, line: reads[0]?.line ?? 1, shape: reads[0]?.shape ?? '' });
   }
 

@@ -654,12 +654,14 @@ the same differential the env oracle uses, and it is the general pattern for a
 repository we cannot install: a program with missing dependencies is still a
 usable program if you compare it with itself.
 
-- `EmailAccount.signature`: 7 files break, 10 name the field and still compile.
-- `EmailAccount.writingStyle`: 4 files break, 3 still compile.
+- `EmailAccount.signature`: 9 files break, 140 name the field and still compile,
+  with one file left unresolved because the baseline compile already fails on it.
+- `EmailAccount.writingStyle`: 7 files break, 32 still compile.
 
-Both cases finish with zero unresolved files, and the schema is restored and the
-client regenerated from the restored schema in a `finally`, so the checkout ends
-where it started.
+The signature case is one unresolved file short of clean, and that file is named
+in the log rather than dropped. Both cases restore the schema and regenerate the
+client from the restored schema in a `finally`, so the checkout ends where it
+started.
 
 ### How much of the key is verified
 
