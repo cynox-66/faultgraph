@@ -398,3 +398,29 @@ What is left is the part hand-rolled matching cannot do honestly: a CTE or
 subquery that re-aliases a table, a `USING` join, a column inherited through a
 view. Every one of those needs a real parse, which means a dependency, which is
 a decision rather than an implementation detail.
+
+**The raw SQL row is provisional.** 41.9% precision is published with the number
+visible rather than hidden, because a wrong-but-labelled number has been worth
+more today than a suppressed one. It stops being provisional when the remaining
+attribution failures, CTEs, `USING` joins and columns inherited through a view,
+are resolved by a real parse.
+
+### The parser decision, and why the first pick was wrong
+
+Measured against the real corpus (40 `.sql` files, 422 statements in immich):
+
+- `sql-parser-cst` 0.48.0 is **GPL-2.0-or-later**. It was my pick and it is
+  disqualified: a copyleft parser in an MIT product is a licensing problem, and
+  the repository's own licence gate would refuse it.
+- `pgsql-parser` 18.4.11 is **MIT**, 12.6 KB unpacked, and pulls the real
+  Postgres parser (libpg_query) as a WASM payload; the installed tree is 7.6 MB.
+  It parses **398 of 422 statements (94.3%)** of that corpus. Several of the 24
+  failures are the statement splitter, not the parser: a `--` comment inside a
+  statement breaks the split before the parser sees it.
+- `node-sql-parser` 5.4.0 is Apache-2.0 but 92 MB unpacked, which is its own
+  reason not to.
+
+So the faithful parse is affordable and the light one is not licenceable. The
+dependency is not added in this branch: the candidate changed from the one that
+was approved, and a WASM payload in a bundle that has a size gate is a decision
+that belongs with the owner.
