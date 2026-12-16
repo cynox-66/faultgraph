@@ -1,0 +1,37 @@
+key written 2026-12-16
+cases: 11 verified, 9 judgement, 165 will_break files in the verified set
+
+VERIFIED (oracle-backed cases only; this is the publishable number)
+edge type  cases breaks  recall precision false NA abstain unanswered
+import         7    147  100.0%    100.0%     0.0%    0.0%          0
+raw_sql        4     18    0.0%         -     0.0%       -         18
+
+JUDGEMENT (hand-written cases; reported beside the score, never in it)
+edge type  cases breaks  recall precision false NA abstain unanswered
+env            0     18    0.0%         -     0.0%       -         18
+config         0    109    0.0%         -     0.0%       -        109
+schema         0     28    0.0%         -     0.0%       -         28
+
+PER CASE
+oracle    calcom-import-01       import   key=11 tp=11 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+judgement calcom-config-01       config   key=5 tp=0 fp=0 fna=0 unanswered=5 recall=0.0% precision=-
+judgement calcom-config-02       config   key=39 tp=0 fp=0 fna=0 unanswered=39 recall=0.0% precision=-
+judgement calcom-config-03       config   key=65 tp=0 fp=0 fna=0 unanswered=65 recall=0.0% precision=-
+judgement documenso-schema-01    schema   key=13 tp=0 fp=0 fna=0 unanswered=13 recall=0.0% precision=-
+judgement documenso-schema-02    schema   key=15 tp=0 fp=0 fna=0 unanswered=15 recall=0.0% precision=-
+judgement formbricks-env-01      env      key=5 tp=0 fp=0 fna=0 unanswered=5 recall=0.0% precision=-
+judgement formbricks-env-02      env      key=4 tp=0 fp=0 fna=0 unanswered=4 recall=0.0% precision=-
+judgement formbricks-env-03      env      key=2 tp=0 fp=0 fna=0 unanswered=2 recall=0.0% precision=-
+judgement formbricks-env-04      env      key=7 tp=0 fp=0 fna=0 unanswered=7 recall=0.0% precision=-
+oracle    immich-import-01       import   key=54 tp=54 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+oracle    immich-import-02       import   key=21 tp=21 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+oracle    immich-import-03       import   key=43 tp=43 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+oracle    immich-sql-01          raw_sql  key=8 tp=0 fp=0 fna=0 unanswered=8 recall=0.0% precision=-
+oracle    immich-sql-02          raw_sql  key=7 tp=0 fp=0 fna=0 unanswered=7 recall=0.0% precision=-
+oracle    immich-sql-03          raw_sql  key=2 tp=0 fp=0 fna=0 unanswered=2 recall=0.0% precision=-
+oracle    immich-sql-04          raw_sql  key=1 tp=0 fp=0 fna=0 unanswered=1 recall=0.0% precision=-
+oracle    supabase-import-01     import   key=10 tp=10 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+oracle    supabase-import-02     import   key=7 tp=7 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+oracle    supabase-import-03     import   key=1 tp=1 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
+
+markdown written to eval/results/2026-12-16-baseline.md

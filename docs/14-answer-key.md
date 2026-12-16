@@ -1,0 +1,197 @@
+# The answer key: what was chosen, what the oracle said, and where judgement took over
+
+Stage one of the build plan (`faultgraph build plan: five stages`, 16 Dec 2026)
+is the ruler every later stage is measured with. This is the written record of
+building it: what each case is, how its answer was established, what the oracle
+said, and every place a person had to decide instead of a machine. Nothing here
+is a summary of the tool's behaviour; the key is what the tool will be scored
+against.
+
+The key itself is `eval/answer-key/`, written 2026-12-16, twenty cases across
+five repositories, and the harness that scores against it is
+`src/eval/`. The short version of how to run either is in `eval/README.md`.
+
+## What the key holds
+
+| repo | commit | edge types | cases | verified | judgement |
+| --- | --- | --- | --- | --- | --- |
+| immich-app/immich | `25b5615` | import, raw SQL | 7 | 7 | 0 |
+| supabase/supabase | `7fd0f7e` | import | 3 | 3 | 0 |
+| calcom/cal.com | `ae027bb` | import, config | 4 | 1 | 3 |
+| formbricks/formbricks | `2ba1276` | env | 4 | 0 | 4 |
+| documenso/documenso | `995552a` | schema | 2 | 0 | 2 |
+| **total** | | | **20** | **11** | **9** |
+
+The plan asks for five repositories, twenty changes, and five edge types. The
+key covers all five edge types and twenty cases, but the split is uneven on
+purpose: a case only becomes verified when a route that does not read faultgraph
+could establish its answer here, and for three of the five edge types no such
+route would run in this environment. Those are labelled rather than dressed up.
+The exact per-repo commits are in each key file's `repos[].commit`.
+
+## The oracles, and what each one can see
+
+### TypeScript's own resolver, for the import edge
+
+`eval/oracles/ts-module-resolve.mjs` parses every file in a scope with the
+TypeScript compiler API and asks `ts.resolveModuleName`, the compiler's own
+resolver, which files' import specifiers point at the file that moves. That list
+is the answer: a moved file leaves exactly those imports unresolvable. The
+script never reads faultgraph's extractor, its resolver or its graph.
+
+It reports what it scanned and how many relative or aliased specifiers it could
+not resolve, so a reader can see the resolver was configured rather than broken.
+For immich it scanned 753 files and left 0 relative or aliased specifiers
+unresolved.
+
+Two things this oracle cannot see, both recorded in each case's scope note: a
+file outside the scanned tree, and a package import that resolves through
+installed `node_modules` (workspace links), because nothing is installed.
+
+### A real Postgres, for the raw SQL edge
+
+`eval/oracles/sql-query-probe.mjs` builds a schema from the repository's own
+migrations, then asks Postgres to `PREPARE` every statement in every `.sql`
+query file, once before the change and once after. `PREPARE` type-checks a
+statement against the schema without running it, so no data is needed and no
+query is executed. A file with at least one statement that resolved before and
+stops resolving after is a file that reads the changed column.
+
+Three honest limits, all in the output:
+
+- The schema is rebuilt from migration files, not from a running system. 264
+  statements applied, 24 failed to apply (the `halfvec` type and the extensions
+  this Postgres build does not ship), and the resulting schema carries the
+  repository's current table and column names because the rename migrations are
+  replayed too.
+- A query file with no statement resolving before the change is **excluded**,
+  not counted as affected. 12 of the 40 files are excluded for that reason. A
+  partial schema therefore costs coverage and cannot invent a false answer.
+- Statements are split on the `-- name` comment lines the repository's generator
+  emits. A query assembled by string concatenation at runtime is invisible to
+  any static probe and is not claimed.
+
+### What the database oracle could not do
+
+Supabase was tried first, because its `supabase/migrations` are pure `.sql`. Two
+runs are kept as evidence in `eval/logs/`:
+
+- `supabase-baseline.json` replays all 49 migrations against a plain Postgres 16
+  after creating the `anon`, `authenticated` and `service_role` roles the
+  platform assumes exist (`eval/answer-key/prelude/supabase-roles.sql`). 42 pass;
+  the 7 failures are missing extensions (`uuid-ossp`, `pg_trgm`,
+  `pg_jsonschema`), not schema problems.
+- `supabase-feedback-page-rename.json` is the attempt to turn a column rename
+  into a blast radius. It produced none, and the reason is structural: the
+  schema arrives whole in `20231115053211_remote_schema.sql`, and no later
+  migration reads a column that dump defines. A rename in the dump breaks
+  nothing after it.
+
+So supabase contributes import cases, where the compiler could answer, and no
+SQL cases. Immich's schema is TypeScript (`@immich/sql-tools` table classes) and
+its migrations need the `vector` extension, which this Postgres build does not
+ship, so a full immich schema could not be built either. What could be built,
+from the repo's own initial-migration DDL plus its own rename migrations, was
+enough to resolve 28 of the 40 query files, which is where the four raw SQL
+cases come from.
+
+## The twenty cases
+
+Every case's `oracle.command` and `oracle.log` in the key files give the exact
+reproduction. Summarised:
+
+**Import, 7 verified.** A file moves and every file that imports it stops
+resolving. Immich: `server/src/utils/misc.ts` (54 importers),
+`server/src/dtos/user.dto.ts` (21), `server/src/constants.ts` (43). Supabase:
+`apps/studio/components/interfaces/SQLEditor/SQLEditor.constants.ts` (10),
+`apps/studio/lib/breadcrumbs.ts` (7),
+`apps/studio/lib/boot-fallback-copy.ts` (1). Cal.com:
+`packages/lib/constants.ts` (11).
+
+**Raw SQL, 4 verified.** A column is renamed and the query files that read it
+stop resolving. Immich `asset.deletedAt` (8 files, 18 statements),
+`asset.ownerId` (7), `asset.type` (2), `asset.isFavorite` (1).
+
+**Env, 4 judgement.** A key is dropped from formbricks' t3-env schema
+(`apps/web/lib/env/server-schema.ts`): `WEBAPP_URL` (5 readers),
+`NEXTAUTH_SECRET` (4), `SMTP_HOST` (2), `ENCRYPTION_KEY` (7). Readers were found
+by grep for `env.KEY` and read one by one. `apps/web/lib/env/runtime-values.ts`
+is marked `check_these`, not `will_break`, because whether t3-env rejects a key
+the schema no longer declares was not verified here.
+
+**Config, 3 judgement.** An entry leaves the `exports` map of
+`packages/ui/package.json` in cal.com: `styles` (5 importers),
+`components/avatar` (39), `components/badge` (65).
+
+**Schema, 2 judgement.** A field is renamed on `model Envelope` in documenso's
+`packages/prisma/schema.prisma`: `qrToken` (13 readers),
+`useLegacyFieldInsertion` (15).
+
+## Why three edge types are judgement
+
+The plan names the oracle for each repository: the TypeScript compiler after
+`prisma generate` for the Prisma repos, the database for supabase and immich,
+and the repo's own env validation for formbricks. Two of those three could not
+run here, and the reason is the environment, not a decision to skip work:
+
+- This sandbox has 1 CPU, 2 GB of memory, Node 22.24 and npm 10.9.9.
+- At today's HEAD, every one of the five repositories requires a newer runtime:
+  documenso `node >= 24` and `npm >= 11.17`, formbricks `node >= 26`,
+  supabase `node 26`, immich `pnpm 12`, cal.com `yarn 4.12`.
+- `npm ci` in documenso fails outright with npm 10: "Missing: typescript@5.9.3
+  from lock file". So the compiler route is closed for the Prisma cases and the
+  env cases, which both need a typecheck of a 340k to 1.4M-line repository.
+
+The plan's own rule applies to each of those cases: mark it as our judgement
+rather than verified, and never let it count in the verified score. The harness
+enforces that mechanically — a `judgement` case cannot enter the verified table,
+and the format refuses a judgement case that does not say why no oracle was
+available.
+
+## The first measurement
+
+`eval/results/2026-12-16-baseline.*` is the current tool scored against this
+key, measured on 16 Dec 2026 from the answers file beside it. The candidate is
+faultgraph's own `code reach --direction imported_by` output, parsed by
+`eval/candidates/faultgraph-reach.mjs`; nothing was hand-corrected.
+
+| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| import | 7 | 147 | 100.0% | 100.0% | 0.0% | 0.0% | 0 |
+| raw SQL | 4 | 18 | 0.0% | - | 0.0% | - | 18 |
+
+Read plainly: on the import edge, across 147 files in three real repositories,
+the tool was exactly right, with no false positives and no misses. On the raw
+SQL edge it answered nothing, which is the gap stages 2 and 3 exist to close.
+The judgement rows in the same report are the same tool answering nothing about
+env, config and schema edges.
+
+Two things worth knowing about how that number was produced:
+
+- Each repository was scanned at the directory that holds its `tsconfig.json`.
+  Pointing the same scan at `server/src` instead of `server` lost the `src/*`
+  path alias and produced 1 edge out of 622 files instead of 4072. That is a
+  real usability finding, not a scoring artefact.
+- The supabase studio scan hit the 5000-file cap and reported `TS6053` because
+  `apps/studio/tsconfig.json` extends `tsconfig/base.json`, which resolves
+  through the workspace package that is not installed. It still found every
+  importer the oracle found, but the cap and the `extends` warning are visible
+  in the scan output and a reader should not have to guess whether they mattered.
+
+## What this does not settle
+
+- The plan's stage-1 checklist says "twenty changes, five per edge type", but it
+  also names five edge types, so twenty changes is four per type. This key
+  covers all five edge types with twenty cases and does not force the split to
+  be even; the counts above are what the oracles allowed.
+- Two of the five repositories, supabase and cal.com, contribute import cases
+  from a single package or app each, because cross-package imports resolve
+  through workspace links that are not installed. A future run with an install
+  can widen those scopes; the format already records the scope per case.
+- No case covers a change that only breaks at runtime (an env key read inside a
+  worker, a dynamic import built from a string). The plan lists that as open
+  question 2 and this key does not answer it.
+- The holdout rule in the plan (keep two of the five repos unopened until the
+  end) does not apply to stage one as written here: there is no tool yet whose
+  score could be contaminated by having seen the key. It applies from the first
+  run of a candidate that was tuned on the key, and that is a stage-4 decision.

@@ -1,0 +1,775 @@
+{
+  "schema": "candidate-answers/1",
+  "cases": [
+    {
+      "id": "immich-import-01",
+      "answers": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/bin/sync-open-api.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/middleware/error.interceptor.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/lock.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/media.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/album.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/api-key.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/api.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset-file.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset-upload.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/duplicate.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/futo-backups.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/maintenance.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/memory.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/metadata.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/notification-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/notification.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/ocr.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/passkey.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/person.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/queue.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/search.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/shared-link.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/smart-info.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/smart-info.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/stack.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/tag.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/workflow.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/misc.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/preferences.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/api.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/maintenance.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-02",
+      "answers": [
+        {
+          "file": "server/src/commands/reset-admin-password.command.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/auth.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/cluster-group.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/oauth.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/activity.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/album.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/asset-response.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/license.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/partner.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/user.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/partner.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-03",
+      "answers": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/app.module.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/commands/schema-check.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/video-stream.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/asset.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/config.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/database.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/map.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/telemetry.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/schema/migrations/1744910873969-InitialMigration.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/base.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/hls.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/transcoding.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/transcoding.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/types.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/fetch.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/fetch.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/media.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/misc.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/ordered.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/profile-image.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/test/medium/specs/repositories/asset.repository.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/test/medium/specs/services/version.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-01",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.test.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu/RowLimitSubMenu.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/UtilityActions.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/useSnippetIdentity.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/EditorPanel.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/SaveSnippetDialog.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/routes/project/$ref/sql/$id.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/state/explorer-query.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-02",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/Support/SupportLink.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/__tests__/SupportFormPage.test.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/dashboard-logs.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/AlertError.test.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/HelpPanel/HelpOptionsList.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/lib/breadcrumbs.test.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/lib/sentry-client-options.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-03",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/App/ShellFallback.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "calcom-import-01",
+      "answers": [
+        {
+          "file": "packages/lib/CalEventParser.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/CloseComeUtils.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/OgImages.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/checkIfItFallbackImage.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/getBrandColours.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/getCalcomUrl.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/isOutOfBounds.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/logger.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/redactError.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/server/username.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/tasker/Tasker.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    }
+  ]
+}

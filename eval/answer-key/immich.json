@@ -1,0 +1,874 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Immich is here for two edges: its 40 generated .sql query files (raw SQL, answered by Postgres) and its src/* path alias (imports, answered by TypeScript).",
+    "The SQL schema is built from the repo's own migrations, so a query that fails before the change is excluded rather than counted."
+  ],
+  "repos": [
+    {
+      "id": "immich",
+      "url": "https://github.com/immich-app/immich",
+      "commit": "25b561540c6e9f0c698cce90ebe3ee924af534eb",
+      "language": "TypeScript (NestJS server, Kysely + hand-written SQL)",
+      "why": "A Kysely service with 40 generated .sql query files, so the database itself can answer a column change."
+    }
+  ],
+  "cases": [
+    {
+      "id": "immich-import-01",
+      "repo": "immich",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "server"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (server); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "server/src/utils/misc.ts moves; every file that imports it stops resolving",
+        "detail": "move server/src/utils/misc.ts to server/src/utils/misc.renamed.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig server/tsconfig.json --include server --move server/src/utils/misc.ts:server/src/utils/misc.renamed.ts --out eval/logs/immich-import-misc.json",
+        "log": "eval/logs/immich-import-misc.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 15), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/bin/sync-open-api.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 14), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 39), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/middleware/error.interceptor.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 14), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/lock.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 6), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/media.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 35), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 17), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/album.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 24), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/api-key.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/api.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/asset-file.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/asset-upload.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 20), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 55), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 10), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 35), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/duplicate.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/futo-backups.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 39), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 38), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/maintenance.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 19), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 46), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/memory.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 20), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/metadata.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 36), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/notification-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/notification.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 31), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/ocr.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/passkey.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 28), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/person.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 58), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/queue.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 33), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/search.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 31), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 28), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/shared-link.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 19), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/smart-info.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/smart-info.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/stack.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/storage.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 17), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/tag.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 22), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 10), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 25), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 23), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 20), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/workflow.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 20), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/misc.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/preferences.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 6), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/workers/api.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/workers/maintenance.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "imports src/utils/misc.js (line 11), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-02",
+      "repo": "immich",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "server"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (server); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "server/src/dtos/user.dto.ts moves; every file that imports it stops resolving",
+        "detail": "move server/src/dtos/user.dto.ts to server/src/dtos/user2.dto.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig server/tsconfig.json --include server --move server/src/dtos/user.dto.ts:server/src/dtos/user2.dto.ts --out eval/logs/immich-import-userdto.json",
+        "log": "eval/logs/immich-import-userdto.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/commands/reset-admin-password.command.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/auth.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 22), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/cluster-group.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 7), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/oauth.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 15), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/user.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 27), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/activity.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/album.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/asset-response.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 11), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/license.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/partner.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/user.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 29), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 6), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/partner.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user-admin.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 19), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/dtos/user.dto.js (line 12), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-03",
+      "repo": "immich",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "server"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (server); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "server/src/constants.ts moves; every file that imports it stops resolving",
+        "detail": "move server/src/constants.ts to server/src/constants2.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig server/tsconfig.json --include server --move server/src/constants.ts:server/src/constants2.ts --out eval/logs/immich-import-constants.json",
+        "log": "eval/logs/immich-import-constants.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/app.module.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 16), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/commands/schema-check.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/controllers/video-stream.controller.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 10), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/asset.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 16), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/config.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/database.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 19), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 6), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/map.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 7), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/repositories/telemetry.repository.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 18), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/schema/migrations/1744910873969-InitialMigration.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/auth.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/base.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/database.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/database.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/hls.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 6), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/transcoding.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/transcoding.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 14), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/types.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/fetch.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/fetch.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/media.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/misc.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 14), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/ordered.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/utils/profile-image.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "server/test/medium/specs/repositories/asset.repository.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "server/test/medium/specs/services/version.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "imports src/constants.js (line 2), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-01",
+      "repo": "immich",
+      "edge_type": "raw_sql",
+      "scope": {
+        "include": [
+          "server/src/queries"
+        ],
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+      },
+      "change": {
+        "kind": "column_renamed",
+        "summary": "asset.deletedAt is renamed, the column every soft-delete filter reads",
+        "detail": "ALTER TABLE \"asset\" RENAME COLUMN \"deletedAt\" TO \"deletedAt_v2\""
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "sql-query-probe",
+        "command": "node eval/oracles/sql-query-probe.mjs --repo-root <checkout> --schema-from server/src/schema/migrations --queries server/src/queries --change 'ALTER TABLE \"asset\" RENAME COLUMN \"deletedAt\" TO \"deletedAt_v2\"' --out eval/logs/immich-sql-asset-deletedAt.json",
+        "log": "eval/logs/immich-sql-asset-deletedAt.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/queries/access.repository.sql",
+          "verdict": "will_break",
+          "reason": "4 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/album.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "4 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "4 of its statements stop resolving: ERROR:  column \"deletedAt\" does not exist"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column \"deletedAt\" does not exist"
+        },
+        {
+          "file": "server/src/queries/map.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/trash.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"deletedAt\" of relation \"asset\" does not exist"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-02",
+      "repo": "immich",
+      "edge_type": "raw_sql",
+      "scope": {
+        "include": [
+          "server/src/queries"
+        ],
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+      },
+      "change": {
+        "kind": "column_renamed",
+        "summary": "asset.ownerId is renamed, the column every ownership filter reads",
+        "detail": "ALTER TABLE \"asset\" RENAME COLUMN \"ownerId\" TO \"ownerId_v2\""
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "sql-query-probe",
+        "command": "node eval/oracles/sql-query-probe.mjs --repo-root <checkout> --schema-from server/src/schema/migrations --queries server/src/queries --change 'ALTER TABLE \"asset\" RENAME COLUMN \"ownerId\" TO \"ownerId_v2\"' --out eval/logs/immich-sql-asset-ownerId.json",
+        "log": "eval/logs/immich-sql-asset-ownerId.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/queries/access.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/album.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "5 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "will_break",
+          "reason": "3 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "3 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        },
+        {
+          "file": "server/src/queries/trash.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-03",
+      "repo": "immich",
+      "edge_type": "raw_sql",
+      "scope": {
+        "include": [
+          "server/src/queries"
+        ],
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+      },
+      "change": {
+        "kind": "column_renamed",
+        "summary": "asset.type is renamed, the column the video and image filters read",
+        "detail": "ALTER TABLE \"asset\" RENAME COLUMN \"type\" TO \"type_v2\""
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "sql-query-probe",
+        "command": "node eval/oracles/sql-query-probe.mjs --repo-root <checkout> --schema-from server/src/schema/migrations --queries server/src/queries --change 'ALTER TABLE \"asset\" RENAME COLUMN \"type\" TO \"type_v2\"' --out eval/logs/immich-sql-asset-type.json",
+        "log": "eval/logs/immich-sql-asset-type.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-04",
+      "repo": "immich",
+      "edge_type": "raw_sql",
+      "scope": {
+        "include": [
+          "server/src/queries"
+        ],
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+      },
+      "change": {
+        "kind": "column_renamed",
+        "summary": "asset.isFavorite is renamed, read by the favourites count",
+        "detail": "ALTER TABLE \"asset\" RENAME COLUMN \"isFavorite\" TO \"isFavorite_v2\""
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "sql-query-probe",
+        "command": "node eval/oracles/sql-query-probe.mjs --repo-root <checkout> --schema-from server/src/schema/migrations --queries server/src/queries --change 'ALTER TABLE \"asset\" RENAME COLUMN \"isFavorite\" TO \"isFavorite_v2\"' --out eval/logs/immich-sql-asset-isFavorite.json",
+        "log": "eval/logs/immich-sql-asset-isFavorite.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.isFavorite does not exist"
+        }
+      ]
+    }
+  ]
+}

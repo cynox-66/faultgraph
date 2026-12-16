@@ -1,0 +1,356 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/immich",
+  "tsconfig": "server/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "server/src/utils/misc.ts",
+    "to": "server/src/utils/misc.renamed.ts"
+  },
+  "include": [
+    "server"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 753,
+  "ran_at": "2026-12-16T06:31:11.352Z",
+  "importers": [
+    {
+      "file": "server/src/app.common.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 15,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/bin/sync-open-api.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/config.dto.spec.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 12,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/person.dto.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/maintenance/maintenance-websocket.repository.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 14,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/maintenance/maintenance-worker.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 39,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/middleware/error.interceptor.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 12,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/job.repository.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 14,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/lock.repository.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 6,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/media.repository.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 35,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/websocket.repository.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 17,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/album.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 24,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/api-key.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/api.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/asset-file.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/asset-upload.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 20,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/asset.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 55,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/cli.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 10,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/cluster-group.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/database-backup.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 35,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/duplicate.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/futo-backups.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/integrity.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 39,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/library.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 38,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/maintenance.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 19,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/media.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 46,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/memory.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 20,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/metadata.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 36,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/notification-admin.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/notification.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 31,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/ocr.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/passkey.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 28,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/person.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 58,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/queue.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 33,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/search.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 31,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/server.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 28,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/shared-link.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 19,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/smart-info.service.spec.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/smart-info.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/stack.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/storage.service.spec.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/storage.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 17,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/tag.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 22,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/trash.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 10,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user-admin.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 25,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 23,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/version.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 20,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/workflow.service.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 20,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/config.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 12,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/misc.spec.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/preferences.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 6,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/workers/api.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/workers/maintenance.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/workers/microservices.ts",
+      "specifier": "src/utils/misc.js",
+      "line": 11,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 54,
+  "unresolved_specifiers": 0,
+  "distinct_importers": 54,
+  "by_kind": {
+    "relative": 0,
+    "aliased": 54
+  },
+  "unresolved_sample": []
+}

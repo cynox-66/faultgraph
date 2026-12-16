@@ -1,0 +1,290 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/immich",
+  "tsconfig": "server/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "server/src/constants.ts",
+    "to": "server/src/constants2.ts"
+  },
+  "include": [
+    "server"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 753,
+  "ran_at": "2026-12-16T06:31:15.553Z",
+  "importers": [
+    {
+      "file": "server/src/app.common.ts",
+      "specifier": "src/constants.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/app.module.ts",
+      "specifier": "src/constants.js",
+      "line": 16,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/commands/schema-check.ts",
+      "specifier": "src/constants.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/video-stream.controller.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/config.dto.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/maintenance/maintenance-worker.service.ts",
+      "specifier": "src/constants.js",
+      "line": 10,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/asset.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 16,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/config.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 12,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/database.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 19,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/job.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 6,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/map.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 7,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/repositories/telemetry.repository.ts",
+      "specifier": "src/constants.js",
+      "line": 18,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/schema/migrations/1744910873969-InitialMigration.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/asset.service.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/auth.service.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/auth.service.ts",
+      "specifier": "src/constants.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/base.service.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/cli.service.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/database-backup.service.ts",
+      "specifier": "src/constants.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/database.service.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 1,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/database.service.ts",
+      "specifier": "src/constants.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/hls.service.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/integrity.service.ts",
+      "specifier": "src/constants.js",
+      "line": 6,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/library.service.ts",
+      "specifier": "src/constants.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/media.service.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/server.service.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/storage.service.ts",
+      "specifier": "src/constants.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/transcoding.service.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/transcoding.service.ts",
+      "specifier": "src/constants.js",
+      "line": 14,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/trash.service.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user-admin.service.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/version.service.ts",
+      "specifier": "src/constants.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/types.ts",
+      "specifier": "src/constants.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/config.ts",
+      "specifier": "src/constants.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/fetch.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 1,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/fetch.ts",
+      "specifier": "src/constants.js",
+      "line": 1,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/media.ts",
+      "specifier": "src/constants.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/misc.ts",
+      "specifier": "src/constants.js",
+      "line": 14,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/ordered.ts",
+      "specifier": "src/constants.js",
+      "line": 1,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/utils/profile-image.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/workers/microservices.ts",
+      "specifier": "src/constants.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/test/medium/specs/repositories/asset.repository.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/test/medium/specs/services/version.service.spec.ts",
+      "specifier": "src/constants.js",
+      "line": 2,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 43,
+  "unresolved_specifiers": 0,
+  "distinct_importers": 43,
+  "by_kind": {
+    "relative": 0,
+    "aliased": 43
+  },
+  "unresolved_sample": []
+}

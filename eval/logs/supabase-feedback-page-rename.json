@@ -1,0 +1,281 @@
+{
+  "oracle": "sql-migration-replay",
+  "repo_root": "/tmp/repos/supabase",
+  "migrations": [
+    {
+      "file": "20230126220613_doc_embeddings.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230126220613_doc_embeddings.sql :: injected change",
+      "ok": false,
+      "error": "ERROR:  relation \"feedback\" does not exist",
+      "injected": true
+    },
+    {
+      "file": "20230128004504_embedding_similarity_search.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230216195821_page_hierarchy.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230216232739_page_section_heading_slug.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230217032716_page_hierarchy_function.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230228205709_page_source.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230403222943_reusable_match_function.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20230421193603_page_version.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20231115053211_remote_schema.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20231121164837_modify_search_functions.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20231127222412_search_full_text_for_fts.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240123195252_add_rag_ignore_column.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240129101115_add_ipv6_active_status_rpc.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240208001120_add_feedback_table.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240306233728_create_feedback_view.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240403133820_track_feedback_query_params.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240604035404_last_changed.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240605171314_last_changed_update.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240626184716_misc_database_fixes.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240722100743_remote_schema.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240723131601_drop_unused_tables.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240723155310_add_lw12_ticketing_schema.sql",
+      "ok": false,
+      "error": "ERROR:  extension \"uuid-ossp\" is not available"
+    },
+    {
+      "file": "20240911215059_troubleshooting_entries.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20240918220938_validation_history.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20241002215612_troubleshooting_validation.sql",
+      "ok": false,
+      "error": "ERROR:  extension \"pg_jsonschema\" is not available"
+    },
+    {
+      "file": "20241121205753_add_meetups_columns.sql",
+      "ok": false,
+      "error": "ERROR:  relation \"public.meetups\" does not exist"
+    },
+    {
+      "file": "20241127183137_comment_meetup_timezone.sql",
+      "ok": false,
+      "error": "ERROR:  relation \"meetups\" does not exist"
+    },
+    {
+      "file": "20250423133137_improve_vector_search.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250430202653_return_meta_vector_search.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250521181337_error_code_table.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250521194255_error_code_update_functions.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250522171141_error_code_delete_function.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250527221007_service_role_grants_error_tables.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250529214621_store_error_metadata.sql",
+      "ok": false,
+      "error": "ERROR:  function jsonb_matches_schema(unknown, jsonb) does not exist"
+    },
+    {
+      "file": "20250529220759_error_code_delete_return_value.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250605201937_error_codes_table_ids.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250714120000_hybrid_search.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20250910155912_create_nimbus_search_tables.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20251023193135_anon_read_access_troubleshooting.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20260218202528_status_cache.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20260617140245_create_feedback_comments.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20260728035858_create_interfaces_feedback.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261002221413_trim_troubleshooting_entries.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261006194306_add_troubleshooting_entries_checksum.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261016120000_create_kb_search.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261026111244_create_docs_search_v2.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261026163622_improve_docs_search_v2.sql",
+      "ok": false,
+      "error": "ERROR:  extension \"pg_trgm\" is not available"
+    },
+    {
+      "file": "20261029120000_restrict_interfaces_feedback_reads.sql",
+      "ok": true,
+      "error": null
+    },
+    {
+      "file": "20261116120000_align_kb_search_with_docs_search_v2.sql",
+      "ok": false,
+      "error": "ERROR:  extension \"pg_trgm\" is not available"
+    }
+  ],
+  "psql": "/home/sandbox/.local/lib/python3.10/site-packages/pgserver/pginstall/bin/psql",
+  "server": {
+    "host": "/tmp/pgdata",
+    "user": "postgres",
+    "database": "answer_key_replay"
+  },
+  "prelude": [
+    {
+      "file": "eval/answer-key/prelude/supabase-roles.sql",
+      "ok": false,
+      "error": ""
+    }
+  ],
+  "injected": {
+    "after": "20230126220613_doc_embeddings.sql",
+    "sql": "ALTER TABLE \"feedback\" RENAME COLUMN \"page\" TO \"page_ref\"",
+    "applied": true
+  },
+  "ran_at": "2026-12-16T06:26:39.677Z",
+  "totals": {
+    "files": 49,
+    "passed": 42,
+    "failed": 7
+  }
+}

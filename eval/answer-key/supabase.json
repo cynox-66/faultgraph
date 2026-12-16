@@ -1,0 +1,184 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Supabase is here for the import edge inside apps/studio, where imports mix relative paths and the @/* alias.",
+    "Cross-package imports resolve through pnpm workspace links, which are not installed here, so they are out of scope."
+  ],
+  "repos": [
+    {
+      "id": "supabase",
+      "url": "https://github.com/supabase/supabase",
+      "commit": "7fd0f7e4611e54b85780561291223b93cd904eaa",
+      "language": "TypeScript (Next.js studio monorepo, pnpm workspaces)",
+      "why": "A large Next.js app with a path alias (@/*), so import edges cross directories that a naive scan loses."
+    }
+  ],
+  "cases": [
+    {
+      "id": "supabase-import-01",
+      "repo": "supabase",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "apps/studio"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (apps/studio); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "apps/studio/components/interfaces/SQLEditor/SQLEditor.constants.ts moves; every file that imports it stops resolving",
+        "detail": "move apps/studio/components/interfaces/SQLEditor/SQLEditor.constants.ts to apps/studio/components/interfaces/SQLEditor/SQLEditor.constants2.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig apps/studio/tsconfig.json --include apps/studio --move apps/studio/components/interfaces/SQLEditor/SQLEditor.constants.ts:apps/studio/components/interfaces/SQLEditor/SQLEditor.constants2.ts --out eval/logs/supabase-import-sqleditor-constants.json",
+        "log": "eval/logs/supabase-import-sqleditor-constants.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.test.ts",
+          "verdict": "will_break",
+          "reason": "imports ./SQLEditor.constants (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.ts",
+          "verdict": "will_break",
+          "reason": "imports ./SQLEditor.constants (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu/RowLimitSubMenu.tsx",
+          "verdict": "will_break",
+          "reason": "imports ../../SQLEditor.constants (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/UtilityActions.tsx",
+          "verdict": "will_break",
+          "reason": "imports ../SQLEditor.constants (line 29), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/useSnippetIdentity.ts",
+          "verdict": "will_break",
+          "reason": "imports ./SQLEditor.constants (line 4), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/components/interfaces/SQLEditor/SQLEditor.constants (line 35), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/EditorPanel.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/components/interfaces/SQLEditor/SQLEditor.constants (line 51), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/SaveSnippetDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/components/interfaces/SQLEditor/SQLEditor.constants (line 17), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/routes/project/$ref/sql/$id.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/components/interfaces/SQLEditor/SQLEditor.constants (line 10), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/state/explorer-query.ts",
+          "verdict": "will_break",
+          "reason": "imports @/components/interfaces/SQLEditor/SQLEditor.constants (line 8), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-02",
+      "repo": "supabase",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "apps/studio"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (apps/studio); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "apps/studio/lib/breadcrumbs.ts moves; every file that imports it stops resolving",
+        "detail": "move apps/studio/lib/breadcrumbs.ts to apps/studio/lib/breadcrumbs2.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig apps/studio/tsconfig.json --include apps/studio --move apps/studio/lib/breadcrumbs.ts:apps/studio/lib/breadcrumbs2.ts --out eval/logs/supabase-import-breadcrumbs.json",
+        "log": "eval/logs/supabase-import-breadcrumbs.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "apps/studio/components/interfaces/Support/SupportLink.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/__tests__/SupportFormPage.test.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 156), @/lib/breadcrumbs (line 440), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/dashboard-logs.ts",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/ui/AlertError.test.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 10), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/components/ui/HelpPanel/HelpOptionsList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 13), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/lib/breadcrumbs.test.ts",
+          "verdict": "will_break",
+          "reason": "imports ./breadcrumbs (line 8), which resolves to the moved file"
+        },
+        {
+          "file": "apps/studio/lib/sentry-client-options.ts",
+          "verdict": "will_break",
+          "reason": "imports @/lib/breadcrumbs (line 15), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-03",
+      "repo": "supabase",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "apps/studio"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (apps/studio); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "apps/studio/lib/boot-fallback-copy.ts moves; every file that imports it stops resolving",
+        "detail": "move apps/studio/lib/boot-fallback-copy.ts to apps/studio/lib/boot-fallback-copy2.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig apps/studio/tsconfig.json --include apps/studio --move apps/studio/lib/boot-fallback-copy.ts:apps/studio/lib/boot-fallback-copy2.ts --out eval/logs/supabase-import-bootfallback.json",
+        "log": "eval/logs/supabase-import-bootfallback.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "apps/studio/components/interfaces/App/ShellFallback.tsx",
+          "verdict": "will_break",
+          "reason": "imports @/lib/boot-fallback-copy (line 7), which resolves to the moved file"
+        }
+      ]
+    }
+  ]
+}

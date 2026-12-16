@@ -1,0 +1,158 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/immich",
+  "tsconfig": "server/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "server/src/dtos/user.dto.ts",
+    "to": "server/src/dtos/user2.dto.ts"
+  },
+  "include": [
+    "server"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 753,
+  "ran_at": "2026-12-16T06:31:13.444Z",
+  "importers": [
+    {
+      "file": "server/src/commands/reset-admin-password.command.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/auth.controller.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 22,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/cluster-group.controller.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 7,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/oauth.controller.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/user-admin.controller.spec.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/user-admin.controller.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 15,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/controllers/user.controller.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 27,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/activity.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 4,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/album.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/asset-response.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 11,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/license.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 2,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/partner.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/person.dto.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 8,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/dtos/user.dto.spec.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 1,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/auth.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 29,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/cli.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 6,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/cluster-group.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/partner.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user-admin.service.spec.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 3,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user-admin.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 19,
+      "kind": "aliased"
+    },
+    {
+      "file": "server/src/services/user.service.ts",
+      "specifier": "src/dtos/user.dto.js",
+      "line": 12,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 21,
+  "unresolved_specifiers": 0,
+  "distinct_importers": 21,
+  "by_kind": {
+    "relative": 0,
+    "aliased": 21
+  },
+  "unresolved_sample": []
+}
