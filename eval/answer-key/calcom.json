@@ -103,7 +103,17 @@
         "include": [
           "."
         ],
-        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed.",
+        "exclude": [
+          {
+            "file": "apps/web/modules/auth/setup-view.tsx",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          },
+          {
+            "file": "packages/types/data-table.d.ts",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "config_key_renamed",
@@ -111,38 +121,41 @@
         "detail": "rename the \"styles\" key in the exports map of packages/ui/package.json"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "exports-map-resolve",
+        "command": "node eval/oracles/exports-map-resolve.mjs --repo-root <checkout> --manifest packages/ui/package.json --subpath ./styles --include . --out eval/logs/calcom-config-styles.json",
+        "log": "eval/logs/calcom-config-styles.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+        "note": "TypeScript's AST finds the importers, node's own resolver decides whether the specifier still resolves, before and after the key leaves the exports map. No install: the workspace package resolves through a symlink in a throwaway node_modules."
       },
       "expected": [
         {
           "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/styles, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/my-account/appearance-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/styles, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/useAppTheme.ts",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/styles, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/test-setup.ts",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/styles, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/bookings/Booker/utils/use-brand-colors.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/styles, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json)"
         }
-      ]
+      ],
+      "scope_note": "node resolved 46 specifier(s) of @calcom/ui across 524 importing files, scanned with TypeScript's AST; the verdict is node's own resolver before and after exports[\"./styles\"] left packages/ui/package.json. 5 file(s) break and are the expected set; 2 could not be resolved whole and are listed under scope.exclude."
     },
     {
       "id": "calcom-config-02",
@@ -152,7 +165,17 @@
         "include": [
           "."
         ],
-        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed.",
+        "exclude": [
+          {
+            "file": "apps/web/modules/auth/setup-view.tsx",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          },
+          {
+            "file": "packages/types/data-table.d.ts",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "config_key_renamed",
@@ -160,208 +183,211 @@
         "detail": "rename the \"components/avatar\" key in the exports map of packages/ui/package.json"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "exports-map-resolve",
+        "command": "node eval/oracles/exports-map-resolve.mjs --repo-root <checkout> --manifest packages/ui/package.json --subpath ./components/avatar --include . --out eval/logs/calcom-config-avatar.json",
+        "log": "eval/logs/calcom-config-avatar.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+        "note": "TypeScript's AST finds the importers, node's own resolver decides whether the specifier still resolves, before and after the key leaves the exports map. No install: the workspace package resolves through a symlink in a throwaway node_modules."
       },
       "expected": [
         {
           "file": "apps/web/components/apps/installation/AccountsStepCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/apps/installation/ConfigureStepCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/getting-started/steps-views/UserProfile.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/ui/form/CheckedSelect.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/auth/oauth2/authorize-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/booking-audit/components/BookingHistory.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/event-meta/Members.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/CheckedUserSelect.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/feature-flags/components/AssignFeatureSheet.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/filters/components/TeamsFilter.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-organization-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/personal/settings/personal-settings-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/admin/components/UsersTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/my-account/profile-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/oauth/view/OAuthClientFormFields.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/SideBar.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/user-dropdown/ProfileDropdown.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/user-dropdown/UserDropdown.test.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/user-dropdown/UserDropdown.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/test-setup.ts",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserForm.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserForm.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserSheet.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UsersTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/views/users-public-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/eventtypes/components/CheckedTeamSelect.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/avatar, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/avatar' is not defined by \"exports\" in /tmp/fg-exports-uOtC1A/node_modules/@calcom/ui/package.json)"
         }
-      ]
+      ],
+      "scope_note": "node resolved 46 specifier(s) of @calcom/ui across 524 importing files, scanned with TypeScript's AST; the verdict is node's own resolver before and after exports[\"./components/avatar\"] left packages/ui/package.json. 39 file(s) break and are the expected set; 2 could not be resolved whole and are listed under scope.exclude."
     },
     {
       "id": "calcom-config-03",
@@ -371,7 +397,17 @@
         "include": [
           "."
         ],
-        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed.",
+        "exclude": [
+          {
+            "file": "apps/web/modules/auth/setup-view.tsx",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          },
+          {
+            "file": "packages/types/data-table.d.ts",
+            "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "config_key_renamed",
@@ -379,338 +415,341 @@
         "detail": "rename the \"components/badge\" key in the exports map of packages/ui/package.json"
       },
       "oracle": {
-        "kind": "judgement",
-        "name": "hand-read",
+        "kind": "oracle",
+        "name": "exports-map-resolve",
+        "command": "node eval/oracles/exports-map-resolve.mjs --repo-root <checkout> --manifest packages/ui/package.json --subpath ./components/badge --include . --out eval/logs/calcom-config-badge.json",
+        "log": "eval/logs/calcom-config-badge.json",
         "recorded_at": "2026-12-16",
-        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+        "note": "TypeScript's AST finds the importers, node's own resolver decides whether the specifier still resolves, before and after the key leaves the exports map. No install: the workspace package resolves through a symlink in a throwaway node_modules."
       },
       "expected": [
         {
           "file": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/SettingsLayoutAppDirClient.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/apps/AppPage.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/apps/alby/Setup.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/booking/BookingListItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/dialog/WrongAssignmentDialog.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/getting-started/components/AppConnectionItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/integrations/SubHeadingTitleWithConnections.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/security/TwoFactorAuthSection.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/settings/CustomEmailTextField.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/components/ui/LimitedBadges.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/api-keys/api-keys/components/ApiKeyListItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/apps/components/AppCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/blocklist/components/BlockedEntriesColumns.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/blocklist/components/BlocklistEntryDetailsSheet.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/blocklist/components/PendingReportsBadge.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/blocklist/components/PendingReportsColumns.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/BookEventForm/BookFormAsModal.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/BookingListContainer.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/BookingSuccessCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/DecoyBookingSuccessCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/UnconfirmedBookingBadge.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/components/event-meta/Occurences.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/data-table/components/filters/DateRangeFilter.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/data-table/components/filters/FilterPopover.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/EventTypeDescription.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/MultiplePrivateLinksController.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/locations/CalVideoSettings.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/tabs/advanced/EventAdvancedTab.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/tabs/advanced/FormBuilder.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/feature-flags/components/FlagAdminList.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/form-builder/components/Components.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/form-builder/components/FormBuilderField.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/RoleSelector.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/onboarding/getting-started/onboarding-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/oauth/create/OAuthClientPreviewDialog.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/oauth/view/OAuthClientDetailsDialog.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/settings/security/two-factor-auth-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/shell/navigation/NavigationItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/troubleshooter/components/AvailabilitySchedulesContainer.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/troubleshooter/components/ConnectedAppsContainer.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/troubleshooter/components/EventScheduleItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/EditSheet/DisplayInfo.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/users/components/UsersTable.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "apps/web/modules/videos/views/videos-single-view.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/calendars/components/DestinationCalendarSelector.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/eventtypes/components/tabs/limits/EventLimitsTab.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/form/components/CheckboxField.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/schedules/components/ScheduleListItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/features/troubleshooter/components/CalendarToggleContainerComponent.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/platform/atoms/destination-calendar/DestinationCalendarSelector.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/platform/atoms/event-types/components/EventTypeListItem.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         },
         {
           "file": "packages/ui/components/card/PanelCard.tsx",
           "verdict": "will_break",
-          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+          "reason": "imports @calcom/ui/components/badge, which the exports map no longer lists (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/badge' is not defined by \"exports\" in /tmp/fg-exports-UYs2TX/node_modules/@calcom/ui/package.json)"
         }
-      ]
+      ],
+      "scope_note": "node resolved 46 specifier(s) of @calcom/ui across 524 importing files, scanned with TypeScript's AST; the verdict is node's own resolver before and after exports[\"./components/badge\"] left packages/ui/package.json. 65 file(s) break and are the expected set; 2 could not be resolved whole and are listed under scope.exclude."
     }
   ]
 }
