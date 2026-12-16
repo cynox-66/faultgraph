@@ -13,22 +13,34 @@
   ],
   "typescript": "5.9.3",
   "tsconfig": "apps/web/tsconfig.json",
-  "ran_at": "2026-12-16T07:22:31.088Z",
+  "ran_at": "2026-12-16T18:37:43.550Z",
   "scanned_files": 4282,
-  "candidates": 17,
-  "baseline_diagnostics": 1214,
+  "candidates": 150,
+  "baseline_diagnostics": 2740,
   "totals": {
-    "candidates": 17,
-    "will_break": 7,
-    "not_affected": 10,
-    "unresolved": 0
+    "candidates": 150,
+    "will_break": 9,
+    "not_affected": 140,
+    "unresolved": 1
   },
   "will_break": [
+    {
+      "file": "apps/web/app/api/user/email-account/route.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
     {
       "file": "apps/web/utils/actions/signature.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/actions/user.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
       ]
     },
     {
@@ -41,23 +53,23 @@
       "file": "apps/web/utils/email/compose-signature.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
       ]
     },
     {
       "file": "apps/web/utils/email/reply-body.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'.",
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
       ]
     },
     {
       "file": "apps/web/utils/email/signature-suggestions.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'.",
-        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'.",
+        "Property 'signature' does not exist on type '{ name: string | null; id: string; createdAt: Date; updatedAt: Date; email: string; image: string | null; userId: string; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
       ]
     },
     {
@@ -75,35 +87,432 @@
   ],
   "not_affected": [
     {
+      "file": "apps/desktop/src/menu-bar-handoff.test.ts"
+    },
+    {
+      "file": "apps/desktop/src/menu-bar-handoff.ts"
+    },
+    {
+      "file": "apps/web/__tests__/ai-regression/ai-choose-rule.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/emulators/recall.ts"
+    },
+    {
+      "file": "apps/web/__tests__/emulators/stripe.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-core-tools.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-long-context-trimming.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-memory-safety.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-progressive-disclosure.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-rule-diagnosis.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-settings-memory.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/draft-sender-history.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/harness/send-ready-judge-contract.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/harness/stats.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/harness/taxonomy.ts"
+    },
+    {
+      "file": "apps/web/__tests__/integration/helpers.ts"
+    },
+    {
+      "file": "apps/web/__tests__/integration/sso-login.test.ts"
+    },
+    {
       "file": "apps/web/__tests__/playwright/emulated/automation/automation-tabs-test-helpers.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/automation/mobile-layout.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/automation/settings-controls.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/mail/account-test-helpers.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/mail/compose-and-reply.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/mail/composer-editing.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/mail/latency-compose.spec.ts"
     },
     {
       "file": "apps/web/__tests__/playwright/emulated/mail/send-as.spec.ts"
     },
     {
+      "file": "apps/web/__tests__/playwright/emulated/mail/thread-navigation.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/setup.ts"
+    },
+    {
       "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/ReferralSignatureSetting.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/SentWithSignatureSetting.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/SignaturesSetting.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/ComposeEmailForm.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/ComposeSignaturePicker.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/compose-message-html.ts"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/find-signature-id.test.ts"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/initial-compose-content.test.ts"
     },
     {
       "file": "apps/web/app/(app)/[emailAccountId]/compose/initial-compose-content.ts"
     },
     {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/send-warnings.dom.test.ts"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/send-warnings.ts"
+    },
+    {
+      "file": "apps/web/app/(landing)/home/Footer.tsx"
+    },
+    {
+      "file": "apps/web/app/(landing)/mcp/consent/page.test.tsx"
+    },
+    {
+      "file": "apps/web/app/api/chat/route.test.ts"
+    },
+    {
+      "file": "apps/web/app/api/lemon-squeezy/webhook/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/loops/webhook/route.test.ts"
+    },
+    {
+      "file": "apps/web/app/api/loops/webhook/route.ts"
+    },
+    {
       "file": "apps/web/app/api/outlook/linking/callback/route.test.ts"
+    },
+    {
+      "file": "apps/web/app/api/recall/webhook/route.test.ts"
+    },
+    {
+      "file": "apps/web/app/api/recall/webhook/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/slack/commands/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/slack/events/route.test.ts"
+    },
+    {
+      "file": "apps/web/app/api/slack/events/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/stripe/webhook/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/user/signature/route.ts"
+    },
+    {
+      "file": "apps/web/app/api/user/signature-suggestions/route.ts"
+    },
+    {
+      "file": "apps/web/components/email-list/EmailContents.test.tsx"
+    },
+    {
+      "file": "apps/web/components/sidebar-cards/useSignatureSidebarCard.tsx"
     },
     {
       "file": "apps/web/ee/billing/apple/index.test.ts"
     },
     {
+      "file": "apps/web/lib/shortcuts/useShortcuts.ts"
+    },
+    {
+      "file": "apps/web/providers/ComposeModalProvider.tsx"
+    },
+    {
+      "file": "apps/web/scripts/png-validation.test.ts"
+    },
+    {
+      "file": "apps/web/utils/actions/email-account.ts"
+    },
+    {
       "file": "apps/web/utils/actions/report.ts"
+    },
+    {
+      "file": "apps/web/utils/actions/rule.validation.ts"
+    },
+    {
+      "file": "apps/web/utils/actions/user.validation.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/assistant/chat-settings-tools.test.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/choose-rule/draft-management.test.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/draft-cleanup.test.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/meeting-recorder/draft-meeting-follow-up.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/draft-reply.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/report/build-user-persona.ts"
+    },
+    {
+      "file": "apps/web/utils/apns.ts"
+    },
+    {
+      "file": "apps/web/utils/auth/apple-client-secret.ts"
+    },
+    {
+      "file": "apps/web/utils/drive/filing-engine.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/compose-signature.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/default-signature.ts"
+    },
+    {
+      "file": "apps/web/utils/email/google.test.ts"
     },
     {
       "file": "apps/web/utils/email/google.ts"
     },
     {
+      "file": "apps/web/utils/email/image-proxy.server.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/microsoft.ts"
+    },
+    {
+      "file": "apps/web/utils/email/prepare-html.client.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/preserved-blocks.ts"
+    },
+    {
+      "file": "apps/web/utils/email/reply-body-html.ts"
+    },
+    {
+      "file": "apps/web/utils/email/reply-body.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/send-as.ts"
+    },
+    {
+      "file": "apps/web/utils/email/sent-signatures.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/sent-signatures.ts"
+    },
+    {
+      "file": "apps/web/utils/email/signature-extraction.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/signature-extraction.ts"
+    },
+    {
+      "file": "apps/web/utils/email/signature-normalization.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/signature-normalization.ts"
+    },
+    {
+      "file": "apps/web/utils/email/signature-suggestions.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/split-email-content.client.test.ts"
+    },
+    {
+      "file": "apps/web/utils/email/types.ts"
+    },
+    {
+      "file": "apps/web/utils/follow-up/generate-draft.test.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/mail.test.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/message-bodies.bench.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/message-bodies.test.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/message-bodies.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/reply.test.ts"
+    },
+    {
       "file": "apps/web/utils/gmail/signature-settings.ts"
     },
     {
+      "file": "apps/web/utils/mail.test.ts"
+    },
+    {
+      "file": "apps/web/utils/mail.ts"
+    },
+    {
+      "file": "apps/web/utils/messaging/providers/slack/messages/follow-up-reminder.test.ts"
+    },
+    {
+      "file": "apps/web/utils/messaging/providers/slack/verify-signature.test.ts"
+    },
+    {
+      "file": "apps/web/utils/messaging/providers/slack/verify-signature.ts"
+    },
+    {
+      "file": "apps/web/utils/messaging/rule-notifications.test.ts"
+    },
+    {
+      "file": "apps/web/utils/messaging/rule-notifications.ts"
+    },
+    {
+      "file": "apps/web/utils/oauth/state.test.ts"
+    },
+    {
+      "file": "apps/web/utils/oauth/state.ts"
+    },
+    {
+      "file": "apps/web/utils/outlook/message.test.ts"
+    },
+    {
       "file": "apps/web/utils/outlook/oauth.test.ts"
+    },
+    {
+      "file": "apps/web/utils/outlook/oauth.ts"
+    },
+    {
+      "file": "apps/web/utils/outlook/reply.test.ts"
+    },
+    {
+      "file": "apps/web/utils/parse/extract-reply.client.test.ts"
+    },
+    {
+      "file": "apps/web/utils/qstash.test.ts"
+    },
+    {
+      "file": "apps/web/utils/referral/signature.test.ts"
+    },
+    {
+      "file": "apps/web/utils/referral/signature.ts"
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/draft-similarity.ts"
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/draft-tracking.test.ts"
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/generate-draft.test.ts"
+    },
+    {
+      "file": "apps/web/utils/similarity-score.test.ts"
+    },
+    {
+      "file": "apps/web/utils/similarity-score.ts"
+    },
+    {
+      "file": "apps/web/utils/swr-persistence.test.ts"
+    },
+    {
+      "file": "apps/web/utils/swr-persistence.ts"
+    },
+    {
+      "file": "apps/web/utils/webhooks/verify-standard-webhook.test.ts"
+    },
+    {
+      "file": "apps/web/utils/webhooks/verify-standard-webhook.ts"
+    },
+    {
+      "file": "packages/email-editor/src/core/email-body.test.ts"
+    },
+    {
+      "file": "packages/email-editor/src/core/email-body.ts"
+    },
+    {
+      "file": "packages/email-editor/src/core/email-html.test.ts"
+    },
+    {
+      "file": "packages/email-editor/src/core/email-html.ts"
+    },
+    {
+      "file": "packages/email-editor/src/web/EmailEditor.tsx"
+    },
+    {
+      "file": "packages/email-editor/src/web/preserved-block.tsx"
+    },
+    {
+      "file": "packages/email-editor/src/web/squire/SquireEmailEditor.test.tsx"
+    },
+    {
+      "file": "packages/email-editor/src/web/squire/SquireEmailEditor.tsx"
+    },
+    {
+      "file": "packages/image-proxy/src/proxy-service.test.ts"
+    },
+    {
+      "file": "packages/image-proxy/src/proxy-service.ts"
+    },
+    {
+      "file": "packages/image-proxy/src/proxy-url.test.ts"
+    },
+    {
+      "file": "packages/image-proxy/src/proxy-url.ts"
+    },
+    {
+      "file": "packages/mail-ui/src/image-preview.test.ts"
+    },
+    {
+      "file": "packages/mail-ui/src/image-preview.ts"
     }
   ],
-  "unresolved": []
+  "unresolved": [
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/find-signature-id.ts",
+      "diagnostics": [
+        "Parameter 'item' implicitly has an 'any' type."
+      ]
+    }
+  ]
 }
