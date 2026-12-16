@@ -130,7 +130,14 @@ node eval/candidates/faultgraph-python.mjs --key eval/answer-key/python.json \
   --repo poetry=/checkouts/poetry --out /tmp/python-answers.json
 ```
 
-What that scan does not do, and therefore never claims: an import built from a
+The env and config readers are scored the same way, from the key scan
+(`node dist/src/code/cli.js keys <dir> --out keys.json`). Two shapes are worth
+knowing about because they were each worth a file: a module named inside a test
+mock (`vi.mock("@acme/ui/styles")`) breaks when that subpath leaves the exports
+map, exactly as an import does, and `const { A: renamed } = env` reads `A` just
+as `env.A` does.
+
+What the Python scan does not do, and therefore never claims: an import built from a
 string at runtime (`importlib`, `__import__`), and a module that a distribution
 installs rather than the tree provides. A file it never mentions is left
 unanswered, never `not_affected`.

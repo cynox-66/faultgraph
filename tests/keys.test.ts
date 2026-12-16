@@ -21,7 +21,8 @@ const FIXTURE = {
     'export const SERVER_ENV_SCHEMA = {\n  DATABASE_URL: z.url(),\n  SMTP_HOST: z.string().optional(),\n};\n',
   'apps/web/lib/constants.ts': 'export const SMTP_HOST = env.SMTP_HOST;\n',
   'apps/web/lib/mail.ts': 'const host = process.env.SMTP_HOST;\nconst url = process.env["DATABASE_URL"];\n',
-  'apps/web/lib/dynamic.ts': 'const key = "SMTP_HOST";\nconst v = process.env[key];\n',
+  'apps/web/lib/dynamic.ts': 'const key = someName();\nconst v = process.env[key];\n',
+  'apps/web/lib/constant-key.ts': 'const key = "SMTP_HOST";\nconst v = process.env[key];\n',
   'packages/ui/package.json': JSON.stringify({ name: '@acme/ui', exports: { './styles': './styles/index.ts' } }),
   'packages/ui/styles/index.ts': 'export const s = 1;\n',
   'apps/web/app/page.tsx': "import { s } from '@acme/ui/styles';\nexport const p = s;\n",
@@ -57,12 +58,17 @@ describe('key scan', () => {
     }
   });
 
-  it('does not invent an edge for a computed key', () => {
+  it('resolves a computed key to a string constant in the same file, and invents nothing beyond that', () => {
     const root = project(FIXTURE);
     try {
       const scan = scanKeys(root);
+      // `const key = "SMTP_HOST"; process.env[key]` is a read of SMTP_HOST, and
+      // the scan follows it now.
+      assert.equal(readersOfKey(scan, 'SMTP_HOST').some((r) => r.file === 'apps/web/lib/constant-key.ts'), true);
+      // `process.env[key]` where the name is not a constant in the file stays
+      // unknown, and is stated as a limit rather than guessed at.
       assert.equal(readersOfKey(scan, 'SMTP_HOST').some((r) => r.file === 'apps/web/lib/dynamic.ts'), false);
-      assert.ok(scan.limits.some((l) => /Computed keys/.test(l)));
+      assert.ok(scan.limits.some((l) => /name this scan cannot resolve/.test(l)));
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
     }

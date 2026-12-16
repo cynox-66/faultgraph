@@ -16,7 +16,14 @@ import path from 'node:path';
  * Check these, never in Not affected.
  */
 
-export type EnvReadForm = 'process.env' | 'process.env.index' | 'import.meta.env' | 'typed-env';
+export type EnvReadForm =
+  | 'process.env'
+  | 'process.env.index'
+  | 'import.meta.env'
+  | 'typed-env'
+  | 'process.env.destructured'
+  | 'typed-env.destructured'
+  | 'process.env.computed';
 
 export interface EnvRead {
   /** Repository-relative path, forward slashes. */
@@ -74,6 +81,9 @@ const KEY_RE = /^[A-Z][A-Z0-9_]*$/;
 
 const DOTENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/;
 const SCHEMA_KEY = /^\s*([A-Z][A-Z0-9_]*)\s*:\s*(?:z\.|Z[A-Za-z])/;
+
+const DESTRUCTURE = /(?:const|let|var)\s*\{([^}]*)\}\s*=\s*(process\.env|env)\b/g;
+const COMPUTED = /\bprocess\.env\[\s*([A-Za-z_$][A-Za-z0-9_$]*)\s*\]/g;
 
 const READ_PATTERNS: { form: EnvReadForm; re: RegExp }[] = [
   { form: 'process.env', re: /\bprocess\.env\.([A-Za-z_][A-Za-z0-9_]*)/g },
@@ -192,6 +202,36 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
       }
     }
 
+    // `const { A, B: renamed = fallback } = process.env` reads every name on
+    // the left. The pattern is taken as written: an entry that is not shaped
+    // like a key is skipped rather than guessed at.
+    DESTRUCTURE.lastIndex = 0;
+    for (;;) {
+      const m = DESTRUCTURE.exec(text);
+      if (m === null) break;
+      const source = m[2] ?? '';
+      const form: EnvReadForm = /^process\.env$/.test(source) ? 'process.env.destructured' : 'typed-env.destructured';
+      for (const entry of (m[1] ?? '').split(',')) {
+        const name = entry.split(':')[0]?.split('=')[0]?.trim().replace(/^\.\.\./, '') ?? '';
+        if (!KEY_RE.test(name)) continue;
+        reads.push({ file: rel, key: name, line: lineOf(text, m.index), form });
+      }
+    }
+
+    // `process.env[NAME]` where NAME is a string constant in the same file is
+    // still a read of that key; anywhere else the name is unknown and stays in
+    // the limits below.
+    COMPUTED.lastIndex = 0;
+    for (;;) {
+      const m = COMPUTED.exec(text);
+      if (m === null) break;
+      const name = m[1] ?? '';
+      const literal = new RegExp(`(?:const|let|var)\\s+${name}\\s*=\\s*["']([A-Za-z_][A-Za-z0-9_]*)["']`).exec(text);
+      const key = literal?.[1];
+      if (key === undefined || !KEY_RE.test(key)) continue;
+      reads.push({ file: rel, key, line: lineOf(text, m.index), form: 'process.env.computed' });
+    }
+
   }
   packageJsons.push(...collected.manifests);
 
@@ -218,7 +258,12 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
   const config: ConfigEdge[] = [];
   if (published.length > 0) {
     const bySpecifier = new Map(published.map((p) => [p.specifier, p]));
-    const specifierRe = /(?:from\s+|require\(\s*|import\(\s*)["']([^"']+)["']/g;
+    // A specifier counts wherever the module is named: an import, a require, a
+    // dynamic import, or a test mock. `vi.mock("@acme/ui/styles")` fails to
+    // resolve for the same reason an import does once the subpath is gone, and
+    // three files in the key were missed until this read them.
+    const specifierRe =
+      /(?:from\s+|import\s*\(\s*|import\s+|require\(\s*|(?:vi|jest)\.(?:mock|doMock|unmock|importActual|importMock|requireActual|requireMock)\(\s*)["']([^"']+)["']/g;
     for (const abs of collected.files) {
       const rel = toPosix(path.relative(realRoot, abs));
       let text: string;
@@ -241,6 +286,7 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
 
   limits.push('Computed keys (process.env[name]) and keys reached through a re-export are not followed; they belong in Check these.');
   limits.push('A specifier built from a string at runtime is not matched against the exports map.');
+  limits.push('An env key read through a name this scan cannot resolve to a string constant stays unanswered; it is not called safe.');
 
   const dedupe = <T>(items: T[], keyOf: (item: T) => string): T[] => {
     const seen = new Set<string>();
