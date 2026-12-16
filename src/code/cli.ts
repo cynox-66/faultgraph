@@ -16,6 +16,7 @@ import { nodeFs } from './fs.js';
 import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
 import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
+import type { KeyChangeKind } from './keys.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -389,9 +390,18 @@ function runKeysCommand(argv: string[]): number {
   }
   const includeDirs: string[] = [];
   let out: string | null = null;
+  let change: KeyChangeKind = 'schema-only';
   for (let i = 1; i < argv.length; i += 1) {
     const arg = argv[i];
-    if (arg === '--out') {
+    if (arg === '--change') {
+      const value = argv[i + 1];
+      if (value !== 'schema-only' && value !== 'schema-and-environment') {
+        console.error('--change must be schema-only or schema-and-environment');
+        return 2;
+      }
+      change = value;
+      i += 1;
+    } else if (arg === '--out') {
       out = argv[i + 1] ?? null;
       i += 1;
     } else if (arg === '--include') {
@@ -418,7 +428,7 @@ function runKeysCommand(argv: string[]): number {
   // does not have to re-derive it.
   const keyRemoval: Record<string, unknown> = {};
   for (const key of [...new Set(scan.declared.map((d) => d.key))].sort()) {
-    keyRemoval[key] = judgeKeyRemoval(scan, key);
+    keyRemoval[key] = judgeKeyRemoval(scan, key, change);
   }
   if (out !== null) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });

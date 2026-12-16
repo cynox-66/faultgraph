@@ -292,3 +292,39 @@ that was itself wrong in four places; both numbers were measuring a mistake.
 
 Still open: the three config importers the scan did not attribute to the exports
 map.
+
+## The abstention was wrong, and a second opinion was right about why
+
+The 39.1% abstention held for one revision, and then a second opinion pointed
+out that it was answering a question the change never asked. Removing a key from
+the Zod schema does not remove the property from `process.env`. The typed object
+t3-env builds is separate from the process environment, and Node returns
+`undefined` only if the runtime value is actually absent. So for a change that is
+strictly schema-only, a raw `process.env.KEY` read is **not affected**, and
+`check_these` was over-cautious rather than honest.
+
+Checked against the case rather than taken on trust: `formbricks-env-01..04`
+describe deleting a key from `SERVER_ENV_SCHEMA` and nothing else. The
+repository evidence that `judgeKeyRemoval` was reaching for, whether a shipped
+`.env` still sets the variable, only matters when the change also removes the
+variable.
+
+So the change kind is now an argument, not a guess: `judgeKeyRemoval(scan, key,
+'schema-only' | 'schema-and-environment')`, and `npm run code:keys -- <dir>
+--change schema-only` on the CLI. A schema-only change answers
+`raw-reads-survive` without looking at the environment at all; a change that
+also removes the variable keeps the three-way logic from the previous revision
+(survives if a shipped `.env` sets it, breaks if nothing does, abstains when the
+repository carries no environment).
+
+Env, three revisions of the same tool on the same key:
+
+| revision | will_break files | recall | precision | false not-affected | abstention |
+| --- | --- | --- | --- | --- | --- |
+| over-claiming every raw read | 18 | 100.0% | 78.3% | 0.0% | 0.0% |
+| abstaining on undecidable raw reads | 14 | 100.0% | 100.0% | 0.0% | 39.1% |
+| change kind named by the caller | 14 | 100.0% | 100.0% | 0.0% | 0.0% |
+
+The middle row was the honest-looking one and it was the wrong one. A tool that
+abstains because it cannot see the environment is adding nothing when the change
+never touches the environment.

@@ -781,8 +781,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 171 (process.env); WEBAPP_URL appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 171 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "apps/web/lib/getPublicUrl.ts",
@@ -801,13 +801,13 @@
         },
         {
           "file": "apps/web/next.config.mjs",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 214, 216 (process.env); WEBAPP_URL appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 214, 216 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 117 (process.env); WEBAPP_URL appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 117 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
         }
       ]
     },
@@ -831,8 +831,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 114 (process.env); the shipped .env files declare no keys at all, so whether NEXTAUTH_SECRET is still in the environment cannot be established here"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 114 (process.env); the change removes NEXTAUTH_SECRET from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts",
@@ -851,8 +851,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 154 (process.env); SMTP_HOST appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 154 (process.env); the change removes SMTP_HOST from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "apps/web/lib/telemetry/usage-update.ts",
@@ -871,8 +871,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 44 (process.env); ENCRYPTION_KEY appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 44 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "apps/web/lib/utils/single-use-surveys.test.ts",
@@ -891,18 +891,18 @@
         },
         {
           "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 176 (process.env); ENCRYPTION_KEY appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 176 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 322 (process.env); ENCRYPTION_KEY appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 322 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
         },
         {
           "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
-          "verdict": "check_these",
-          "reason": "reads the key raw at line 1018 (process.env); ENCRYPTION_KEY appears only in .env.example, which documents it rather than setting it"
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 1018 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
         }
       ]
     },
