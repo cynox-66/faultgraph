@@ -1,0 +1,44 @@
+key written 2026-12-16
+cases: 22 verified, 3 judgement, 350 will_break files in the verified set
+
+verified share: 22 of 25 cases (88.0%); per edge type: import 10/10, env 3/4, config 3/3, schema 2/4, raw_sql 4/4
+
+VERIFIED (oracle-backed cases only; this is the publishable number)
+edge type  cases breaks  recall precision false NA abstain unanswered excluded
+import        10    176   83.5%    100.0%     0.0%    0.0%         29        0
+env            3     10  100.0%    100.0%     0.0%    0.0%          0        0
+config         3    109   97.2%    100.0%     0.0%    0.0%          3        0
+schema         2     11    0.0%         -     0.0%       -         11        0
+raw_sql        4     44   97.7%    100.0%     0.0%    2.3%          0        9
+
+JUDGEMENT (hand-written cases; reported beside the score, never in it)
+edge type  cases breaks  recall precision false NA abstain unanswered excluded
+env            0      4  100.0%    100.0%     0.0%    0.0%          0        0
+schema         0     28    0.0%         -     0.0%       -         28        0
+
+PER CASE
+oracle    calcom-import-01       import   key=11 tp=11 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    calcom-config-01       config   key=5 tp=4 fp=0 fna=0 unanswered=1 recall=80.0% precision=100.0% excluded=0
+oracle    calcom-config-02       config   key=39 tp=37 fp=0 fna=0 unanswered=2 recall=94.9% precision=100.0% excluded=0
+oracle    calcom-config-03       config   key=65 tp=65 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+judgement documenso-schema-01    schema   key=13 tp=0 fp=0 fna=0 unanswered=13 recall=0.0% precision=- excluded=0
+judgement documenso-schema-02    schema   key=15 tp=0 fp=0 fna=0 unanswered=15 recall=0.0% precision=- excluded=0
+oracle    formbricks-env-01      env      key=4 tp=4 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+judgement formbricks-env-02      env      key=4 tp=4 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    formbricks-env-03      env      key=2 tp=2 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    formbricks-env-04      env      key=4 tp=4 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    immich-import-01       import   key=54 tp=54 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    immich-import-02       import   key=21 tp=21 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    immich-import-03       import   key=43 tp=43 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    immich-sql-01          raw_sql  key=17 tp=17 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=1
+oracle    immich-sql-02          raw_sql  key=15 tp=14 fp=0 fna=0 unanswered=0 recall=93.3% precision=100.0% excluded=3
+oracle    immich-sql-03          raw_sql  key=8 tp=8 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=5
+oracle    immich-sql-04          raw_sql  key=4 tp=4 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    inbox-zero-schema-01   schema   key=7 tp=0 fp=0 fna=0 unanswered=7 recall=0.0% precision=- excluded=0
+oracle    inbox-zero-schema-02   schema   key=4 tp=0 fp=0 fna=0 unanswered=4 recall=0.0% precision=- excluded=0
+oracle    flask-import-01        import   key=8 tp=0 fp=0 fna=0 unanswered=8 recall=0.0% precision=- excluded=0
+oracle    fastapi-import-01      import   key=2 tp=0 fp=0 fna=0 unanswered=2 recall=0.0% precision=- excluded=0
+oracle    poetry-import-01       import   key=19 tp=0 fp=0 fna=0 unanswered=19 recall=0.0% precision=- excluded=0
+oracle    supabase-import-01     import   key=10 tp=10 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    supabase-import-02     import   key=7 tp=7 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0
+oracle    supabase-import-03     import   key=1 tp=1 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0% excluded=0

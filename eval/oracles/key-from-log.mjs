@@ -100,10 +100,30 @@ function fromEnvConsumers() {
   return { expected, exclude, scope_note: scopeNote };
 }
 
+function fromPrismaField() {
+  const expected = log.will_break.map((w) => ({
+    file: withPrefix(w.file),
+    verdict: 'will_break',
+    reason: `stops compiling against the generated client: ${w.diagnostics[0] ?? 'the field is gone from the model type'}`,
+  }));
+  const exclude = log.unresolved.map((u) => ({
+    file: withPrefix(u.file),
+    reason: `gained a diagnostic that does not name ${log.field} (${u.diagnostics[0] ?? 'unknown'}), so it is not called unaffected`,
+  }));
+  const scopeNote =
+    `The client was generated twice with ${log.premise?.[0]?.result ?? 'the schema as it is and with the field renamed'}, ` +
+    `and the ${log.totals.candidates} files that name .${log.field} were compiled against each under ${log.tsconfig} ` +
+    `(TypeScript ${log.typescript}); only the diagnostics the rename caused count, so the app's unrelated missing ` +
+    `dependencies cancel. ${log.totals.will_break} file(s) break and are the expected set` +
+    (exclude.length > 0 ? `; ${exclude.length} could not be resolved whole and are listed under scope.exclude.` : '.');
+  return { expected, exclude, scope_note: scopeNote };
+}
+
 const builders = {
   'sql-query-probe': fromSqlProbe,
   'exports-map-resolve': fromExportsMap,
   'env-schema-consumers': fromEnvConsumers,
+  'prisma-field-consumers': fromPrismaField,
 };
 const build = builders[log.oracle];
 if (build === undefined) throw new Error(`unknown oracle "${log.oracle}"; known: ${Object.keys(builders).join(', ')}`);
