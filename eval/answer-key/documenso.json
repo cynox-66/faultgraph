@@ -102,6 +102,12 @@
           "verdict": "will_break",
           "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
         }
+      ],
+      "premise": [
+        {
+          "check": "the renamed field is not pinned to a different column by @map or @@map, so renaming the field renames the column",
+          "result": "packages/prisma/schema.prisma contains no @map and no @@map directive, so every field name is its own column name; checked before anything was generated"
+        }
       ]
     },
     {
@@ -200,6 +206,12 @@
           "file": "packages/trpc/server/template-router/schema.ts",
           "verdict": "will_break",
           "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        }
+      ],
+      "premise": [
+        {
+          "check": "the renamed field is not pinned to a different column by @map or @@map, so renaming the field renames the column",
+          "result": "packages/prisma/schema.prisma contains no @map and no @@map directive, so every field name is its own column name; checked before anything was generated"
         }
       ]
     }
