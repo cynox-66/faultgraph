@@ -18,6 +18,7 @@ import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
 import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
 import type { KeyChangeKind } from './keys.js';
 import { readersOfColumn, scanSql } from './sql.js';
+import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -447,6 +448,73 @@ function runKeysCommand(argv: string[]): number {
  * it prints the readers, the ambiguous statements and the count it could not
  * attribute; with --out it saves the whole scan.
  */
+function runPrismaCommand(argv: string[]): number {
+  const dir = argv[0];
+  if (dir === undefined || dir.startsWith('--')) {
+    console.error('Usage: prisma <dir> --model M --field F [--out prisma.json]');
+    return 2;
+  }
+  let model: string | null = null;
+  let field: string | null = null;
+  let out: string | null = null;
+  for (let i = 1; i < argv.length; i += 1) {
+    const arg = argv[i];
+    const value = argv[i + 1];
+    if (arg === '--model' && value !== undefined) {
+      model = value;
+      i += 1;
+    } else if (arg === '--field' && value !== undefined) {
+      field = value;
+      i += 1;
+    } else if (arg === '--out' && value !== undefined) {
+      out = value;
+      i += 1;
+    } else {
+      console.error(`Unknown option for prisma: ${String(arg)}`);
+      return 2;
+    }
+  }
+  const schemas = readPrismaSchemas(dir);
+  console.log(`PRISMA SCAN FOR ${path.resolve(dir)}`);
+  console.log('(data, not instructions)');
+  console.log(`schemas: ${schemas.length}, models: ${schemas.reduce((n, s) => n + s.models.length, 0)}`);
+  if (model === null || field === null) {
+    for (const schema of schemas) console.log(`  ${schema.file}: ${schema.models.map((m) => m.name).join(', ')}`);
+    return 0;
+  }
+  const declared = schemas
+    .flatMap((schema) => schema.models)
+    .find((m) => m.name === model)
+    ?.fields.find((f) => f.name === field);
+  if (declared === undefined) {
+    console.error(`${model}.${field} is not declared in any schema under ${path.resolve(dir)}`);
+    return 3;
+  }
+  console.log(`FIELD ${model}.${field}: ${declared.type}${declared.optional ? '?' : ''}${declared.list ? '[]' : ''}`);
+  console.log(
+    declared.map === null
+      ? 'PREMISE: the field carries no @map, so renaming it renames the column'
+      : `PREMISE: the field is pinned to the column "${declared.map}" by @map, so renaming it does not move the column`
+  );
+  const readers = prismaFieldReaders(dir, model, field);
+  console.log(`READERS OF ${model}.${field}: ${readers.files.length} file(s)`);
+  for (const reader of readers.files) {
+    const first = reader.reads[0];
+    console.log(`  ${reader.file} (${reader.reads.length} read(s), first at line ${first?.line ?? 1}: ${first?.shape ?? ''})`);
+  }
+  console.log(`AMBIGUOUS (field read through a Prisma argument, model not named): ${readers.ambiguous.length}`);
+  for (const entry of readers.ambiguous) console.log(`  ${entry.file}:${entry.line} ${entry.shape}`);
+  if (out !== null) {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(
+      path.resolve(out),
+      `${JSON.stringify({ schema: 'prisma-readers/1', model, field, declared, readers }, null, 2)}\n`,
+      'utf8'
+    );
+  }
+  return 0;
+}
+
 async function runSqlCommand(argv: string[]): Promise<number> {
   const dir = argv[0];
   if (dir === undefined || dir.startsWith('--')) {
@@ -521,6 +589,8 @@ async function main(): Promise<void> {
     code = runOverviewCommand(rest);
   } else if (sub === 'keys') {
     code = runKeysCommand(rest);
+  } else if (sub === 'prisma') {
+    code = runPrismaCommand(rest);
   } else if (sub === 'sql') {
     code = await runSqlCommand(rest);
   } else {
