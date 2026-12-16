@@ -292,3 +292,30 @@ that was itself wrong in four places; both numbers were measuring a mistake.
 
 Still open: the three config importers the scan did not attribute to the exports
 map.
+
+## Python: the static-resolution row
+
+Three Python repositories at pinned commits are in the key now, all on the
+import edge: pallets/flask (8 importers of `src/flask/helpers.py`),
+encode/fastapi (2 of `fastapi/dependencies/utils.py`) and
+python-poetry/poetry (19 of `src/poetry/utils/helpers.py`). The oracle is
+`eval/oracles/py_import_resolve.py`, which asks Python's own import machinery
+(`importlib` `PathFinder`, with `importlib.util.resolve_name` for relative
+imports) which modules stop resolving when a file moves. Nothing is installed.
+
+Two metrics, never blended. **Static resolution** is which modules stop
+resolving, and Python's import machinery is the oracle, so every Python case is
+verified on that row. **Verified breakage** is whether the code actually breaks,
+which needs a type checker or a real test suite per case; that row is
+deliberately empty for Python until it is settled whether Pyright's diagnostics
+are complete enough to carry it. A missing diagnostic is not proof of safety.
+
+The tool does not read Python yet, so its static-resolution row for these cases
+is 0% recall with every case unanswered. The ruler exists before the thing it
+measures.
+
+The env edge, three revisions, kept as a worked example of how the number was
+reached: over-claiming every raw read (78.3% precision), over-abstaining on the
+same reads (39.1% abstention), then naming the change kind (100% recall, 100%
+precision, 0% abstention). The middle revision looked like the honest one and
+was wrong.

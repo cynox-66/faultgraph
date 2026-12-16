@@ -1,0 +1,180 @@
+{
+  "oracle": "py-import-resolve",
+  "repo_root": "/tmp/pyrepos/poetry",
+  "python": "3.10.12",
+  "moved": {
+    "from": "src/poetry/utils/helpers.py",
+    "to": "src/poetry/utils/helpers2.py"
+  },
+  "include": [
+    "src"
+  ],
+  "scanned_files": 192,
+  "ran_at": "2026-12-16T06:47:50Z",
+  "importers": [
+    {
+      "file": "src/poetry/config/config.py",
+      "line": 283,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "line": 26,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/application.py",
+      "line": 27,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/commands/build.py",
+      "line": 17,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/commands/self/self_command.py",
+      "line": 20,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/commands/self/show/plugins.py",
+      "line": 59,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/console/commands/show.py",
+      "line": 298,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/inspection/info.py",
+      "line": 26,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/chef.py",
+      "line": 11,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/chooser.py",
+      "line": 14,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "line": 31,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "line": 32,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "line": 33,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/executor.py",
+      "line": 34,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/installation/uninstaller.py",
+      "line": 43,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/masonry/builders/editable.py",
+      "line": 21,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/packages/direct_origin.py",
+      "line": 15,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/repositories/http_repository.py",
+      "line": 41,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/cache.py",
+      "line": 21,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/base_env.py",
+      "line": 24,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/base_env.py",
+      "line": 25,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/env_manager.py",
+      "line": 36,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/env_manager.py",
+      "line": 37,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/site_packages.py",
+      "line": 15,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/site_packages.py",
+      "line": 16,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/utils/env/site_packages.py",
+      "line": 17,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    },
+    {
+      "file": "src/poetry/vcs/git/backend.py",
+      "line": 32,
+      "specifier": "poetry.utils.helpers",
+      "form": "absolute"
+    }
+  ],
+  "distinct_importers": 19,
+  "unresolved_specifiers": 488
+}

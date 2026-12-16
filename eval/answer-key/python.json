@@ -1,0 +1,256 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Python half of the key. Every case here is the static-resolution metric: Python's import machinery is the oracle, so it is verified for every repo.",
+    "The verified-breakage metric (does the code actually break) needs a type checker or a real test suite per case and is deliberately empty for Python until that is settled."
+  ],
+  "repos": [
+    {
+      "id": "flask",
+      "url": "https://github.com/pallets/flask",
+      "commit": "49943b5a94413a530761350f04e896f76e8d620e",
+      "language": "Python (Flask, src/ layout)",
+      "why": "A widely used library with a src/ layout, so relative and absolute imports of the same module both exist."
+    },
+    {
+      "id": "fastapi",
+      "url": "https://github.com/encode/fastapi",
+      "commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
+      "language": "Python (FastAPI)",
+      "why": "A typed Python framework where the import graph crosses dependency and routing modules."
+    },
+    {
+      "id": "poetry",
+      "url": "https://github.com/python-poetry/poetry",
+      "commit": "3e3f1827b91d1c9b11be8fe6a8bcdb59732d2bfe",
+      "language": "Python (Poetry, src/ layout)",
+      "why": "A large application rather than a library, so the blast radius of a shared helper is wide."
+    }
+  ],
+  "cases": [
+    {
+      "id": "flask-import-01",
+      "repo": "flask",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "src"
+        ],
+        "note": "Only the tree the oracle scanned. A module imported from outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "flask.helpers is a shared helper module and the file moves",
+        "detail": "move src/flask/helpers.py to src/flask/helpers2.py"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "py-import-resolve",
+        "command": "python3 eval/oracles/py_import_resolve.py --repo-root <checkout> --move src/flask/helpers.py:src/flask/helpers2.py --include src --out eval/logs/flask-import-helpers.json",
+        "log": "eval/logs/flask-import-helpers.json",
+        "recorded_at": "2026-12-16",
+        "note": "Python's own import machinery (importlib PathFinder) over the checkout, nothing installed. This is the static-resolution metric: it establishes which modules stop resolving, not which code breaks at runtime."
+      },
+      "expected": [
+        {
+          "file": "src/flask/app.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 38, 39, 40, 41, 42), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/blueprints.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 9), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/cli.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 24, 25), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/ctx.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 13), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/sansio/app.py",
+          "verdict": "will_break",
+          "reason": "imports ..helpers (lines 25, 26), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/sansio/scaffold.py",
+          "verdict": "will_break",
+          "reason": "imports ..helpers (lines 18), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/templating.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 12), which resolves to the moved module"
+        },
+        {
+          "file": "src/flask/wrappers.py",
+          "verdict": "will_break",
+          "reason": "imports .helpers (lines 12), which resolves to the moved module"
+        }
+      ]
+    },
+    {
+      "id": "fastapi-import-01",
+      "repo": "fastapi",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "fastapi"
+        ],
+        "note": "Only the tree the oracle scanned. A module imported from outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "fastapi.dependencies.utils holds the dependency resolution helpers and the file moves",
+        "detail": "move fastapi/dependencies/utils.py to fastapi/dependencies/utils2.py"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "py-import-resolve",
+        "command": "python3 eval/oracles/py_import_resolve.py --repo-root <checkout> --move fastapi/dependencies/utils.py:fastapi/dependencies/utils2.py --include fastapi --out eval/logs/fastapi-import-deps-utils.json",
+        "log": "eval/logs/fastapi-import-deps-utils.json",
+        "recorded_at": "2026-12-16",
+        "note": "Python's own import machinery (importlib PathFinder) over the checkout, nothing installed. This is the static-resolution metric: it establishes which modules stop resolving, not which code breaks at runtime."
+      },
+      "expected": [
+        {
+          "file": "fastapi/openapi/utils.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi.dependencies.utils (lines 27, 27, 27, 27), which resolves to the moved module"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi.dependencies.utils (lines 68, 68, 68, 68, 68, 68, 68, 68, 68, 68, 68), which resolves to the moved module"
+        }
+      ]
+    },
+    {
+      "id": "poetry-import-01",
+      "repo": "poetry",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "src"
+        ],
+        "note": "Only the tree the oracle scanned. A module imported from outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "poetry.utils.helpers is imported across the application and the file moves",
+        "detail": "move src/poetry/utils/helpers.py to src/poetry/utils/helpers2.py"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "py-import-resolve",
+        "command": "python3 eval/oracles/py_import_resolve.py --repo-root <checkout> --move src/poetry/utils/helpers.py:src/poetry/utils/helpers2.py --include src --out eval/logs/poetry-import-helpers.json",
+        "log": "eval/logs/poetry-import-helpers.json",
+        "recorded_at": "2026-12-16",
+        "note": "Python's own import machinery (importlib PathFinder) over the checkout, nothing installed. This is the static-resolution metric: it establishes which modules stop resolving, not which code breaks at runtime."
+      },
+      "expected": [
+        {
+          "file": "src/poetry/config/config.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 283), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/console/application.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 26, 27), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/console/commands/build.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 17), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/console/commands/self/self_command.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 20), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/console/commands/self/show/plugins.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 59), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/console/commands/show.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 298), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/inspection/info.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 26), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/installation/chef.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 11), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/installation/chooser.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 14), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/installation/executor.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 31, 32, 33, 34), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/installation/uninstaller.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 43), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/masonry/builders/editable.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 21), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/packages/direct_origin.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 15), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/repositories/http_repository.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 41), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/utils/cache.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 21), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/utils/env/base_env.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 24, 25), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/utils/env/env_manager.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 36, 37), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/utils/env/site_packages.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 15, 16, 17), which resolves to the moved module"
+        },
+        {
+          "file": "src/poetry/vcs/git/backend.py",
+          "verdict": "will_break",
+          "reason": "imports poetry.utils.helpers (lines 32), which resolves to the moved module"
+        }
+      ]
+    }
+  ]
+}

@@ -10,7 +10,7 @@
     "fastapi"
   ],
   "scanned_files": 53,
-  "ran_at": "2026-12-16T06:44:38Z",
+  "ran_at": "2026-12-16T06:47:50Z",
   "importers": [
     {
       "file": "fastapi/openapi/utils.py",
@@ -104,5 +104,5 @@
     }
   ],
   "distinct_importers": 2,
-  "unresolved_specifiers": 570
+  "unresolved_specifiers": 330
 }
