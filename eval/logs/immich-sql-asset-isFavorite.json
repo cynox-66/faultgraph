@@ -1,0 +1,3845 @@
+{
+  "oracle": "sql-query-probe",
+  "repo_root": "/tmp/repos/immich",
+  "schema_from": "server/src/schema/migrations",
+  "queries": "server/src/queries",
+  "server": {
+    "host": "/tmp/pgdata",
+    "user": "postgres",
+    "database": "answer_key_probe"
+  },
+  "change": "ALTER TABLE \"asset\" RENAME COLUMN \"isFavorite\" TO \"isFavorite_v2\"",
+  "change_applied": true,
+  "ran_at": "2026-12-16T06:29:09.331Z",
+  "schema": {
+    "statements": 264,
+    "failed": 24,
+    "failures_sample": [
+      {
+        "statement": "CREATE TABLE \"face_search\" (\"faceId\" uuid NOT NULL, \"embedding\" halfvec(512) NOT NULL)",
+        "error": "ERROR:  type \"halfvec\" does not exist"
+      },
+      {
+        "statement": "CREATE TABLE \"smart_search\" (\"assetId\" uuid NOT NULL, \"embedding\" halfvec(512) NOT NULL)",
+        "error": "ERROR:  type \"halfvec\" does not exist"
+      },
+      {
+        "statement": "ALTER TABLE \"smart_search\" ALTER COLUMN \"embedding\" SET STORAGE EXTERNAL",
+        "error": "ERROR:  relation \"smart_search\" does not exist"
+      },
+      {
+        "statement": "ALTER TABLE \"face_search\" ADD CONSTRAINT \"face_search_pkey\" PRIMARY KEY (\"faceId\")",
+        "error": "ERROR:  relation \"face_search\" does not exist"
+      },
+      {
+        "statement": "ALTER TABLE \"smart_search\" ADD CONSTRAINT \"smart_search_pkey\" PRIMARY KEY (\"assetId\")",
+        "error": "ERROR:  relation \"smart_search\" does not exist"
+      },
+      {
+        "statement": "ALTER TABLE \"face_search\" ADD CONSTRAINT \"face_search_faceId_fkey\" FOREIGN KEY (\"faceId\") REFERENCES \"asset_faces\" (\"id\"",
+        "error": "ERROR:  relation \"face_search\" does not exist"
+      },
+      {
+        "statement": "ALTER TABLE \"smart_search\" ADD CONSTRAINT \"smart_search_assetId_fkey\" FOREIGN KEY (\"assetId\") REFERENCES \"assets\" (\"id\")",
+        "error": "ERROR:  relation \"smart_search\" does not exist"
+      },
+      {
+        "statement": "CREATE INDEX \"idx_originalfilename_trigram\" ON \"assets\" USING gin (f_unaccent(\"originalFileName\") gin_trgm_ops)",
+        "error": "ERROR:  function f_unaccent(character varying) does not exist"
+      },
+      {
+        "statement": "CREATE INDEX \"IDX_geodata_gist_earthcoord\" ON \"geodata_places\" (ll_to_earth_public(latitude, longitude))",
+        "error": "ERROR:  function ll_to_earth_public(double precision, double precision) does not exist"
+      },
+      {
+        "statement": "CREATE INDEX \"idx_geodata_places_name\" ON \"geodata_places\" USING gin (f_unaccent(\"name\") gin_trgm_ops)",
+        "error": "ERROR:  function f_unaccent(character varying) does not exist"
+      }
+    ],
+    "table_count_probe": "ok"
+  },
+  "totals": {
+    "query_files": 40,
+    "will_break": 1,
+    "not_affected": 27,
+    "excluded": 12
+  },
+  "will_break": [
+    {
+      "file": "search.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 0,
+      "newly_failing_statements": [
+        {
+          "index": 1,
+          "error": "ERROR:  column asset.isFavorite does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\n  inner join \"asset_exif\" on \"asset\""
+        }
+      ]
+    }
+  ],
+  "not_affected": [
+    {
+      "file": "access.repository.sql",
+      "resolved_before": 17,
+      "resolved_after": 17
+    },
+    {
+      "file": "activity.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "album.repository.sql",
+      "resolved_before": 8,
+      "resolved_after": 8
+    },
+    {
+      "file": "album.user.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "api.key.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "asset.job.repository.sql",
+      "resolved_before": 5,
+      "resolved_after": 5
+    },
+    {
+      "file": "asset.repository.sql",
+      "resolved_before": 15,
+      "resolved_after": 15
+    },
+    {
+      "file": "database.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "duplicate.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "integrity.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "library.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "map.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "memory.repository.sql",
+      "resolved_before": 5,
+      "resolved_after": 5
+    },
+    {
+      "file": "move.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "partner.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "person.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "session.repository.sql",
+      "resolved_before": 2,
+      "resolved_after": 2
+    },
+    {
+      "file": "shared.link.asset.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "shared.link.repository.sql",
+      "resolved_before": 1,
+      "resolved_after": 1
+    },
+    {
+      "file": "stack.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "sync.checkpoint.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "sync.repository.sql",
+      "resolved_before": 9,
+      "resolved_after": 9
+    },
+    {
+      "file": "system.metadata.repository.sql",
+      "resolved_before": 2,
+      "resolved_after": 2
+    },
+    {
+      "file": "tag.repository.sql",
+      "resolved_before": 12,
+      "resolved_after": 12
+    },
+    {
+      "file": "trash.repository.sql",
+      "resolved_before": 3,
+      "resolved_after": 3
+    },
+    {
+      "file": "user.repository.sql",
+      "resolved_before": 7,
+      "resolved_after": 7
+    },
+    {
+      "file": "version.history.repository.sql",
+      "resolved_before": 2,
+      "resolved_after": 2
+    }
+  ],
+  "excluded": [
+    {
+      "file": "asset.edit.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  syntax error at or near \"begin\""
+    },
+    {
+      "file": "asset.upload.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"asset_upload\" does not exist"
+    },
+    {
+      "file": "auth.challenge.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"auth_challenge\" does not exist"
+    },
+    {
+      "file": "cluster.group.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"cluster_group\" does not exist"
+    },
+    {
+      "file": "notification.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"notification\" does not exist"
+    },
+    {
+      "file": "ocr.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"asset_ocr\" does not exist"
+    },
+    {
+      "file": "passkey.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"passkey\" does not exist"
+    },
+    {
+      "file": "person.user.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"person_user\" does not exist"
+    },
+    {
+      "file": "plugin.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"plugin\" does not exist"
+    },
+    {
+      "file": "video.stream.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"video_stream_session\" does not exist"
+    },
+    {
+      "file": "view.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  column \"visibility\" does not exist"
+    },
+    {
+      "file": "workflow.repository.sql",
+      "reason": "no statement resolved before the change (schema incomplete for this file)",
+      "first_error": "ERROR:  relation \"workflow\" does not exist"
+    }
+  ],
+  "before": {
+    "access.repository.sql": {
+      "statements": 28,
+      "ok": 17,
+      "failed": 11,
+      "failing": [
+        {
+          "index": 7,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"id\" in ($1)\n  and \"asset\"."
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"partner\"\n  inner join \"user\" as \"sharedBy\" on \"sha"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset_file\".\"id\"\nfrom\n  \"asset_file\"\n  inner join \"asset\" on \"asset\".\""
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"notification\".\"id\"\nfrom\n  \"notification\"\nwhere\n  \"notification\".\"id\" i"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"clusterGroupId\"\nfrom\n  \"cluster_group_request\""
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "select\n  \"user\".\"clusterGroupId\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"clusterGroupId\" i"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"id\"\nfrom\n  \"cluster_group_request\"\nwhere\n  \"cl"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"id\"\nfrom\n  \"cluster_group_request\"\nwhere\n  \"cl"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"personGroupId\",\n  \"ownerId\"\nfrom\n  (\n    select\n      unnest($1::uuid["
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"passkey\".\"id\"\nfrom\n  \"passkey\"\nwhere\n  \"passkey\".\"id\" in ($1)\n  and \"p"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\"\nfrom\n  \"workflow\"\nwhere\n  \"workflow\".\"id\" in ($1)\n  and"
+        }
+      ]
+    },
+    "activity.repository.sql": {
+      "statements": 4,
+      "ok": 1,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column user2.avatarColor does not exist",
+          "statement": "select\n  \"activity\".*,\n  to_json(\"user\") as \"user\"\nfrom\n  \"activity\"\n  inner joi"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "insert into\n  \"activity\" (\"albumId\", \"userId\")\nvalues\n  ($1, $2)\nreturning\n  *,\n"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) filter (\n    where\n      \"activity\".\"isLiked\" = $1\n  ) as \"com"
+        }
+      ]
+    },
+    "album.repository.sql": {
+      "statements": 13,
+      "ok": 8,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "with\n  \"album_user\" as (\n    select\n      *\n    from\n      \"album_user\"\n    wher"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"album\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"album_asset\".\"albumId\" as \"albumId\",\n  min(\n    (\"asset\".\"localDateTim"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"album\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  type \"album_user_role_enum[]\" does not exist",
+          "statement": "with\n  \"album\" as (\n    insert into\n      \"album\" (\"albumName\")\n    values\n     "
+        }
+      ]
+    },
+    "album.user.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "api.key.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "asset.edit.repository.sql": {
+      "statements": 3,
+      "ok": 0,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"asset_edit\"\nwhere\n  \"assetId\" = $1\nrollback"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"action\",\n  \"parameters\"\nfrom\n  \"asset_edit\"\nwhere\n  \"assetId\" "
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_edit\".\"id\",\n  \"asset_edit\".\"assetId\",\n  \"asset_edit\".\"sequence\","
+        }
+      ]
+    },
+    "asset.job.repository.sql": {
+      "statements": 27,
+      "ok": 5,
+      "failed": 22,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"ownerId\",\n  \"duplicateId\",\n  \"stackId\",\n  \"visibilit"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"id\",\n  \"originalPath\",\n  (\n    select\n      coalesce(json_agg(agg), '["
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"id\",\n  \"originalPath\",\n  (\n    select\n      coalesce(json_agg(agg), '["
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"isEdited\"\nfrom\n  \"asset\"\n  inner join \"asset_j"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  (\n    select\n      coalesce(json_a"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  \"asset\".\"originalFileName\",\n  \""
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"checksum\",\n  \"asset\".\"checksumAlgorithm\",\n  \"a"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "select\n  \"asset_exif\".\"lockedProperties\"\nfrom\n  \"asset_exif\"\nwhere\n  \"asset_exif"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset_file\".\"id\",\n  \"asset_file\".\"path\",\n  \"asset_file\".\"type\",\n  \"ass"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"smart_search\" on \"asset\".\"id\""
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" as \"job_sta"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  (\n    select\n      coalesce(jso"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  (\n    select\n      to_json(obj)"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"ownerId\",\n  \"asset\".\"visibility\",\n  (\n    select\n      \"asset_"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column stack_asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  \"asset\".\"libraryId\",\n  \"asset\"."
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalPath\",\n  (\n    se"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"type\",\n  \"asset\".\"checksu"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"type\",\n  \"asset\".\"checksu"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" as \"job_sta"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_job_status.ocrAt does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" on \"asset_j"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"path\"\nfrom\n  \"asset_upload\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"id\"\nfrom\n  \"asset_upload\"\nwhere\n  \"createdAt\" < $1"
+        }
+      ]
+    },
+    "asset.repository.sql": {
+      "statements": 38,
+      "ok": 15,
+      "failed": 23,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"lockedProperties\" of relation \"asset_exif\" does not exist",
+          "statement": "insert into\n  \"asset_exif\" (\"dateTimeOriginal\", \"lockedProperties\")\nvalues\n  ($1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"model\" = $1,\n  \"lockedProperties\" = nullif(\n    array"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"dateTimeOriginal\" = \"dateTimeOriginal\" + $1::interval"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"lockedProperties\" = nullif(\n    array(\n      select d"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"key\",\n  \"value\",\n  \"updatedAt\"\nfrom\n  \"asset_metadata\"\nwhere\n  \"assetI"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"key\",\n  \"value\",\n  \"updatedAt\"\nfrom\n  \"asset_metadata\"\nwhere\n  \"assetI"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "delete from \"asset_metadata\"\nwhere\n  \"assetId\" = $1\n  and \"key\" = $2"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"asset_metadata\"\nwhere\n  \"assetId\" = $1\n  and \"key\" = $2\ncommi"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"res\" as (\n    with\n      \"today\" as (\n        select\n          make_date"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"asset\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\",\n  \"originalPath\",\n  \"isFavorite\",\n  (\n    select\n   "
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  syntax error at or near \"where\"",
+          "statement": "update \"asset\"\nset\nwhere\n  \"id\" = any ($1::uuid[])"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"asset\" as (\n    select\n      date_trunc('MONTH', \"localDateTime\" AT TIME"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column stacked.visibility does not exist",
+          "statement": "with\n  \"cte\" as (\n    select\n      \"asset\".\"duration\",\n      \"asset\".\"id\",\n     "
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "with\n  \"cities\" as (\n    select\n      \"city\"\n    from\n      \"asset_exif\"\n    whe"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"id\" as \"data\",\n  \"createdAt\" as \"value\"\nfrom\n  \"asset\"\nwhere\n  \"ownerI"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"originalFileName\",\n  \"asset_file\".\"path\" as \"editedPat"
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"originalFileName\",\n  \"asset_file\".\"path\" as \"editedPat"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset\".\"originalFileName\",\n  \"asset_file\".\"p"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  (\n    select\n      \"asset_file\".\"path\"\n    fr"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"asset_exif\".\"tags\"\nfrom\n  \"asset_exif\"\nwhere\n  \"asset_exif\".\"assetId\" "
+        },
+        {
+          "index": 36,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_exif\".\"exifImageHeight\",\n  \"asset_exif\".\"exifImageWidth\",\n  \"ass"
+        }
+      ]
+    },
+    "asset.upload.repository.sql": {
+      "statements": 6,
+      "ok": 0,
+      "failed": 6,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "update \"asset_upload\"\nset\n  \"sidecarPath\" = $1\nwhere\n  \"id\" = $2"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"id\",\n  \"path\",\n  \"createdAt\"\nfrom\n  \"asset_upload\"\nwhere\n  \"ownerId\" ="
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"originalPath\" as \"path\",\n  null as \"size\",\n  \"checksum\",\n  \"fileModifi"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "with\n  \"pending\" as (\n    select\n      \"asset\".\"id\" as \"duplicateId\"\n    from\n  "
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"sidecarPath\"\nfrom\n  \"asset_upload\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "with\n  \"upload\" as (\n    delete from \"asset_upload\"\n    where\n      \"id\" = $1\n  "
+        }
+      ]
+    },
+    "auth.challenge.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"auth_challenge\" does not exist",
+          "statement": "delete from \"auth_challenge\"\nwhere\n  \"challenge\" = $1\n  and \"type\" = $2\n  and \"c"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"auth_challenge\" does not exist",
+          "statement": "delete from \"auth_challenge\"\nwhere\n  \"expiresAt\" <= $1"
+        }
+      ]
+    },
+    "cluster.group.repository.sql": {
+      "statements": 7,
+      "ok": 0,
+      "failed": 7,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"cluster_group\" does not exist",
+          "statement": "insert into\n  \"cluster_group\"\ndefault values\nreturning\n  *"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "select\n  \"user\".\"id\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"clusterGroupId\" = $1\n  and \"u"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "insert into\n  \"cluster_group_request\" (\"clusterGroupId\", \"userId\")\nvalues\n  ($1,"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".*\nfrom\n  \"cluster_group_request\"\nwhere\n  \"clust"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".*\nfrom\n  \"cluster_group_request\"\nwhere\n  \"clust"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "delete from \"cluster_group_request\"\nwhere\n  \"cluster_group_request\".\"id\" = $1"
+        }
+      ]
+    },
+    "database.repository.sql": {
+      "statements": 2,
+      "ok": 1,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"SHOW\"",
+          "statement": "SHOW server_version"
+        }
+      ]
+    },
+    "duplicate.repository.sql": {
+      "statements": 7,
+      "ok": 3,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"duplicates\" as (\n    select\n      \"asset\".\"duplicateId\",\n      json_agg("
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"duplicateId\",\n  json_agg(\n    \"asset2\"\n    order by\n      \"ass"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nwith\n  \"cte\" as (\n    select\n      \"asset\""
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"where\"",
+          "statement": "update \"asset\"\nset\nwhere\n  (\n    \"duplicateId\" = any ($1::uuid[])\n    or \"id\" = "
+        }
+      ]
+    },
+    "integrity.repository.sql": {
+      "statements": 17,
+      "ok": 3,
+      "failed": 14,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"integrity_report\".*\nfrom\n  \"integrity_report\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"type\",\n  count(*) as \"count\"\nfrom\n  \"integrity_report\"\ngroup by\n  \"typ"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\",\n  \"createdAt\"\nf"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"$2\"",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset_file\".\"path\" as \"encodedVideoPath\"\nfro"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"path\"\nfrom\n  \"asset_file\"\nwhere\n  \"path\" in $1"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"person\".\"thumbnailPath\"\nfrom\n  \"person\"\nwhere\n  \"person\".\"thumbnailPat"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"asset\".\"originalPath\" as \"path\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"origin"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"allPaths\".\"path\" as \"path\",\n  \"allPaths\".\"assetId\",\n  \"allPaths\".\"file"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset\".\"checksum\",\n  \"asset\".\"createdAt\",\n  "
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\"\nfrom\n  \"integrit"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"integrity_report\".\"id\" as \"reportId\",\n  \"integrity_report\".\"path\"\nfrom"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\"\nfrom\n  \"integrity_report\"\n"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "delete from \"integrity_report\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "delete from \"integrity_report\"\nwhere\n  \"id\" in $1"
+        }
+      ]
+    },
+    "library.repository.sql": {
+      "statements": 4,
+      "ok": 3,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "select\n  count(*) filter (\n    where\n      (\n        \"asset\".\"type\" = $1\n       "
+        }
+      ]
+    },
+    "map.repository.sql": {
+      "statements": 2,
+      "ok": 1,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"id\",\n  \"asset_exif\".\"latitude\" as \"lat\",\n  \"asset_exif\".\"longitude\" as"
+        }
+      ]
+    },
+    "memory.repository.sql": {
+      "statements": 13,
+      "ok": 5,
+      "failed": 8,
+      "failing": [
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select distinct\n  date_part(\n    'year',\n    (asset.\"localDateTime\" at time zone"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = $1\n  and \"asset"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"memory\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "update \"memory\"\nset\n  \"ownerId\" = $1,\n  \"isSaved\" = $2\nwhere\n  \"id\" = $3\nselect\n"
+        }
+      ]
+    },
+    "move.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "notification.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"id\",\n  \"createdAt\",\n  \"level\",\n  \"type\",\n  \"title\",\n  \"description\",\n "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"id\",\n  \"createdAt\",\n  \"level\",\n  \"type\",\n  \"title\",\n  \"description\",\n "
+        }
+      ]
+    },
+    "ocr.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".*\nfrom\n  \"asset_ocr\"\nwhere\n  \"asset_ocr\".\"id\" = $1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".*\nfrom\n  \"asset_ocr\"\nwhere\n  \"asset_ocr\".\"assetId\" = $1\n  a"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "with\n  \"deleted_ocr\" as (\n    delete from \"asset_ocr\"\n    where\n      \"assetId\" "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"ocr_search\"\nset\n  \"text\" = $1\nwhere\n  \"assetId\" = $2\ncommit"
+        }
+      ]
+    },
+    "partner.repository.sql": {
+      "statements": 4,
+      "ok": 1,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"partner\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n       "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"partner\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n       "
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "update \"partner\"\nset\n  \"inTimeline\" = $1\nwhere\n  \"sharedWithId\" = $2\n  and \"shar"
+        }
+      ]
+    },
+    "passkey.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "delete from \"passkey\"\nwhere\n  \"id\" = $1::uuid"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"passkey\"\nwhere\n  \"credentialId\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"userId\",\n  \"credentialId\",\n  \"transports\",\n  \"create"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"userId\",\n  \"credentialId\",\n  \"transports\",\n  \"create"
+        }
+      ]
+    },
+    "person.repository.sql": {
+      "statements": 36,
+      "ok": 3,
+      "failed": 33,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\nwhere\n  \"asset_fac"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\nwhere\n  \"ass"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\n  inner join \"user"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "delete from \"person\"\nwhere\n  \"ownerId\" = $1\n  and \"person\".\"personGroupId\" in ($"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "delete from \"person_group\"\nwhere\n  \"person_group\".\"id\" in ($1)"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "delete from \"person_group\"\nwhere\n  not exists (\n    select\n      \"person\".\"perso"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"cluster_group\" does not exist",
+          "statement": "delete from \"cluster_group\"\nwhere\n  not exists (\n    select\n      \"user\".\"id\"\n  "
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".*\nfrom\n  \"asset_face\"\n  inner join \"asset\" on \"asset\".\"id\""
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".\"personGroupId\",\n  \"person\".\"name\",\n  date_part('year', person"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".\"personGroupId\",\n  \"person\".\"name\",\n  date_part('year', person"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column \"personGroupId\" does not exist",
+          "statement": "select\n  \"ownerId\",\n  \"personGroupId\",\n  \"thumbnailPath\"\nfrom\n  \"person\"\nwhere\n "
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "with\n  \"faces\" as (\n    select\n      \"visible\".\"personGroupId\",\n      count(*) a"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "with\n  \"faces\" as (\n    select\n      \"visible\".\"personGroupId\",\n      count(*) a"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"person\".*\nfrom\n  \"person\"\n  left join \"asset_face\" on \"asset_face\".\"pe"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"personGroupId\",\n  \"asset_face\".\"sour"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"person\".\"ownerId\",\n  \"person\".\"thumbnailPath\",\n  \"asset_face\".\"boundin"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column \"personGroupId\" of relation \"asset_face\" does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nwhere\n  \"asset_face\".\"id\" = $2"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "select\n  (\n    select\n      \"person\".\"thumbnailPath\"\n    from\n      \"person\"\n   "
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select distinct\n  on (lower(\"person\".\"name\")) \"person\".\"personGroupId\",\n  \"perso"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_face.isVisible does not exist",
+          "statement": "select\n  count(distinct \"visible\".\"assetId\") as \"assets\"\nfrom\n  (\n    select\n   "
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "insert into\n  \"person_group\" (\"clusterGroupId\")\nselect\n  \"user\".\"clusterGroupId\""
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"person_group\"\nset\n  \"clusterGroupId\" = $1\nwhere\n  \"person_group\".\""
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "insert into\n  \"person_group\" (\"clusterGroupId\")\nvalues\n  ($1)\nreturning\n  *"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"face_search\" does not exist",
+          "statement": "with\n  \"added_embeddings\" as (\n    insert into\n      \"face_search\" (\"faceId\", \"e"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "update \"person\"\nset\n  \"name\" = $1\nwhere\n  \"person\".\"personGroupId\" = $2\n  and \"p"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".*\nfrom\n  \"asset_face\"\nwhere\n  \"asset_face\".\"personGroupId\""
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\"\nfrom\n  \"asset_face\"\n  inner join \"asset\" on \"asset\".\""
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".*\nfrom\n  \"person\"\nwhere\n  \"person\".\"personGroupId\" in ($1)"
+        }
+      ]
+    },
+    "person.user.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person_user\".\"personGroupId\" as \"personId\",\n  \"person_user\".\"sharedByI"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "insert into\n  \"person_user\" (\n    \"personGroupId\",\n    \"sharedById\",\n    \"shared"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "insert into\n  \"person_user\" (\n    \"personGroupId\",\n    \"sharedById\",\n    \"shared"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "delete from \"person_user\"\nwhere\n  exists (\n    select\n      *\n    from\n      (\n "
+        }
+      ]
+    },
+    "plugin.repository.sql": {
+      "statements": 7,
+      "ok": 0,
+      "failed": 7,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"version\",\n  \"plugin\".\"was"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"plugin_method\" does not exist",
+          "statement": "select\n  \"plugin_method\".\"id\",\n  \"plugin_method\".\"name\",\n  \"plugin\".\"name\" as \"p"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"plugin_method\" does not exist",
+          "statement": "select\n  \"plugin\".\"name\" as \"pluginName\",\n  \"plugin_method\".\"pluginId\",\n  \"plugi"
+        }
+      ]
+    },
+    "search.repository.sql": {
+      "statements": 47,
+      "ok": 1,
+      "failed": 46,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"smart_search\"\nwhere\n  \"assetId\" = $1"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nwith\n  \"cte\" as (\n    select\n      \"asset_"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  function f_unaccent(character varying) does not exist",
+          "statement": "select\n  *\nfrom\n  \"geodata_places\"\nwhere\n  f_unaccent (name) %>> f_unaccent ($1)"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with recursive\n  \"cte\" as (\n    (\n      select\n        \"city\",\n        \"assetId\""
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"state\") \"state\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" "
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"city\") \"city\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" on"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"make\") \"make\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" on"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"model\") \"model\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" "
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"lensModel\") \"lensModel\"\nfrom\n  \"asset_exif\"\n  inner join "
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 36,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 37,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 38,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 39,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 40,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 41,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 42,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 43,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 44,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = any ($1:"
+        },
+        {
+          "index": 45,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\n  left join \"asset_exif\" on \"asset\"."
+        },
+        {
+          "index": 46,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = any ($1:"
+        }
+      ]
+    },
+    "session.repository.sql": {
+      "statements": 8,
+      "ok": 2,
+      "failed": 6,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"expiresAt\" does not exist",
+          "statement": "select\n  \"id\",\n  \"expiresAt\",\n  \"pinExpiresAt\",\n  \"oauthBearerToken\"\nfrom\n  \"ses"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"isPendingSyncReset\" does not exist",
+          "statement": "select\n  \"isPendingSyncReset\"\nfrom\n  \"session\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column session.pinExpiresAt does not exist",
+          "statement": "select\n  \"session\".\"id\",\n  \"session\".\"updatedAt\",\n  \"session\".\"pinExpiresAt\",\n  "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column session.expiresAt does not exist",
+          "statement": "select\n  \"session\".*\nfrom\n  \"session\"\n  inner join \"user\" on \"user\".\"id\" = \"sess"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column \"pinExpiresAt\" of relation \"session\" does not exist",
+          "statement": "update \"session\"\nset\n  \"pinExpiresAt\" = $1\nwhere\n  \"userId\" = $2"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"session\"\nset\n  \"isPendingSyncReset\" = $1\nwhere\n  \"id\" = $2\ndelete "
+        }
+      ]
+    },
+    "shared.link.asset.repository.sql": {
+      "statements": 1,
+      "ok": 1,
+      "failed": 0,
+      "failing": []
+    },
+    "shared.link.repository.sql": {
+      "statements": 6,
+      "ok": 1,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n   "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "select\n  \"id\"\nfrom\n  \"shared_link\"\nwhere\n  \"userId\" = $1\n  and \"type\" = 'INDIVID"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  to_json(\"album\") as \"album\"\nfrom\n  \"shared_link\"\n  l"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column shared_link.slug does not exist",
+          "statement": "select\n  \"shared_link\".\"id\",\n  \"shared_link\".\"userId\",\n  \"shared_link\".\"albumId\""
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  coalesce(\n    json_agg(\"assets\") filter (\n      wher"
+        }
+      ]
+    },
+    "stack.repository.sql": {
+      "statements": 5,
+      "ok": 3,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"stack\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  *,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n"
+        }
+      ]
+    },
+    "sync.checkpoint.repository.sql": {
+      "statements": 5,
+      "ok": 3,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  column \"isPendingReset\" does not exist",
+          "statement": "select\n  \"type\"\nfrom\n  \"session_sync_checkpoint\"\nwhere\n  \"sessionId\" = $1\n  and "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column \"isPendingReset\" does not exist",
+          "statement": "delete from \"session_sync_checkpoint\"\nwhere\n  \"sessionId\" = $1\n  and \"type\" = $2"
+        }
+      ]
+    },
+    "sync.repository.sql": {
+      "statements": 53,
+      "ok": 9,
+      "failed": 44,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"createId\" does not exist",
+          "statement": "select\n  \"albumId\" as \"id\",\n  \"createId\"\nfrom\n  \"album_user\"\nwhere\n  \"userId\" = "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"album_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"albumId\"\nfrom\n  \"album_audit\" as \"album_audit\"\nwhere\n  \"album_"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column album.isPinned does not exist",
+          "statement": "select\n  \"album\".\"id\",\n  \"album\".\"albumName\" as \"name\",\n  \"album\".\"description\","
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"updateId\",\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"description\",\n  \"asset_exif\".\"e"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"description\",\n  \"asset_exif\".\"e"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"updateId\",\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"des"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"assetId\" as \"assetId\",\n  \"album_asset\".\"albumId\" as \"alb"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  relation \"album_asset_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"assetId\",\n  \"albumId\"\nfrom\n  \"album_asset_audit\" as \"album_ass"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"assetId\" as \"assetId\",\n  \"album_asset\".\"albumId\" as \"alb"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column album_user.updateId does not exist",
+          "statement": "select\n  \"album_user\".\"albumId\" as \"albumId\",\n  \"album_user\".\"userId\" as \"userId"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  relation \"album_user_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"userId\",\n  \"albumId\"\nfrom\n  \"album_user_audit\" as \"album_user_"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column album_user.updateId does not exist",
+          "statement": "select\n  \"album_user\".\"albumId\" as \"albumId\",\n  \"album_user\".\"userId\" as \"userId"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  relation \"asset_edit_audit\" does not exist",
+          "statement": "select\n  \"asset_edit_audit\".\"id\",\n  \"editId\"\nfrom\n  \"asset_edit_audit\" as \"asset"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_edit\".\"id\",\n  \"asset_edit\".\"assetId\",\n  \"asset_edit\".\"sequence\","
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  relation \"asset_face_audit\" does not exist",
+          "statement": "select\n  \"asset_face_audit\".\"id\",\n  \"assetFaceId\"\nfrom\n  \"asset_face_audit\" as \""
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  relation \"asset_face_audit\" does not exist",
+          "statement": "select\n  \"asset_face_audit\".\"id\",\n  \"assetFaceId\"\nfrom\n  \"asset_face_audit\" as \""
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"assetId\",\n  \"asset_face\".\"personGrou"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"assetId\",\n  \"asset_face\".\"personGrou"
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  relation \"asset_metadata_audit\" does not exist",
+          "statement": "select\n  \"asset_metadata_audit\".\"id\",\n  \"assetId\",\n  \"key\"\nfrom\n  \"asset_metadat"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"assetId\",\n  \"key\",\n  \"value\",\n  \"asset_metadata\".\"updateId\"\nfrom\n  \"as"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"asset_ocr_audit\" does not exist",
+          "statement": "select\n  \"asset_ocr_audit\".\"id\",\n  \"asset_ocr_audit\".\"assetId\",\n  \"asset_ocr_aud"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".\"id\",\n  \"asset_ocr\".\"assetId\",\n  \"asset_ocr\".\"x1\",\n  \"asset"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"deletedAt\",\n  \"updateId\""
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  relation \"memory_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"memoryId\"\nfrom\n  \"memory_audit\" as \"memory_audit\"\nwhere\n  \"mem"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  relation \"memory_asset_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"memoryId\",\n  \"assetId\"\nfrom\n  \"memory_asset_audit\" as \"memory_"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"memoriesId\" as \"memoryId\",\n  \"assetId\" as \"assetId\",\n  \"updateId\"\nfrom"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"memoriesId\" as \"memoryId\",\n  \"assetId\" as \"assetId\",\n  \"updateId\"\nfrom"
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column \"createId\" does not exist",
+          "statement": "select\n  \"sharedById\",\n  \"createId\"\nfrom\n  \"partner\"\nwhere\n  \"sharedWithId\" = $1"
+        },
+        {
+          "index": 37,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 39,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 42,
+          "error": "ERROR:  relation \"stack_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\"\nfrom\n  \"stack_audit\" as \"stack_audit\"\nwhere\n  \"stack_"
+        },
+        {
+          "index": 43,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 44,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 45,
+          "error": "ERROR:  relation \"person_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"personGroupId\" as \"personId\"\nfrom\n  \"person_audit\" as \"person_"
+        },
+        {
+          "index": 46,
+          "error": "ERROR:  column \"personGroupId\" does not exist",
+          "statement": "select\n  \"personGroupId\" as \"id\",\n  \"createdAt\",\n  \"updatedAt\",\n  \"ownerId\",\n  \""
+        },
+        {
+          "index": 47,
+          "error": "ERROR:  relation \"stack_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\"\nfrom\n  \"stack_audit\" as \"stack_audit\"\nwhere\n  \"stack_"
+        },
+        {
+          "index": 48,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 50,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"deletedAt\",\n  \"updateId\""
+        },
+        {
+          "index": 51,
+          "error": "ERROR:  relation \"user_metadata_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"userId\",\n  \"key\"\nfrom\n  \"user_metadata_audit\" as \"user_metadat"
+        },
+        {
+          "index": 52,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"userId\",\n  \"key\",\n  \"value\",\n  \"updateId\"\nfrom\n  \"user_metadata\" as \"u"
+        }
+      ]
+    },
+    "system.metadata.repository.sql": {
+      "statements": 2,
+      "ok": 2,
+      "failed": 0,
+      "failing": []
+    },
+    "tag.repository.sql": {
+      "statements": 14,
+      "ok": 12,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nselect\n  \"value\"\nfrom\n  \"tag\"\nwhere\n  \"id\" = $1\nupdate \"tag\"\nset\n  \"value\""
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"tag_asset\"\nwhere\n  \"assetId\" = $1\ninsert into\n  \"tag_asset\" ("
+        }
+      ]
+    },
+    "trash.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "user.repository.sql": {
+      "statements": 17,
+      "ok": 7,
+      "failed": 10,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column user.pinCode does not exist",
+          "statement": "select\n  \"user\".\"pinCode\",\n  \"user\".\"password\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"id\""
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"user\".\"id\" as \"userId\",\n  \"user\".\"name\" as \"userName\",\n  \"user\".\"quota"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "update \"user\"\nset\n  \"quotaUsageInBytes\" = (\n    select\n      coalesce(sum(\"asset"
+        }
+      ]
+    },
+    "version.history.repository.sql": {
+      "statements": 2,
+      "ok": 2,
+      "failed": 0,
+      "failing": []
+    },
+    "video.stream.repository.sql": {
+      "statements": 9,
+      "ok": 0,
+      "failed": 9,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_session\"\nwhere\n  \"id\" = $1\n  and \"expiresAt\" > $"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"video_stream_variant\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_variant\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"video_stream_segment\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_segment\"\nwhere\n  \"variantId\" = $1\n  and \"index\" "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  \"video_stream_session\".\"id\",\n  \"asset\".\"ownerId\"\nfrom\n  \"video_stream_s"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "update \"video_stream_session\"\nset\n  \"expiresAt\" = $1\nwhere\n  \"id\" = $2"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "delete from \"video_stream_session\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  relation \"asset_audio\" does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  (\n    select\n      to_json(obj)\n    from\n    "
+        }
+      ]
+    },
+    "view.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  substring(\"asset\".\"originalPath\", $1) as \"directoryPath\"\nfrom\n"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select\n  \"asset\".*,\n  to_json(\"asset_exif\") as \"exifInfo\"\nfrom\n  \"asset\"\n  left "
+        }
+      ]
+    },
+    "workflow.repository.sql": {
+      "statements": 5,
+      "ok": 0,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"description\",\n  \"wo"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"description\",\n  \"wo"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"trigger\",\n  \"workfl"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"workflow_log\" does not exist",
+          "statement": "select\n  \"workflow_log\".\"id\",\n  \"workflow_log\".\"createdAt\",\n  \"workflow_log\".\"re"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "delete from \"workflow\"\nwhere\n  \"id\" = $1"
+        }
+      ]
+    }
+  },
+  "after": {
+    "access.repository.sql": {
+      "statements": 28,
+      "ok": 17,
+      "failed": 11,
+      "failing": [
+        {
+          "index": 7,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"id\" in ($1)\n  and \"asset\"."
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"partner\"\n  inner join \"user\" as \"sharedBy\" on \"sha"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset_file\".\"id\"\nfrom\n  \"asset_file\"\n  inner join \"asset\" on \"asset\".\""
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"notification\".\"id\"\nfrom\n  \"notification\"\nwhere\n  \"notification\".\"id\" i"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"clusterGroupId\"\nfrom\n  \"cluster_group_request\""
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "select\n  \"user\".\"clusterGroupId\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"clusterGroupId\" i"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"id\"\nfrom\n  \"cluster_group_request\"\nwhere\n  \"cl"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".\"id\"\nfrom\n  \"cluster_group_request\"\nwhere\n  \"cl"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"personGroupId\",\n  \"ownerId\"\nfrom\n  (\n    select\n      unnest($1::uuid["
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"passkey\".\"id\"\nfrom\n  \"passkey\"\nwhere\n  \"passkey\".\"id\" in ($1)\n  and \"p"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\"\nfrom\n  \"workflow\"\nwhere\n  \"workflow\".\"id\" in ($1)\n  and"
+        }
+      ]
+    },
+    "activity.repository.sql": {
+      "statements": 4,
+      "ok": 1,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column user2.avatarColor does not exist",
+          "statement": "select\n  \"activity\".*,\n  to_json(\"user\") as \"user\"\nfrom\n  \"activity\"\n  inner joi"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "insert into\n  \"activity\" (\"albumId\", \"userId\")\nvalues\n  ($1, $2)\nreturning\n  *,\n"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) filter (\n    where\n      \"activity\".\"isLiked\" = $1\n  ) as \"com"
+        }
+      ]
+    },
+    "album.repository.sql": {
+      "statements": 13,
+      "ok": 8,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "with\n  \"album_user\" as (\n    select\n      *\n    from\n      \"album_user\"\n    wher"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"album\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"album_asset\".\"albumId\" as \"albumId\",\n  min(\n    (\"asset\".\"localDateTim"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"album\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  type \"album_user_role_enum[]\" does not exist",
+          "statement": "with\n  \"album\" as (\n    insert into\n      \"album\" (\"albumName\")\n    values\n     "
+        }
+      ]
+    },
+    "album.user.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "api.key.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "asset.edit.repository.sql": {
+      "statements": 3,
+      "ok": 0,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"asset_edit\"\nwhere\n  \"assetId\" = $1\nrollback"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"action\",\n  \"parameters\"\nfrom\n  \"asset_edit\"\nwhere\n  \"assetId\" "
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_edit\".\"id\",\n  \"asset_edit\".\"assetId\",\n  \"asset_edit\".\"sequence\","
+        }
+      ]
+    },
+    "asset.job.repository.sql": {
+      "statements": 27,
+      "ok": 5,
+      "failed": 22,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"ownerId\",\n  \"duplicateId\",\n  \"stackId\",\n  \"visibilit"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"id\",\n  \"originalPath\",\n  (\n    select\n      coalesce(json_agg(agg), '["
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"id\",\n  \"originalPath\",\n  (\n    select\n      coalesce(json_agg(agg), '["
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"isEdited\"\nfrom\n  \"asset\"\n  inner join \"asset_j"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  (\n    select\n      coalesce(json_a"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  \"asset\".\"originalFileName\",\n  \""
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"checksum\",\n  \"asset\".\"checksumAlgorithm\",\n  \"a"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "select\n  \"asset_exif\".\"lockedProperties\"\nfrom\n  \"asset_exif\"\nwhere\n  \"asset_exif"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset_file\".\"id\",\n  \"asset_file\".\"path\",\n  \"asset_file\".\"type\",\n  \"ass"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"smart_search\" on \"asset\".\"id\""
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" as \"job_sta"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  (\n    select\n      coalesce(jso"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  (\n    select\n      to_json(obj)"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"ownerId\",\n  \"asset\".\"visibility\",\n  (\n    select\n      \"asset_"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column stack_asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"visibility\",\n  \"asset\".\"libraryId\",\n  \"asset\"."
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalPath\",\n  (\n    se"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"type\",\n  \"asset\".\"checksu"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"type\",\n  \"asset\".\"checksu"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" as \"job_sta"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_job_status.ocrAt does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\n  inner join \"asset_job_status\" on \"asset_j"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"path\"\nfrom\n  \"asset_upload\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"id\"\nfrom\n  \"asset_upload\"\nwhere\n  \"createdAt\" < $1"
+        }
+      ]
+    },
+    "asset.repository.sql": {
+      "statements": 38,
+      "ok": 15,
+      "failed": 23,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"lockedProperties\" of relation \"asset_exif\" does not exist",
+          "statement": "insert into\n  \"asset_exif\" (\"dateTimeOriginal\", \"lockedProperties\")\nvalues\n  ($1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"model\" = $1,\n  \"lockedProperties\" = nullif(\n    array"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"dateTimeOriginal\" = \"dateTimeOriginal\" + $1::interval"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset_exif.lockedProperties does not exist",
+          "statement": "update \"asset_exif\"\nset\n  \"lockedProperties\" = nullif(\n    array(\n      select d"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"key\",\n  \"value\",\n  \"updatedAt\"\nfrom\n  \"asset_metadata\"\nwhere\n  \"assetI"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"key\",\n  \"value\",\n  \"updatedAt\"\nfrom\n  \"asset_metadata\"\nwhere\n  \"assetI"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "delete from \"asset_metadata\"\nwhere\n  \"assetId\" = $1\n  and \"key\" = $2"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"asset_metadata\"\nwhere\n  \"assetId\" = $1\n  and \"key\" = $2\ncommi"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"res\" as (\n    with\n      \"today\" as (\n        select\n          make_date"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"asset\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  column \"isFavorite\" does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\",\n  \"originalPath\",\n  \"isFavorite\",\n  (\n    select\n   "
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  syntax error at or near \"where\"",
+          "statement": "update \"asset\"\nset\nwhere\n  \"id\" = any ($1::uuid[])"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"asset\" as (\n    select\n      date_trunc('MONTH', \"localDateTime\" AT TIME"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column stacked.visibility does not exist",
+          "statement": "with\n  \"cte\" as (\n    select\n      \"asset\".\"duration\",\n      \"asset\".\"id\",\n     "
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "with\n  \"cities\" as (\n    select\n      \"city\"\n    from\n      \"asset_exif\"\n    whe"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"id\" as \"data\",\n  \"createdAt\" as \"value\"\nfrom\n  \"asset\"\nwhere\n  \"ownerI"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"originalFileName\",\n  \"asset_file\".\"path\" as \"editedPat"
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"originalFileName\",\n  \"asset_file\".\"path\" as \"editedPat"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset\".\"originalFileName\",\n  \"asset_file\".\"p"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  (\n    select\n      \"asset_file\".\"path\"\n    fr"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"asset_exif\".\"tags\"\nfrom\n  \"asset_exif\"\nwhere\n  \"asset_exif\".\"assetId\" "
+        },
+        {
+          "index": 36,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_exif\".\"exifImageHeight\",\n  \"asset_exif\".\"exifImageWidth\",\n  \"ass"
+        }
+      ]
+    },
+    "asset.upload.repository.sql": {
+      "statements": 6,
+      "ok": 0,
+      "failed": 6,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "update \"asset_upload\"\nset\n  \"sidecarPath\" = $1\nwhere\n  \"id\" = $2"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"id\",\n  \"path\",\n  \"createdAt\"\nfrom\n  \"asset_upload\"\nwhere\n  \"ownerId\" ="
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"originalPath\" as \"path\",\n  null as \"size\",\n  \"checksum\",\n  \"fileModifi"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "with\n  \"pending\" as (\n    select\n      \"asset\".\"id\" as \"duplicateId\"\n    from\n  "
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "select\n  \"sidecarPath\"\nfrom\n  \"asset_upload\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "with\n  \"upload\" as (\n    delete from \"asset_upload\"\n    where\n      \"id\" = $1\n  "
+        }
+      ]
+    },
+    "auth.challenge.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"auth_challenge\" does not exist",
+          "statement": "delete from \"auth_challenge\"\nwhere\n  \"challenge\" = $1\n  and \"type\" = $2\n  and \"c"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"auth_challenge\" does not exist",
+          "statement": "delete from \"auth_challenge\"\nwhere\n  \"expiresAt\" <= $1"
+        }
+      ]
+    },
+    "cluster.group.repository.sql": {
+      "statements": 7,
+      "ok": 0,
+      "failed": 7,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"cluster_group\" does not exist",
+          "statement": "insert into\n  \"cluster_group\"\ndefault values\nreturning\n  *"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "select\n  \"user\".\"id\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"clusterGroupId\" = $1\n  and \"u"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "insert into\n  \"cluster_group_request\" (\"clusterGroupId\", \"userId\")\nvalues\n  ($1,"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".*\nfrom\n  \"cluster_group_request\"\nwhere\n  \"clust"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "select\n  \"cluster_group_request\".*\nfrom\n  \"cluster_group_request\"\nwhere\n  \"clust"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"cluster_group_request\" does not exist",
+          "statement": "delete from \"cluster_group_request\"\nwhere\n  \"cluster_group_request\".\"id\" = $1"
+        }
+      ]
+    },
+    "database.repository.sql": {
+      "statements": 2,
+      "ok": 1,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"SHOW\"",
+          "statement": "SHOW server_version"
+        }
+      ]
+    },
+    "duplicate.repository.sql": {
+      "statements": 7,
+      "ok": 3,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with\n  \"duplicates\" as (\n    select\n      \"asset\".\"duplicateId\",\n      json_agg("
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"duplicateId\",\n  json_agg(\n    \"asset2\"\n    order by\n      \"ass"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nwith\n  \"cte\" as (\n    select\n      \"asset\""
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"where\"",
+          "statement": "update \"asset\"\nset\nwhere\n  (\n    \"duplicateId\" = any ($1::uuid[])\n    or \"id\" = "
+        }
+      ]
+    },
+    "integrity.repository.sql": {
+      "statements": 17,
+      "ok": 3,
+      "failed": 14,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"integrity_report\".*\nfrom\n  \"integrity_report\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"type\",\n  count(*) as \"count\"\nfrom\n  \"integrity_report\"\ngroup by\n  \"typ"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\",\n  \"createdAt\"\nf"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"$2\"",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset_file\".\"path\" as \"encodedVideoPath\"\nfro"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"path\"\nfrom\n  \"asset_file\"\nwhere\n  \"path\" in $1"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"person\".\"thumbnailPath\"\nfrom\n  \"person\"\nwhere\n  \"person\".\"thumbnailPat"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "select\n  \"asset\".\"originalPath\" as \"path\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"origin"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"allPaths\".\"path\" as \"path\",\n  \"allPaths\".\"assetId\",\n  \"allPaths\".\"file"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  \"asset\".\"checksum\",\n  \"asset\".\"createdAt\",\n  "
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"type\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\"\nfrom\n  \"integrit"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"integrity_report\".\"id\" as \"reportId\",\n  \"integrity_report\".\"path\"\nfrom"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "select\n  \"id\",\n  \"path\",\n  \"assetId\",\n  \"fileAssetId\"\nfrom\n  \"integrity_report\"\n"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"integrity_report\" does not exist",
+          "statement": "delete from \"integrity_report\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  syntax error at or near \"$1\"",
+          "statement": "delete from \"integrity_report\"\nwhere\n  \"id\" in $1"
+        }
+      ]
+    },
+    "library.repository.sql": {
+      "statements": 4,
+      "ok": 3,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "select\n  count(*) filter (\n    where\n      (\n        \"asset\".\"type\" = $1\n       "
+        }
+      ]
+    },
+    "map.repository.sql": {
+      "statements": 2,
+      "ok": 1,
+      "failed": 1,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"id\",\n  \"asset_exif\".\"latitude\" as \"lat\",\n  \"asset_exif\".\"longitude\" as"
+        }
+      ]
+    },
+    "memory.repository.sql": {
+      "statements": 13,
+      "ok": 5,
+      "failed": 8,
+      "failing": [
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n     "
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select distinct\n  date_part(\n    'year',\n    (asset.\"localDateTime\" at time zone"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = $1\n  and \"asset"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"memory\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "update \"memory\"\nset\n  \"ownerId\" = $1,\n  \"isSaved\" = $2\nwhere\n  \"id\" = $3\nselect\n"
+        }
+      ]
+    },
+    "move.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "notification.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"id\",\n  \"createdAt\",\n  \"level\",\n  \"type\",\n  \"title\",\n  \"description\",\n "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"notification\" does not exist",
+          "statement": "select\n  \"id\",\n  \"createdAt\",\n  \"level\",\n  \"type\",\n  \"title\",\n  \"description\",\n "
+        }
+      ]
+    },
+    "ocr.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".*\nfrom\n  \"asset_ocr\"\nwhere\n  \"asset_ocr\".\"id\" = $1"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".*\nfrom\n  \"asset_ocr\"\nwhere\n  \"asset_ocr\".\"assetId\" = $1\n  a"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "with\n  \"deleted_ocr\" as (\n    delete from \"asset_ocr\"\n    where\n      \"assetId\" "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"ocr_search\"\nset\n  \"text\" = $1\nwhere\n  \"assetId\" = $2\ncommit"
+        }
+      ]
+    },
+    "partner.repository.sql": {
+      "statements": 4,
+      "ok": 1,
+      "failed": 3,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"partner\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n       "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"partner\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n       "
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "update \"partner\"\nset\n  \"inTimeline\" = $1\nwhere\n  \"sharedWithId\" = $2\n  and \"shar"
+        }
+      ]
+    },
+    "passkey.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "delete from \"passkey\"\nwhere\n  \"id\" = $1::uuid"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"passkey\"\nwhere\n  \"credentialId\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"userId\",\n  \"credentialId\",\n  \"transports\",\n  \"create"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"passkey\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"userId\",\n  \"credentialId\",\n  \"transports\",\n  \"create"
+        }
+      ]
+    },
+    "person.repository.sql": {
+      "statements": 36,
+      "ok": 3,
+      "failed": 33,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\nwhere\n  \"asset_fac"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\nwhere\n  \"ass"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column user.clusterGroupId does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nfrom\n  \"asset\"\n  inner join \"user"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "delete from \"person\"\nwhere\n  \"ownerId\" = $1\n  and \"person\".\"personGroupId\" in ($"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "delete from \"person_group\"\nwhere\n  \"person_group\".\"id\" in ($1)"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "delete from \"person_group\"\nwhere\n  not exists (\n    select\n      \"person\".\"perso"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"cluster_group\" does not exist",
+          "statement": "delete from \"cluster_group\"\nwhere\n  not exists (\n    select\n      \"user\".\"id\"\n  "
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".*\nfrom\n  \"asset_face\"\n  inner join \"asset\" on \"asset\".\"id\""
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".\"personGroupId\",\n  \"person\".\"name\",\n  date_part('year', person"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".\"personGroupId\",\n  \"person\".\"name\",\n  date_part('year', person"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column \"personGroupId\" does not exist",
+          "statement": "select\n  \"ownerId\",\n  \"personGroupId\",\n  \"thumbnailPath\"\nfrom\n  \"person\"\nwhere\n "
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "with\n  \"faces\" as (\n    select\n      \"visible\".\"personGroupId\",\n      count(*) a"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "with\n  \"faces\" as (\n    select\n      \"visible\".\"personGroupId\",\n      count(*) a"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"person\".*\nfrom\n  \"person\"\n  left join \"asset_face\" on \"asset_face\".\"pe"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"personGroupId\",\n  \"asset_face\".\"sour"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  column asset_file.isEdited does not exist",
+          "statement": "select\n  \"person\".\"ownerId\",\n  \"person\".\"thumbnailPath\",\n  \"asset_face\".\"boundin"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column \"personGroupId\" of relation \"asset_face\" does not exist",
+          "statement": "update \"asset_face\"\nset\n  \"personGroupId\" = $1\nwhere\n  \"asset_face\".\"id\" = $2"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "select\n  (\n    select\n      \"person\".\"thumbnailPath\"\n    from\n      \"person\"\n   "
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select distinct\n  on (lower(\"person\".\"name\")) \"person\".\"personGroupId\",\n  \"perso"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_face.isVisible does not exist",
+          "statement": "select\n  count(distinct \"visible\".\"assetId\") as \"assets\"\nfrom\n  (\n    select\n   "
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "insert into\n  \"person_group\" (\"clusterGroupId\")\nselect\n  \"user\".\"clusterGroupId\""
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"person_group\"\nset\n  \"clusterGroupId\" = $1\nwhere\n  \"person_group\".\""
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"person_group\" does not exist",
+          "statement": "insert into\n  \"person_group\" (\"clusterGroupId\")\nvalues\n  ($1)\nreturning\n  *"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"face_search\" does not exist",
+          "statement": "with\n  \"added_embeddings\" as (\n    insert into\n      \"face_search\" (\"faceId\", \"e"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "update \"person\"\nset\n  \"name\" = $1\nwhere\n  \"person\".\"personGroupId\" = $2\n  and \"p"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"asset_face\".*,\n  (\n    select\n      to_json(obj)\n    from\n      (\n    "
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".*\nfrom\n  \"asset_face\"\nwhere\n  \"asset_face\".\"personGroupId\""
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\"\nfrom\n  \"asset_face\"\n  inner join \"asset\" on \"asset\".\""
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column person.personGroupId does not exist",
+          "statement": "select\n  \"person\".*\nfrom\n  \"person\"\nwhere\n  \"person\".\"personGroupId\" in ($1)"
+        }
+      ]
+    },
+    "person.user.repository.sql": {
+      "statements": 4,
+      "ok": 0,
+      "failed": 4,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "select\n  \"person_user\".\"personGroupId\" as \"personId\",\n  \"person_user\".\"sharedByI"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "insert into\n  \"person_user\" (\n    \"personGroupId\",\n    \"sharedById\",\n    \"shared"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "insert into\n  \"person_user\" (\n    \"personGroupId\",\n    \"sharedById\",\n    \"shared"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"person_user\" does not exist",
+          "statement": "delete from \"person_user\"\nwhere\n  exists (\n    select\n      *\n    from\n      (\n "
+        }
+      ]
+    },
+    "plugin.repository.sql": {
+      "statements": 7,
+      "ok": 0,
+      "failed": 7,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"version\",\n  \"plugin\".\"was"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"plugin\" does not exist",
+          "statement": "select\n  \"plugin\".\"id\",\n  \"plugin\".\"name\",\n  \"plugin\".\"title\",\n  \"plugin\".\"descr"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"plugin_method\" does not exist",
+          "statement": "select\n  \"plugin_method\".\"id\",\n  \"plugin_method\".\"name\",\n  \"plugin\".\"name\" as \"p"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"plugin_method\" does not exist",
+          "statement": "select\n  \"plugin\".\"name\" as \"pluginName\",\n  \"plugin_method\".\"pluginId\",\n  \"plugi"
+        }
+      ]
+    },
+    "search.repository.sql": {
+      "statements": 47,
+      "ok": 0,
+      "failed": 47,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column asset.isFavorite does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\n  inner join \"asset_exif\" on \"asset\""
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"smart_search\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"smart_search\"\nwhere\n  \"assetId\" = $1"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nwith\n  \"cte\" as (\n    select\n      \"asset_"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  function f_unaccent(character varying) does not exist",
+          "statement": "select\n  *\nfrom\n  \"geodata_places\"\nwhere\n  f_unaccent (name) %>> f_unaccent ($1)"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "with recursive\n  \"cte\" as (\n    (\n      select\n        \"city\",\n        \"assetId\""
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"state\") \"state\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" "
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"city\") \"city\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" on"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"make\") \"make\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" on"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"model\") \"model\"\nfrom\n  \"asset_exif\"\n  inner join \"asset\" "
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  on (\"lensModel\") \"lensModel\"\nfrom\n  \"asset_exif\"\n  inner join "
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 15,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 17,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 30,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 35,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 36,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 37,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 38,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 39,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 40,
+          "error": "ERROR:  column asset.checksumAlgorithm does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"updateId\",\n  \"asset\".\"createdAt\",\n  \"asset\".\"u"
+        },
+        {
+          "index": 41,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 42,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 43,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nset\n  local vchordrq.probes = 1\nselect\n  \"asset\".\"id\",\n  \"asset\".\"updateId"
+        },
+        {
+          "index": 44,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = any ($1:"
+        },
+        {
+          "index": 45,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\n  left join \"asset_exif\" on \"asset\"."
+        },
+        {
+          "index": 46,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  count(*) as \"total\"\nfrom\n  \"asset\"\nwhere\n  \"asset\".\"ownerId\" = any ($1:"
+        }
+      ]
+    },
+    "session.repository.sql": {
+      "statements": 8,
+      "ok": 2,
+      "failed": 6,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"expiresAt\" does not exist",
+          "statement": "select\n  \"id\",\n  \"expiresAt\",\n  \"pinExpiresAt\",\n  \"oauthBearerToken\"\nfrom\n  \"ses"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"isPendingSyncReset\" does not exist",
+          "statement": "select\n  \"isPendingSyncReset\"\nfrom\n  \"session\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column session.pinExpiresAt does not exist",
+          "statement": "select\n  \"session\".\"id\",\n  \"session\".\"updatedAt\",\n  \"session\".\"pinExpiresAt\",\n  "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column session.expiresAt does not exist",
+          "statement": "select\n  \"session\".*\nfrom\n  \"session\"\n  inner join \"user\" on \"user\".\"id\" = \"sess"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column \"pinExpiresAt\" of relation \"session\" does not exist",
+          "statement": "update \"session\"\nset\n  \"pinExpiresAt\" = $1\nwhere\n  \"userId\" = $2"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nupdate \"session\"\nset\n  \"isPendingSyncReset\" = $1\nwhere\n  \"id\" = $2\ndelete "
+        }
+      ]
+    },
+    "shared.link.asset.repository.sql": {
+      "statements": 1,
+      "ok": 1,
+      "failed": 0,
+      "failing": []
+    },
+    "shared.link.repository.sql": {
+      "statements": 6,
+      "ok": 1,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n   "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  syntax error at or near \"select\"",
+          "statement": "select\n  \"id\"\nfrom\n  \"shared_link\"\nwhere\n  \"userId\" = $1\n  and \"type\" = 'INDIVID"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  to_json(\"album\") as \"album\"\nfrom\n  \"shared_link\"\n  l"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column shared_link.slug does not exist",
+          "statement": "select\n  \"shared_link\".\"id\",\n  \"shared_link\".\"userId\",\n  \"shared_link\".\"albumId\""
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"shared_link\".*,\n  coalesce(\n    json_agg(\"assets\") filter (\n      wher"
+        }
+      ]
+    },
+    "stack.repository.sql": {
+      "statements": 5,
+      "ok": 3,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  \"stack\".*,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column asset_exif.tags does not exist",
+          "statement": "select\n  *,\n  (\n    select\n      coalesce(json_agg(agg), '[]')\n    from\n      (\n"
+        }
+      ]
+    },
+    "sync.checkpoint.repository.sql": {
+      "statements": 5,
+      "ok": 3,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 1,
+          "error": "ERROR:  column \"isPendingReset\" does not exist",
+          "statement": "select\n  \"type\"\nfrom\n  \"session_sync_checkpoint\"\nwhere\n  \"sessionId\" = $1\n  and "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column \"isPendingReset\" does not exist",
+          "statement": "delete from \"session_sync_checkpoint\"\nwhere\n  \"sessionId\" = $1\n  and \"type\" = $2"
+        }
+      ]
+    },
+    "sync.repository.sql": {
+      "statements": 53,
+      "ok": 9,
+      "failed": 44,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"createId\" does not exist",
+          "statement": "select\n  \"albumId\" as \"id\",\n  \"createId\"\nfrom\n  \"album_user\"\nwhere\n  \"userId\" = "
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"album_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"albumId\"\nfrom\n  \"album_audit\" as \"album_audit\"\nwhere\n  \"album_"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  column album.isPinned does not exist",
+          "statement": "select\n  \"album\".\"id\",\n  \"album\".\"albumName\" as \"name\",\n  \"album\".\"description\","
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"updateId\",\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"description\",\n  \"asset_exif\".\"e"
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"description\",\n  \"asset_exif\".\"e"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"updateId\",\n  \"asset_exif\".\"assetId\",\n  \"asset_exif\".\"des"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"assetId\" as \"assetId\",\n  \"album_asset\".\"albumId\" as \"alb"
+        },
+        {
+          "index": 10,
+          "error": "ERROR:  relation \"album_asset_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"assetId\",\n  \"albumId\"\nfrom\n  \"album_asset_audit\" as \"album_ass"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column album_asset.updateId does not exist",
+          "statement": "select\n  \"album_asset\".\"assetId\" as \"assetId\",\n  \"album_asset\".\"albumId\" as \"alb"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column album_user.updateId does not exist",
+          "statement": "select\n  \"album_user\".\"albumId\" as \"albumId\",\n  \"album_user\".\"userId\" as \"userId"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  relation \"album_user_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"userId\",\n  \"albumId\"\nfrom\n  \"album_user_audit\" as \"album_user_"
+        },
+        {
+          "index": 14,
+          "error": "ERROR:  column album_user.updateId does not exist",
+          "statement": "select\n  \"album_user\".\"albumId\" as \"albumId\",\n  \"album_user\".\"userId\" as \"userId"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  column asset.isFavorite does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 18,
+          "error": "ERROR:  relation \"asset_edit_audit\" does not exist",
+          "statement": "select\n  \"asset_edit_audit\".\"id\",\n  \"editId\"\nfrom\n  \"asset_edit_audit\" as \"asset"
+        },
+        {
+          "index": 19,
+          "error": "ERROR:  relation \"asset_edit\" does not exist",
+          "statement": "select\n  \"asset_edit\".\"id\",\n  \"asset_edit\".\"assetId\",\n  \"asset_edit\".\"sequence\","
+        },
+        {
+          "index": 20,
+          "error": "ERROR:  relation \"asset_face_audit\" does not exist",
+          "statement": "select\n  \"asset_face_audit\".\"id\",\n  \"assetFaceId\"\nfrom\n  \"asset_face_audit\" as \""
+        },
+        {
+          "index": 21,
+          "error": "ERROR:  relation \"asset_face_audit\" does not exist",
+          "statement": "select\n  \"asset_face_audit\".\"id\",\n  \"assetFaceId\"\nfrom\n  \"asset_face_audit\" as \""
+        },
+        {
+          "index": 22,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"assetId\",\n  \"asset_face\".\"personGrou"
+        },
+        {
+          "index": 23,
+          "error": "ERROR:  column asset_face.personGroupId does not exist",
+          "statement": "select\n  \"asset_face\".\"id\",\n  \"asset_face\".\"assetId\",\n  \"asset_face\".\"personGrou"
+        },
+        {
+          "index": 24,
+          "error": "ERROR:  relation \"asset_metadata_audit\" does not exist",
+          "statement": "select\n  \"asset_metadata_audit\".\"id\",\n  \"assetId\",\n  \"key\"\nfrom\n  \"asset_metadat"
+        },
+        {
+          "index": 25,
+          "error": "ERROR:  relation \"asset_metadata\" does not exist",
+          "statement": "select\n  \"assetId\",\n  \"key\",\n  \"value\",\n  \"asset_metadata\".\"updateId\"\nfrom\n  \"as"
+        },
+        {
+          "index": 26,
+          "error": "ERROR:  relation \"asset_ocr_audit\" does not exist",
+          "statement": "select\n  \"asset_ocr_audit\".\"id\",\n  \"asset_ocr_audit\".\"assetId\",\n  \"asset_ocr_aud"
+        },
+        {
+          "index": 27,
+          "error": "ERROR:  relation \"asset_ocr\" does not exist",
+          "statement": "select\n  \"asset_ocr\".\"id\",\n  \"asset_ocr\".\"assetId\",\n  \"asset_ocr\".\"x1\",\n  \"asset"
+        },
+        {
+          "index": 28,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"deletedAt\",\n  \"updateId\""
+        },
+        {
+          "index": 29,
+          "error": "ERROR:  relation \"memory_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"memoryId\"\nfrom\n  \"memory_audit\" as \"memory_audit\"\nwhere\n  \"mem"
+        },
+        {
+          "index": 31,
+          "error": "ERROR:  relation \"memory_asset_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"memoryId\",\n  \"assetId\"\nfrom\n  \"memory_asset_audit\" as \"memory_"
+        },
+        {
+          "index": 32,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"memoriesId\" as \"memoryId\",\n  \"assetId\" as \"assetId\",\n  \"updateId\"\nfrom"
+        },
+        {
+          "index": 33,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"memoriesId\" as \"memoryId\",\n  \"assetId\" as \"assetId\",\n  \"updateId\"\nfrom"
+        },
+        {
+          "index": 34,
+          "error": "ERROR:  column \"createId\" does not exist",
+          "statement": "select\n  \"sharedById\",\n  \"createId\"\nfrom\n  \"partner\"\nwhere\n  \"sharedWithId\" = $1"
+        },
+        {
+          "index": 37,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 39,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"asset\".\"id\",\n  \"asset\".\"ownerId\",\n  \"asset\".\"originalFileName\",\n  \"ass"
+        },
+        {
+          "index": 42,
+          "error": "ERROR:  relation \"stack_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\"\nfrom\n  \"stack_audit\" as \"stack_audit\"\nwhere\n  \"stack_"
+        },
+        {
+          "index": 43,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 44,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 45,
+          "error": "ERROR:  relation \"person_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"personGroupId\" as \"personId\"\nfrom\n  \"person_audit\" as \"person_"
+        },
+        {
+          "index": 46,
+          "error": "ERROR:  column \"personGroupId\" does not exist",
+          "statement": "select\n  \"personGroupId\" as \"id\",\n  \"createdAt\",\n  \"updatedAt\",\n  \"ownerId\",\n  \""
+        },
+        {
+          "index": 47,
+          "error": "ERROR:  relation \"stack_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"stackId\"\nfrom\n  \"stack_audit\" as \"stack_audit\"\nwhere\n  \"stack_"
+        },
+        {
+          "index": 48,
+          "error": "ERROR:  column stack.createdAt does not exist",
+          "statement": "select\n  \"stack\".\"id\",\n  \"stack\".\"createdAt\",\n  \"stack\".\"updatedAt\",\n  \"stack\".\""
+        },
+        {
+          "index": 50,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"deletedAt\",\n  \"updateId\""
+        },
+        {
+          "index": 51,
+          "error": "ERROR:  relation \"user_metadata_audit\" does not exist",
+          "statement": "select\n  \"id\",\n  \"userId\",\n  \"key\"\nfrom\n  \"user_metadata_audit\" as \"user_metadat"
+        },
+        {
+          "index": 52,
+          "error": "ERROR:  column \"updateId\" does not exist",
+          "statement": "select\n  \"userId\",\n  \"key\",\n  \"value\",\n  \"updateId\"\nfrom\n  \"user_metadata\" as \"u"
+        }
+      ]
+    },
+    "system.metadata.repository.sql": {
+      "statements": 2,
+      "ok": 2,
+      "failed": 0,
+      "failing": []
+    },
+    "tag.repository.sql": {
+      "statements": 14,
+      "ok": 12,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 7,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\nselect\n  \"value\"\nfrom\n  \"tag\"\nwhere\n  \"id\" = $1\nupdate \"tag\"\nset\n  \"value\""
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  syntax error at or near \"begin\"",
+          "statement": "begin\ndelete from \"tag_asset\"\nwhere\n  \"assetId\" = $1\ninsert into\n  \"tag_asset\" ("
+        }
+      ]
+    },
+    "trash.repository.sql": {
+      "statements": 3,
+      "ok": 3,
+      "failed": 0,
+      "failing": []
+    },
+    "user.repository.sql": {
+      "statements": 17,
+      "ok": 7,
+      "failed": 10,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  column user.pinCode does not exist",
+          "statement": "select\n  \"user\".\"pinCode\",\n  \"user\".\"password\"\nfrom\n  \"user\"\nwhere\n  \"user\".\"id\""
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 9,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 11,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 12,
+          "error": "ERROR:  column \"avatarColor\" does not exist",
+          "statement": "select\n  \"id\",\n  \"name\",\n  \"email\",\n  \"avatarColor\",\n  \"profileImagePath\",\n  \"pr"
+        },
+        {
+          "index": 13,
+          "error": "ERROR:  column asset.visibility does not exist",
+          "statement": "select\n  \"user\".\"id\" as \"userId\",\n  \"user\".\"name\" as \"userName\",\n  \"user\".\"quota"
+        },
+        {
+          "index": 16,
+          "error": "ERROR:  relation \"asset_upload\" does not exist",
+          "statement": "update \"user\"\nset\n  \"quotaUsageInBytes\" = (\n    select\n      coalesce(sum(\"asset"
+        }
+      ]
+    },
+    "version.history.repository.sql": {
+      "statements": 2,
+      "ok": 2,
+      "failed": 0,
+      "failing": []
+    },
+    "video.stream.repository.sql": {
+      "statements": 9,
+      "ok": 0,
+      "failed": 9,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_session\"\nwhere\n  \"id\" = $1\n  and \"expiresAt\" > $"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"video_stream_variant\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_variant\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"video_stream_segment\" does not exist",
+          "statement": "select\n  *\nfrom\n  \"video_stream_segment\"\nwhere\n  \"variantId\" = $1\n  and \"index\" "
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  \"video_stream_session\".\"id\",\n  \"asset\".\"ownerId\"\nfrom\n  \"video_stream_s"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "update \"video_stream_session\"\nset\n  \"expiresAt\" = $1\nwhere\n  \"id\" = $2"
+        },
+        {
+          "index": 5,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "delete from \"video_stream_session\"\nwhere\n  \"id\" = $1"
+        },
+        {
+          "index": 6,
+          "error": "ERROR:  relation \"asset_video\" does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 7,
+          "error": "ERROR:  relation \"video_stream_session\" does not exist",
+          "statement": "select\n  (\n    select\n      to_json(obj)\n    from\n      (\n        select\n       "
+        },
+        {
+          "index": 8,
+          "error": "ERROR:  relation \"asset_audio\" does not exist",
+          "statement": "select\n  \"asset\".\"originalPath\",\n  (\n    select\n      to_json(obj)\n    from\n    "
+        }
+      ]
+    },
+    "view.repository.sql": {
+      "statements": 2,
+      "ok": 0,
+      "failed": 2,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select distinct\n  substring(\"asset\".\"originalPath\", $1) as \"directoryPath\"\nfrom\n"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  column \"visibility\" does not exist",
+          "statement": "select\n  \"asset\".*,\n  to_json(\"asset_exif\") as \"exifInfo\"\nfrom\n  \"asset\"\n  left "
+        }
+      ]
+    },
+    "workflow.repository.sql": {
+      "statements": 5,
+      "ok": 0,
+      "failed": 5,
+      "failing": [
+        {
+          "index": 0,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"description\",\n  \"wo"
+        },
+        {
+          "index": 1,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"description\",\n  \"wo"
+        },
+        {
+          "index": 2,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "select\n  \"workflow\".\"id\",\n  \"workflow\".\"name\",\n  \"workflow\".\"trigger\",\n  \"workfl"
+        },
+        {
+          "index": 3,
+          "error": "ERROR:  relation \"workflow_log\" does not exist",
+          "statement": "select\n  \"workflow_log\".\"id\",\n  \"workflow_log\".\"createdAt\",\n  \"workflow_log\".\"re"
+        },
+        {
+          "index": 4,
+          "error": "ERROR:  relation \"workflow\" does not exist",
+          "statement": "delete from \"workflow\"\nwhere\n  \"id\" = $1"
+        }
+      ]
+    }
+  }
+}

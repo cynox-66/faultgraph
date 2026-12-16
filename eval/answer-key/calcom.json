@@ -1,0 +1,716 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Cal.com is here for two edges: relative imports inside packages/lib, and the exports map in packages/ui, which is the config edge.",
+    "@calcom/* specifiers resolve through yarn workspace links and are out of scope without an install."
+  ],
+  "repos": [
+    {
+      "id": "calcom",
+      "url": "https://github.com/calcom/cal.com",
+      "commit": "ae027bb70e694e2d2c44569f398d6cbcee0389b1",
+      "language": "TypeScript (yarn monorepo, ten packages)",
+      "why": "A ten-package monorepo with a package.json exports map, which is where a config key and an import edge meet."
+    }
+  ],
+  "cases": [
+    {
+      "id": "calcom-import-01",
+      "repo": "calcom",
+      "edge_type": "import",
+      "scope": {
+        "include": [
+          "packages/lib"
+        ],
+        "note": "TypeScript resolves imports only inside the scanned tree (packages/lib); a file outside it is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "file_moved",
+        "summary": "packages/lib/constants.ts moves; every file that imports it stops resolving",
+        "detail": "move packages/lib/constants.ts to packages/lib/constants2.ts"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "ts-module-resolve",
+        "command": "node eval/oracles/ts-module-resolve.mjs --repo-root <checkout> --tsconfig packages/lib/tsconfig.json --include packages/lib --move packages/lib/constants.ts:packages/lib/constants2.ts --out eval/logs/calcom-import-constants.json",
+        "log": "eval/logs/calcom-import-constants.json",
+        "recorded_at": "2026-12-16"
+      },
+      "expected": [
+        {
+          "file": "packages/lib/CalEventParser.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 16), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/CloseComeUtils.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 12), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/OgImages.tsx",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/checkIfItFallbackImage.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/getBrandColours.tsx",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/getCalcomUrl.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 1), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/isOutOfBounds.tsx",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 5), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/logger.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/redactError.ts",
+          "verdict": "will_break",
+          "reason": "imports ./constants (line 3), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/server/username.ts",
+          "verdict": "will_break",
+          "reason": "imports ../constants (line 9), which resolves to the moved file"
+        },
+        {
+          "file": "packages/lib/tasker/Tasker.ts",
+          "verdict": "will_break",
+          "reason": "imports ../constants (line 5), which resolves to the moved file"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-01",
+      "repo": "calcom",
+      "edge_type": "config",
+      "scope": {
+        "include": [
+          "."
+        ],
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+      },
+      "change": {
+        "kind": "config_key_renamed",
+        "summary": "the ./styles entry leaves packages/ui/package.json \"exports\"",
+        "detail": "rename the \"styles\" key in the exports map of packages/ui/package.json"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/my-account/appearance-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/useAppTheme.ts",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/test-setup.ts",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/bookings/Booker/utils/use-brand-colors.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, which the exports map would no longer list"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-02",
+      "repo": "calcom",
+      "edge_type": "config",
+      "scope": {
+        "include": [
+          "."
+        ],
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+      },
+      "change": {
+        "kind": "config_key_renamed",
+        "summary": "the ./components/avatar entry leaves packages/ui/package.json \"exports\"",
+        "detail": "rename the \"components/avatar\" key in the exports map of packages/ui/package.json"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/components/apps/installation/AccountsStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/apps/installation/ConfigureStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/getting-started/steps-views/UserProfile.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/ui/form/CheckedSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/auth/oauth2/authorize-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/booking-audit/components/BookingHistory.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/event-meta/Members.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/CheckedUserSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/feature-flags/components/AssignFeatureSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/filters/components/TeamsFilter.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-organization-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/personal/settings/personal-settings-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/admin/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/my-account/profile-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/view/OAuthClientFormFields.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/SideBar.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/user-dropdown/ProfileDropdown.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/user-dropdown/UserDropdown.test.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/user-dropdown/UserDropdown.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/test-setup.ts",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserForm.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserForm.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/views/users-public-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/eventtypes/components/CheckedTeamSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, which the exports map would no longer list"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-03",
+      "repo": "calcom",
+      "edge_type": "config",
+      "scope": {
+        "include": [
+          "."
+        ],
+        "note": "Every file in the repo that names the subpath is listed. A dynamic import built from a string is out of scope and is not claimed."
+      },
+      "change": {
+        "kind": "config_key_renamed",
+        "summary": "the ./components/badge entry leaves packages/ui/package.json \"exports\"",
+        "detail": "rename the \"components/badge\" key in the exports map of packages/ui/package.json"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: resolving @calcom/ui/* needs the yarn workspace installed (node_modules symlinks), which needs yarn 4 and a full install of a ten-package monorepo. The importers below were found by grep for the exact specifier and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/SettingsLayoutAppDirClient.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/apps/AppPage.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/apps/alby/Setup.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/booking/BookingListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/dialog/WrongAssignmentDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/getting-started/components/AppConnectionItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/integrations/SubHeadingTitleWithConnections.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/security/TwoFactorAuthSection.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/settings/CustomEmailTextField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/components/ui/LimitedBadges.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/api-keys/api-keys/components/ApiKeyListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/apps/components/AppCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/BlockedEntriesColumns.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/BlocklistEntryDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/PendingReportsBadge.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/PendingReportsColumns.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookEventForm/BookFormAsModal.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingSuccessCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/DecoyBookingSuccessCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/UnconfirmedBookingBadge.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/event-meta/Occurences.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/data-table/components/filters/DateRangeFilter.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/data-table/components/filters/FilterPopover.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/EventTypeDescription.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/MultiplePrivateLinksController.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/CalVideoSettings.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/advanced/EventAdvancedTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/advanced/FormBuilder.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/feature-flags/components/FlagAdminList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/form-builder/components/Components.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/form-builder/components/FormBuilderField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/RoleSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/onboarding/getting-started/onboarding-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/create/OAuthClientPreviewDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/view/OAuthClientDetailsDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/settings/security/two-factor-auth-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/shell/navigation/NavigationItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/AvailabilitySchedulesContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/ConnectedAppsContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/EventScheduleItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/DisplayInfo.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/users/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "apps/web/modules/videos/views/videos-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/calendars/components/DestinationCalendarSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/eventtypes/components/tabs/limits/EventLimitsTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/form/components/CheckboxField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/schedules/components/ScheduleListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/features/troubleshooter/components/CalendarToggleContainerComponent.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/platform/atoms/destination-calendar/DestinationCalendarSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/platform/atoms/event-types/components/EventTypeListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        },
+        {
+          "file": "packages/ui/components/card/PanelCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, which the exports map would no longer list"
+        }
+      ]
+    }
+  ]
+}

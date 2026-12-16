@@ -1,0 +1,101 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/supabase",
+  "tsconfig": "apps/studio/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "apps/studio/lib/breadcrumbs.ts",
+    "to": "apps/studio/lib/breadcrumbs2.ts"
+  },
+  "include": [
+    "apps/studio"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 5296,
+  "ran_at": "2026-12-16T06:28:22.326Z",
+  "importers": [
+    {
+      "file": "apps/studio/components/interfaces/Support/__tests__/SupportFormPage.test.tsx",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 156,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Support/__tests__/SupportFormPage.test.tsx",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 440,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Support/dashboard-logs.ts",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 9,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Support/SupportLink.tsx",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 5,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/ui/AlertError.test.tsx",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 10,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/ui/HelpPanel/HelpOptionsList.tsx",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 13,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/lib/breadcrumbs.test.ts",
+      "specifier": "./breadcrumbs",
+      "line": 8,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/lib/sentry-client-options.ts",
+      "specifier": "@/lib/breadcrumbs",
+      "line": 15,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 8,
+  "unresolved_specifiers": 45,
+  "distinct_importers": 7,
+  "by_kind": {
+    "relative": 1,
+    "aliased": 7
+  },
+  "unresolved_sample": [
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql-styles.css"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql.module.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/code.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/fonts.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/graphiql-base.css"
+    }
+  ]
+}

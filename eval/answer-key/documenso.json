@@ -1,0 +1,207 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Documenso is here for the schema edge: a Prisma field rename.",
+    "Every schema case is a judgement case. No compiler ran on this repo."
+  ],
+  "repos": [
+    {
+      "id": "documenso",
+      "url": "https://github.com/documenso/documenso",
+      "commit": "995552ad0c9a1864037315faaa77c1f60dcdbdc7",
+      "language": "TypeScript (Remix + Prisma monorepo)",
+      "why": "A Prisma schema with 173 migrations, so a field rename has a real, typed blast radius."
+    }
+  ],
+  "cases": [
+    {
+      "id": "documenso-schema-01",
+      "repo": "documenso",
+      "edge_type": "schema",
+      "scope": {
+        "include": [
+          "."
+        ],
+        "note": "Files that name the field in a Prisma read or write are listed. A field read through a broad include and then destructured elsewhere is not claimed, which is the main way a hand-written key can undercount."
+      },
+      "change": {
+        "kind": "field_renamed",
+        "summary": "Envelope.qrToken is renamed in schema.prisma and its migration",
+        "detail": "rename field qrToken on model Envelope in packages/prisma/schema.prisma, plus the migration"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: the plan calls for the TypeScript compiler after prisma generate, which needs a full install. documenso now requires Node 24 and npm 11.17, and npm ci fails outright on this lockfile with npm 10 (\"Missing: typescript@5.9.3 from lock file\"), so the compiler could not run here. The readers below were found by grep for the field name in a Prisma position and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/remix/app/routes/_internal+/[__htmltopdf]+/certificate.tsx",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "apps/remix/server/api/files/files.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "apps/remix/server/api/files/routes/get-data-content-image-by-token.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "apps/remix/server/api/files/routes/get-envelope-item-pdf-by-token.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/app-tests/e2e/pdf-viewer/pdf-viewer.spec.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/jobs/definitions/internal/seal-document.handler.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/document/get-document-by-access-token.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/envelope/create-envelope.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/pdf/generate-certificate-pdf.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/pdf/render-certificate.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/template/create-document-from-direct-template.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/template/create-document-from-template.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/prisma/types/document-legacy-schema.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.qrToken through the Prisma client, which stops type-checking when the field is renamed"
+        }
+      ]
+    },
+    {
+      "id": "documenso-schema-02",
+      "repo": "documenso",
+      "edge_type": "schema",
+      "scope": {
+        "include": [
+          "."
+        ],
+        "note": "Files that name the field in a Prisma read or write are listed. A field read through a broad include and then destructured elsewhere is not claimed, which is the main way a hand-written key can undercount."
+      },
+      "change": {
+        "kind": "field_renamed",
+        "summary": "Envelope.useLegacyFieldInsertion is renamed in schema.prisma and its migration",
+        "detail": "rename field useLegacyFieldInsertion on model Envelope in packages/prisma/schema.prisma, plus the migration"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: the plan calls for the TypeScript compiler after prisma generate, which needs a full install. documenso now requires Node 24 and npm 11.17, and npm ci fails outright on this lockfile with npm 10 (\"Missing: typescript@5.9.3 from lock file\"), so the compiler could not run here. The readers below were found by grep for the field name in a Prisma position and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/remix/app/components/general/legacy-field-warning-popover.tsx",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "apps/remix/app/routes/_authenticated+/t.$teamUrl+/documents.$id.legacy_editor.tsx",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "apps/remix/app/routes/_authenticated+/t.$teamUrl+/templates.$id.legacy_editor.tsx",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/jobs/definitions/internal/seal-document.handler.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/envelope/update-envelope.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/server-only/template/create-document-from-template.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/types/document.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/types/template.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/utils/document.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/lib/utils/templates.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/prisma/types/document-legacy-schema.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/prisma/types/template-legacy-schema.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/trpc/server/document-router/update-document.types.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/trpc/server/template-router/get-templates-by-ids.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        },
+        {
+          "file": "packages/trpc/server/template-router/schema.ts",
+          "verdict": "will_break",
+          "reason": "reads Envelope.useLegacyFieldInsertion through the Prisma client, which stops type-checking when the field is renamed"
+        }
+      ]
+    }
+  ]
+}

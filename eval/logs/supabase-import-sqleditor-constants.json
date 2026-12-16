@@ -1,0 +1,113 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/supabase",
+  "tsconfig": "apps/studio/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "apps/studio/components/interfaces/SQLEditor/SQLEditor.constants.ts",
+    "to": "apps/studio/components/interfaces/SQLEditor/SQLEditor.constants2.ts"
+  },
+  "include": [
+    "apps/studio"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 5296,
+  "ran_at": "2026-12-16T06:28:30.735Z",
+  "importers": [
+    {
+      "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.test.ts",
+      "specifier": "./SQLEditor.constants",
+      "line": 5,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.ts",
+      "specifier": "./SQLEditor.constants",
+      "line": 12,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/components/interfaces/SQLEditor/useSnippetIdentity.ts",
+      "specifier": "./SQLEditor.constants",
+      "line": 4,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu/RowLimitSubMenu.tsx",
+      "specifier": "../../SQLEditor.constants",
+      "line": 9,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/UtilityActions.tsx",
+      "specifier": "../SQLEditor.constants",
+      "line": 29,
+      "kind": "relative"
+    },
+    {
+      "file": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx",
+      "specifier": "@/components/interfaces/SQLEditor/SQLEditor.constants",
+      "line": 35,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/ui/EditorPanel/EditorPanel.tsx",
+      "specifier": "@/components/interfaces/SQLEditor/SQLEditor.constants",
+      "line": 51,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/components/ui/EditorPanel/SaveSnippetDialog.tsx",
+      "specifier": "@/components/interfaces/SQLEditor/SQLEditor.constants",
+      "line": 17,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/routes/project/$ref/sql/$id.tsx",
+      "specifier": "@/components/interfaces/SQLEditor/SQLEditor.constants",
+      "line": 10,
+      "kind": "aliased"
+    },
+    {
+      "file": "apps/studio/state/explorer-query.ts",
+      "specifier": "@/components/interfaces/SQLEditor/SQLEditor.constants",
+      "line": 8,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 10,
+  "unresolved_specifiers": 45,
+  "distinct_importers": 10,
+  "by_kind": {
+    "relative": 5,
+    "aliased": 5
+  },
+  "unresolved_sample": [
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql-styles.css"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql.module.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/code.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/fonts.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/graphiql-base.css"
+    }
+  ]
+}

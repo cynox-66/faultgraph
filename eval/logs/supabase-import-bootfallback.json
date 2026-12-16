@@ -1,0 +1,59 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/supabase",
+  "tsconfig": "apps/studio/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "apps/studio/lib/boot-fallback-copy.ts",
+    "to": "apps/studio/lib/boot-fallback-copy2.ts"
+  },
+  "include": [
+    "apps/studio"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 5296,
+  "ran_at": "2026-12-16T06:29:51.777Z",
+  "importers": [
+    {
+      "file": "apps/studio/components/interfaces/App/ShellFallback.tsx",
+      "specifier": "@/lib/boot-fallback-copy",
+      "line": 7,
+      "kind": "aliased"
+    }
+  ],
+  "importers_count": 1,
+  "unresolved_specifiers": 45,
+  "distinct_importers": 1,
+  "by_kind": {
+    "relative": 0,
+    "aliased": 1
+  },
+  "unresolved_sample": [
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql-styles.css"
+    },
+    {
+      "file": "apps/studio/components/interfaces/Integrations/GraphQL/GraphiQLTab.tsx",
+      "specifier": "./graphiql.module.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/code.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/fonts.css"
+    },
+    {
+      "file": "apps/studio/routes/__root.tsx",
+      "specifier": "@/styles/graphiql-base.css"
+    }
+  ]
+}

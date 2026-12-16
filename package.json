@@ -32,6 +32,7 @@
     "build:landing": "vite build -c landing/vite.config.ts",
     "dev:web": "vite",
     "verify": "node scripts/verify.mjs",
+    "eval": "node dist/src/eval/cli.js",
     "test": "npm run build && npm run build:web && node --test dist/tests/*.test.js",
     "snapshot": "node dist/src/m1/cli.js",
     "analyze": "node dist/src/m2/cli.js",

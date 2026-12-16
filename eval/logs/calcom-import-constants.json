@@ -1,0 +1,98 @@
+{
+  "oracle": "ts-module-resolve",
+  "repo_root": "/tmp/repos/cal.com",
+  "tsconfig": "packages/lib/tsconfig.json",
+  "typescript": "5.9.3",
+  "moved": {
+    "from": "packages/lib/constants.ts",
+    "to": "packages/lib/constants2.ts"
+  },
+  "include": [
+    "packages/lib"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist",
+    "build",
+    ".next",
+    "coverage"
+  ],
+  "scanned_files": 287,
+  "ran_at": "2026-12-16T06:27:58.955Z",
+  "importers": [
+    {
+      "file": "packages/lib/CalEventParser.ts",
+      "specifier": "./constants",
+      "line": 16,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/checkIfItFallbackImage.ts",
+      "specifier": "./constants",
+      "line": 1,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/CloseComeUtils.ts",
+      "specifier": "./constants",
+      "line": 12,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/getBrandColours.tsx",
+      "specifier": "./constants",
+      "line": 3,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/getCalcomUrl.ts",
+      "specifier": "./constants",
+      "line": 1,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/isOutOfBounds.tsx",
+      "specifier": "./constants",
+      "line": 5,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/logger.ts",
+      "specifier": "./constants",
+      "line": 3,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/OgImages.tsx",
+      "specifier": "./constants",
+      "line": 3,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/redactError.ts",
+      "specifier": "./constants",
+      "line": 3,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/server/username.ts",
+      "specifier": "../constants",
+      "line": 9,
+      "kind": "relative"
+    },
+    {
+      "file": "packages/lib/tasker/Tasker.ts",
+      "specifier": "../constants",
+      "line": 5,
+      "kind": "relative"
+    }
+  ],
+  "importers_count": 11,
+  "unresolved_specifiers": 0,
+  "distinct_importers": 11,
+  "by_kind": {
+    "relative": 11,
+    "aliased": 0
+  },
+  "unresolved_sample": []
+}

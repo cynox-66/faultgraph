@@ -1,0 +1,229 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "Formbricks is here for the env edge: its t3-env schema declares every key and its type in one file.",
+    "Every env case is a judgement case. No compiler ran on this repo."
+  ],
+  "repos": [
+    {
+      "id": "formbricks",
+      "url": "https://github.com/formbricks/formbricks",
+      "commit": "2ba1276d477db9223bf0bdfc19d5b8912d89a82a",
+      "language": "TypeScript (Next.js, t3-env schema)",
+      "why": "The repo's own t3-env schema declares every environment key with its type, so the declared side of an env edge is explicit."
+    }
+  ],
+  "cases": [
+    {
+      "id": "formbricks-env-01",
+      "repo": "formbricks",
+      "edge_type": "env",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "Scope is the whole repo. Readers that only appear through a re-export in apps/web/lib/constants.ts are listed as check_these, because whether they break depends on whether that export is removed too."
+      },
+      "change": {
+        "kind": "env_key_removed",
+        "summary": "WEBAPP_URL is dropped from the t3-env schema in apps/web/lib/env/server-schema.ts",
+        "detail": "delete WEBAPP_URL from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/getPublicUrl.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/auth/lib/auth-cookies.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/auth/lib/oauth-urls.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "check_these",
+          "reason": "passes process.env.WEBAPP_URL into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-02",
+      "repo": "formbricks",
+      "edge_type": "env",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "Scope is the whole repo. Readers that only appear through a re-export in apps/web/lib/constants.ts are listed as check_these, because whether they break depends on whether that export is removed too."
+      },
+      "change": {
+        "kind": "env_key_removed",
+        "summary": "NEXTAUTH_SECRET is dropped from the t3-env schema in apps/web/lib/env/server-schema.ts",
+        "detail": "delete NEXTAUTH_SECRET from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "check_these",
+          "reason": "passes process.env.NEXTAUTH_SECRET into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-03",
+      "repo": "formbricks",
+      "edge_type": "env",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "Scope is the whole repo. Readers that only appear through a re-export in apps/web/lib/constants.ts are listed as check_these, because whether they break depends on whether that export is removed too."
+      },
+      "change": {
+        "kind": "env_key_removed",
+        "summary": "SMTP_HOST is dropped from the t3-env schema in apps/web/lib/env/server-schema.ts",
+        "detail": "delete SMTP_HOST from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.SMTP_HOST, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/telemetry/usage-update.ts",
+          "verdict": "will_break",
+          "reason": "reads env.SMTP_HOST, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "check_these",
+          "reason": "passes process.env.SMTP_HOST into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-04",
+      "repo": "formbricks",
+      "edge_type": "env",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "Scope is the whole repo. Readers that only appear through a re-export in apps/web/lib/constants.ts are listed as check_these, because whether they break depends on whether that export is removed too."
+      },
+      "change": {
+        "kind": "env_key_removed",
+        "summary": "ENCRYPTION_KEY is dropped from the t3-env schema in apps/web/lib/env/server-schema.ts",
+        "detail": "delete ENCRYPTION_KEY from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
+      },
+      "oracle": {
+        "kind": "judgement",
+        "name": "hand-read",
+        "recorded_at": "2026-12-16",
+        "note": "No oracle: a missing env key is a type error in every file that reads env.KEY, and finding those files needs a typecheck of a 1.4M-line Next.js app. This sandbox has 1 CPU / 2 GB and the repo now requires Node 26, so the compiler could not be run. The readers below were found by grep for env.KEY and read one by one."
+      },
+      "expected": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/utils/single-use-surveys.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/utils/single-use-surveys.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/survey/link/lib/single-use-link.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "check_these",
+          "reason": "passes process.env.ENCRYPTION_KEY into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+        }
+      ]
+    }
+  ]
+}
