@@ -1,0 +1,17 @@
+{
+  "oracle": "py-import-resolve",
+  "repo_root": "/tmp/pyrepos/poetry",
+  "python": "3.10.12",
+  "moved": {
+    "from": "src/poetry/utils/env/env_manager.py",
+    "to": "src/poetry/utils/env/env_manager2.py"
+  },
+  "include": [
+    "src"
+  ],
+  "scanned_files": 192,
+  "ran_at": "2026-12-16T06:44:39Z",
+  "importers": [],
+  "distinct_importers": 0,
+  "unresolved_specifiers": 2044
+}

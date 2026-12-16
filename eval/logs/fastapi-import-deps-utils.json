@@ -1,0 +1,108 @@
+{
+  "oracle": "py-import-resolve",
+  "repo_root": "/tmp/pyrepos/fastapi",
+  "python": "3.10.12",
+  "moved": {
+    "from": "fastapi/dependencies/utils.py",
+    "to": "fastapi/dependencies/utils2.py"
+  },
+  "include": [
+    "fastapi"
+  ],
+  "scanned_files": 53,
+  "ran_at": "2026-12-16T06:44:38Z",
+  "importers": [
+    {
+      "file": "fastapi/openapi/utils.py",
+      "line": 27,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "line": 27,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "line": 27,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/openapi/utils.py",
+      "line": 27,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    },
+    {
+      "file": "fastapi/routing.py",
+      "line": 68,
+      "specifier": "fastapi.dependencies.utils",
+      "form": "absolute"
+    }
+  ],
+  "distinct_importers": 2,
+  "unresolved_specifiers": 570
+}
