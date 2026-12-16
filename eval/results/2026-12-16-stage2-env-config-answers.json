@@ -777,37 +777,37 @@
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 17, 186 (typed-env)"
+          "reason": "reads env.WEBAPP_URL at line 17, 186 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 171 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 171 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "apps/web/lib/getPublicUrl.ts",
           "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 4 (typed-env)"
+          "reason": "reads env.WEBAPP_URL at line 4 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/modules/auth/lib/auth-cookies.ts",
           "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 23 (typed-env)"
+          "reason": "reads env.WEBAPP_URL at line 23 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/modules/auth/lib/oauth-urls.ts",
           "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 30, 33, 45 (typed-env)"
+          "reason": "reads env.WEBAPP_URL at line 30, 33, 45 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/next.config.mjs",
-          "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 214, 216 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 214, 216 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env key WEBAPP_URL at line 117 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 117 (process.env); it stops compiling only if the variable also leaves the environment"
         }
       ]
     },
@@ -817,27 +817,27 @@
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env key NEXTAUTH_SECRET at line 153, 167 (typed-env)"
+          "reason": "reads env.NEXTAUTH_SECRET at line 153, 167 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env.test.ts",
           "verdict": "will_break",
-          "reason": "reads env key NEXTAUTH_SECRET at line 1150 (typed-env)"
+          "reason": "reads env.NEXTAUTH_SECRET at line 1150 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env.ts",
           "verdict": "will_break",
-          "reason": "reads env key NEXTAUTH_SECRET at line 116 (typed-env)"
+          "reason": "reads env.NEXTAUTH_SECRET at line 116 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "will_break",
-          "reason": "reads env key NEXTAUTH_SECRET at line 114 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 114 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts",
           "verdict": "will_break",
-          "reason": "reads env key NEXTAUTH_SECRET at line 67 (typed-env)"
+          "reason": "reads env.NEXTAUTH_SECRET at line 67 (typed-env), which the schema would no longer declare"
         }
       ]
     },
@@ -847,17 +847,17 @@
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env key SMTP_HOST at line 118, 126 (typed-env)"
+          "reason": "reads env.SMTP_HOST at line 118, 126 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "will_break",
-          "reason": "reads env key SMTP_HOST at line 154 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 154 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "apps/web/lib/telemetry/usage-update.ts",
           "verdict": "will_break",
-          "reason": "reads env key SMTP_HOST at line 366 (typed-env)"
+          "reason": "reads env.SMTP_HOST at line 366 (typed-env), which the schema would no longer declare"
         }
       ]
     },
@@ -867,42 +867,42 @@
         {
           "file": "apps/web/lib/constants.ts",
           "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 20 (typed-env)"
+          "reason": "reads env.ENCRYPTION_KEY at line 20 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 44 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 44 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "apps/web/lib/utils/single-use-surveys.test.ts",
           "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 64 (typed-env)"
+          "reason": "reads env.ENCRYPTION_KEY at line 64 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/lib/utils/single-use-surveys.ts",
           "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 71, 75, 110, 114 (typed-env)"
+          "reason": "reads env.ENCRYPTION_KEY at line 71, 75, 110, 114 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "apps/web/modules/survey/link/lib/single-use-link.test.ts",
           "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 67 (typed-env)"
+          "reason": "reads env.ENCRYPTION_KEY at line 67 (typed-env), which the schema would no longer declare"
         },
         {
           "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 176 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 176 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 322 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 322 (process.env); it stops compiling only if the variable also leaves the environment"
         },
         {
           "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
-          "verdict": "will_break",
-          "reason": "reads env key ENCRYPTION_KEY at line 1018 (process.env)"
+          "verdict": "check_these",
+          "reason": "reads the key raw at line 1018 (process.env); it stops compiling only if the variable also leaves the environment"
         }
       ]
     },

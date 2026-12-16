@@ -60,13 +60,13 @@
         },
         {
           "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env.WEBAPP_URL, which the t3-env schema would no longer declare"
+          "verdict": "not_affected",
+          "reason": "reads process.env.WEBAPP_URL at line 117, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "passes process.env.WEBAPP_URL into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+          "verdict": "not_affected",
+          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
         }
       ]
     },
@@ -115,8 +115,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "passes process.env.NEXTAUTH_SECRET into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+          "verdict": "not_affected",
+          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
         }
       ]
     },
@@ -155,8 +155,8 @@
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "passes process.env.SMTP_HOST into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+          "verdict": "not_affected",
+          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
         }
       ]
     },
@@ -205,23 +205,23 @@
         },
         {
           "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "verdict": "not_affected",
+          "reason": "reads process.env.ENCRYPTION_KEY at line 176, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
         },
         {
           "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
-          "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "verdict": "not_affected",
+          "reason": "reads process.env.ENCRYPTION_KEY, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
         },
         {
           "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
-          "verdict": "will_break",
-          "reason": "reads env.ENCRYPTION_KEY, which the t3-env schema would no longer declare"
+          "verdict": "not_affected",
+          "reason": "reads process.env.ENCRYPTION_KEY, a raw read: a schema-only change does not affect it (file read 2026-12-16)"
         },
         {
           "file": "apps/web/lib/env/runtime-values.ts",
-          "verdict": "check_these",
-          "reason": "passes process.env.ENCRYPTION_KEY into the schema runtimeEnv; whether t3-env rejects a key the schema no longer declares is not verified here"
+          "verdict": "not_affected",
+          "reason": "maps process.env into runtimeEnv; t3-env parses only the schema shape and ignores runtimeEnv keys the schema does not declare (packages/core/src/index.ts createEnv in t3-oss/t3-env, read 2026-12-16)"
         }
       ]
     }

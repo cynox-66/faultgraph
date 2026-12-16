@@ -254,3 +254,41 @@ What the five env false positives are, because they are the useful part:
 The three unanswered config cases are importers the scan did not attribute to
 the exports map, and they are the next thing to look at rather than a number to
 hide.
+
+## Correcting the env key against evidence, not against the tool
+
+Stage two's env numbers exposed five disagreements between the tool and the
+hand-written key. Each was settled by reading something that is neither the tool
+nor the key.
+
+**Four files the key called `will_break` were wrong.** They read the variable
+raw, not through the schema: `packages/database/migration/20260812110001_.../migration.ts`
+line 117 (`process.env.WEBAPP_URL`), `20261123120000_.../migration.ts` line 176,
+`20261130130000_.../migration.ts` and `packages/database/src/scripts/seed-contract-fixtures.ts`
+(all `process.env.ENCRYPTION_KEY`). A change to the t3-env schema does not touch
+a raw read, so they are `not_affected` now, with the line number in the reason.
+The key had picked them up with a grep for `env.KEY` that also matches
+`process.env.KEY`.
+
+**`apps/web/lib/env/runtime-values.ts` is `not_affected`, and that was settled
+from t3-env's own source.** `createEnv` in `t3-oss/t3-env`
+(`packages/core/src/index.ts`, read 2026-12-16) parses only the schema shape
+(`parseWithDictionary(finalSchemaShape, runtimeEnv)`) and never rejects a
+runtimeEnv key the schema does not declare; its only key loop deletes empty
+strings when `emptyStringAsUndefined` is set. So passing an undeclared key
+through `runtimeEnv` does not break, and the entry moved from `check_these` to
+`not_affected` with that citation.
+
+**What that leaves.** The tool was over-claiming: it answered every
+`process.env.KEY` read as a break for a schema change. The candidate adapter now
+says what is true instead: a typed `env.KEY` read is `will_break`, a raw
+`process.env.KEY` read is `check_these`, because it only breaks if the variable
+also leaves the environment, which is a different change.
+
+Env after the correction, same harness: 4 cases, 14 will_break files, recall
+100.0%, precision 100.0%, false not-affected 0.0%, abstention 39.1%, 0
+unanswered. Before the correction the same tool scored 78.3% precision on a key
+that was itself wrong in four places; both numbers were measuring a mistake.
+
+Still open: the three config importers the scan did not attribute to the exports
+map.
