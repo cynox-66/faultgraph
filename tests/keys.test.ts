@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { importersOfSubpath, keyScanSummary, readersOfKey, scanKeys } from '../src/code/keys.js';
+import { importersOfSubpath, judgeKeyRemoval, keyScanSummary, readersOfKey, scanKeys } from '../src/code/keys.js';
 
 function project(files: Record<string, string>): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'fg-keys-'));
@@ -79,6 +79,56 @@ describe('key scan', () => {
       assert.equal(importers[0]?.package_json, 'packages/ui/package.json');
     } finally {
       fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('decides a raw read from the other edge: a shipped .env keeps the variable', () => {
+    const root = project({
+      '.env': 'SMTP_HOST=mail.internal\n',
+      'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
+      'apps/web/lib/mail.ts': 'const host = process.env.SMTP_HOST;\n',
+    });
+    try {
+      const scan = scanKeys(root);
+      const verdict = judgeKeyRemoval(scan, 'SMTP_HOST');
+      assert.equal(verdict.verdict, 'raw-reads-survive');
+      assert.deepEqual(verdict.declared_in_shipped_dotenv, ['.env']);
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('breaks a raw read when no dotenv file sets the key', () => {
+    const root = project({
+      '.env': 'OTHER_KEY=x\n',
+      'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
+      'apps/web/lib/mail.ts': 'const host = process.env.SMTP_HOST;\n',
+    });
+    try {
+      assert.equal(judgeKeyRemoval(scanKeys(root), 'SMTP_HOST').verdict, 'raw-reads-break');
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
+    }
+  });
+
+  it('abstains when the key is only documented, or the repository ships no environment', () => {
+    const documented = project({
+      '.env.example': 'SMTP_HOST=mail\n',
+      'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
+    });
+    const platform = project({
+      'apps/web/lib/env/server-schema.ts': 'export const S = {\n  SMTP_HOST: z.string(),\n};\n',
+    });
+    try {
+      const a = judgeKeyRemoval(scanKeys(documented), 'SMTP_HOST');
+      assert.equal(a.verdict, 'unknown');
+      assert.match(a.reason, /documents it rather than setting it/);
+      const b = judgeKeyRemoval(scanKeys(platform), 'SMTP_HOST');
+      assert.equal(b.verdict, 'unknown');
+      assert.match(b.reason, /no keys at all|ships no \.env file/);
+    } finally {
+      fs.rmSync(documented, { recursive: true, force: true });
+      fs.rmSync(platform, { recursive: true, force: true });
     }
   });
 
