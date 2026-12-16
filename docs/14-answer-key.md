@@ -220,3 +220,37 @@ mattered.
 
 Neither is fixed in this change: both are behaviour changes in the scanner, and
 they belong in their own change with their own measurement against the key.
+
+## Stage two: the tool learns env and config edges
+
+`src/code/keys.ts` reads the two edge types that are not imports. Declared keys
+come from `.env` files and from schema modules (`KEY: z.` inside an env module);
+read sites come from `process.env.X`, `process.env["X"]`, `import.meta.env.X`
+and a typed `env.KEY`, each with its file and line; config edges come from a
+`package.json` `exports` map to the files that import each published subpath.
+`npm run code:keys -- <dir> --out keys.json` runs it.
+
+Measured against the same key, same harness, `eval/results/2026-12-16-stage2-env-config.*`:
+
+| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| env | 4 (judgement-labelled) | 18 | 100.0% | 78.3% | 0.0% | 0.0% | 0 |
+| config | 3 (judgement-labelled) | 109 | 97.2% | 100.0% | 0.0% | 0.0% | 3 |
+
+Import and raw SQL are unchanged: 100.0% and 0.0% recall respectively, measured
+from the same answers file plus these two edges.
+
+What the five env false positives are, because they are the useful part:
+
+- Four are `apps/web/lib/env/runtime-values.ts`, which the key marks
+  `check_these` because whether t3-env rejects a key the schema no longer
+  declares was never verified. The tool calls it a break. One of the two is
+  right, and the key is the one that should be corrected once that question is
+  settled.
+- One is a reader the hand-written key **missed**: `apps/web/next.config.mjs`
+  reads `env.WEBAPP_URL`. The tool found a file the judgement key did not, which
+  is the strongest argument for the tool over the hand read.
+
+The three unanswered config cases are importers the scan did not attribute to
+the exports map, and they are the next thing to look at rather than a number to
+hide.

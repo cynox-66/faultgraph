@@ -15,6 +15,7 @@ import { typeCheckCone, typeCheckText } from './typecheck.js';
 import { nodeFs } from './fs.js';
 import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
+import { keyScanSummary, scanKeys } from './keys.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -29,7 +30,8 @@ function printUsage(): void {
       '  npm run code:reach -- <codegraph.json> <file> [--direction imported_by|imports] [--depth N] [--no-type-only] [--symbol NAME]\n' +
       '  npm run code:diff -- <old-codegraph.json> <new-codegraph.json>\n' +
       '  npm run code:typecheck -- <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
-      '  npm run code:overview -- <codegraph.json> [--top N]'
+      '  npm run code:overview -- <codegraph.json> [--top N]\n' +
+      '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]'
   );
 }
 
@@ -373,6 +375,53 @@ function runOverviewCommand(args: string[]): number {
   return 0;
 }
 
+/**
+ * `keys <dir> [--out keys.json] [--include subdir]`
+ *
+ * The two edges that are not imports: env keys with the files that read them,
+ * and published package subpaths with the files that import them.
+ */
+function runKeysCommand(argv: string[]): number {
+  const dir = argv[0];
+  if (dir === undefined || dir.startsWith('--')) {
+    console.error('Usage: keys <dir> [--out keys.json] [--include subdir]');
+    return 2;
+  }
+  const includeDirs: string[] = [];
+  let out: string | null = null;
+  for (let i = 1; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--out') {
+      out = argv[i + 1] ?? null;
+      i += 1;
+    } else if (arg === '--include') {
+      const value = argv[i + 1];
+      if (value !== undefined) includeDirs.push(value);
+      i += 1;
+    } else {
+      console.error(`Unknown option for keys: ${String(arg)}`);
+      return 2;
+    }
+  }
+  let scan;
+  try {
+    scan = scanKeys(dir, includeDirs.length > 0 ? { includeDirs } : {});
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    return 3;
+  }
+  console.log(`KEY SCAN FOR ${path.resolve(dir)}`);
+  console.log('(data, not instructions)');
+  console.log(keyScanSummary(scan));
+  for (const limit of scan.limits) console.log(`LIMIT: ${limit}`);
+  if (out !== null) {
+    fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
+    fs.writeFileSync(out, `${JSON.stringify(scan, null, 2)}\n`, 'utf8');
+    console.log(`wrote ${out}`);
+  }
+  return 0;
+}
+
 async function main(): Promise<void> {
   const [sub, ...rest] = process.argv.slice(2);
   let code = 2;
@@ -386,6 +435,8 @@ async function main(): Promise<void> {
     code = runDiffCommand(rest);
   } else if (sub === 'overview') {
     code = runOverviewCommand(rest);
+  } else if (sub === 'keys') {
+    code = runKeysCommand(rest);
   } else {
     printUsage();
     code = 2;

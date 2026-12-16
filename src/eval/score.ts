@@ -90,6 +90,8 @@ export function inScope(keyCase: AnswerKeyCase, file: string): boolean {
   const normalised = file.replace(/\\/g, '/').replace(/^\.\//, '');
   return keyCase.scope.include.some((prefix) => {
     const clean = prefix.replace(/\\/g, '/').replace(/\/$/, '');
+    // "." is the whole repository.
+    if (clean === '.' || clean === '') return true;
     return normalised === clean || normalised.startsWith(`${clean}/`);
   });
 }
