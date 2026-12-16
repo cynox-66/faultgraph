@@ -1,0 +1,143 @@
+{
+  "schema": "answer-key/1",
+  "written_at": "2026-12-16",
+  "reading": [
+    "inbox-zero is here for the schema edge and nothing else: its Prisma schema has a single generator that runs in-process, so the client can be generated without installing the application, which is what makes a compiler-backed oracle affordable.",
+    "Both cases rename a field on EmailAccount that carries no @map, so the rename is a column rename as well; the premise field on each case records that check.",
+    "The blast radius is the compiler's, not a hand read: every file that writes the field name is compiled against the generated client before and after the rename."
+  ],
+  "repos": [
+    {
+      "id": "inbox-zero",
+      "url": "https://github.com/elie222/inbox-zero",
+      "commit": "a865dc936e95f3f734af5211c5e77a4c243cc8fd",
+      "language": "TypeScript (Next.js + Prisma monorepo)",
+      "why": "Added for the schema edge alone: 106 models across 335 migrations, and one prisma-client generator that generates without an application install. documenso stays for the edges it already serves, but its schema cannot be generated here because three of its four generators are spawned through a shell."
+    }
+  ],
+  "cases": [
+    {
+      "id": "inbox-zero-schema-01",
+      "repo": "inbox-zero",
+      "edge_type": "schema",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "The oracle sees files under apps/ and packages/ that name the field. A field read through a broad include and then destructured elsewhere is the way this can undercount, which is why the candidate set is every file that writes the field name rather than a shorter list."
+      },
+      "premise": [
+        {
+          "check": "EmailAccount.signature carries no @map, so renaming the field renames the column",
+          "result": "the field line reads `signature                      String? // User's email signature from provider or manually set` and has no @map directive"
+        }
+      ],
+      "change": {
+        "kind": "field_renamed",
+        "summary": "EmailAccount.signature is renamed in schema.prisma and its migration",
+        "detail": "rename field signature on model EmailAccount in apps/web/prisma/schema.prisma, plus the migration"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "prisma-field-consumers",
+        "command": "node eval/oracles/prisma-field-consumers.mjs --repo-root <checkout> --schema apps/web/prisma/schema.prisma --model EmailAccount --field signature --prisma <path>/prisma --tsconfig apps/web/tsconfig.json --include apps --include packages --out eval/logs/inbox-zero-schema-signature.json",
+        "log": "eval/logs/inbox-zero-schema-signature.json",
+        "recorded_at": "2026-12-16",
+        "note": "The repository generates its own client twice, once from the schema as it is and once with the field renamed, and the files that name the field are compiled against each; only the diagnostics the rename caused count."
+      },
+      "expected": [
+        {
+          "file": "apps/web/utils/actions/signature.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/email/compose-signature.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/email/reply-body.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/email/signature-suggestions.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/reply-tracker/draft-tracking.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/reply-tracker/generate-draft.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        }
+      ],
+      "scope_note": "The client was generated twice with the field line reads `signature                      String? // User's email signature from provider or manually set` and has no @map directive, and the 17 files that name .signature were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 7 file(s) break and are the expected set."
+    },
+    {
+      "id": "inbox-zero-schema-02",
+      "repo": "inbox-zero",
+      "edge_type": "schema",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "The oracle sees files under apps/ and packages/ that name the field. A field read through a broad include and then destructured elsewhere is the way this can undercount, which is why the candidate set is every file that writes the field name rather than a shorter list."
+      },
+      "premise": [
+        {
+          "check": "EmailAccount.writingStyle carries no @map, so renaming the field renames the column",
+          "result": "the field line reads `writingStyle                   String?` and has no @map directive"
+        }
+      ],
+      "change": {
+        "kind": "field_renamed",
+        "summary": "EmailAccount.writingStyle is renamed in schema.prisma and its migration",
+        "detail": "rename field writingStyle on model EmailAccount in apps/web/prisma/schema.prisma, plus the migration"
+      },
+      "oracle": {
+        "kind": "oracle",
+        "name": "prisma-field-consumers",
+        "command": "node eval/oracles/prisma-field-consumers.mjs --repo-root <checkout> --schema apps/web/prisma/schema.prisma --model EmailAccount --field writingStyle --prisma <path>/prisma --tsconfig apps/web/tsconfig.json --include apps --include packages --out eval/logs/inbox-zero-schema-writing-style.json",
+        "log": "eval/logs/inbox-zero-schema-writing-style.json",
+        "recorded_at": "2026-12-16",
+        "note": "The repository generates its own client twice, once from the schema as it is and once with the field renamed, and the files that name the field are compiled against each; only the diagnostics the rename caused count."
+      },
+      "expected": [
+        {
+          "file": "apps/web/utils/actions/assess.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/ai/reply/reply-memory.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/user/get.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        }
+      ],
+      "scope_note": "The client was generated twice with the field line reads `writingStyle                   String?` and has no @map directive, and the 7 files that name .writingStyle were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 4 file(s) break and are the expected set."
+    }
+  ]
+}

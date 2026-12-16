@@ -1,0 +1,68 @@
+{
+  "oracle": "prisma-field-consumers",
+  "repo_root": "/tmp/cand/elie222_inbox-zero",
+  "schema": "apps/web/prisma/schema.prisma",
+  "model": "EmailAccount",
+  "field": "writingStyle",
+  "change": "rename EmailAccount.writingStyle in apps/web/prisma/schema.prisma and regenerate the client",
+  "premise": [
+    {
+      "check": "EmailAccount.writingStyle carries no @map, so renaming the field renames the column",
+      "result": "the field line reads `writingStyle                   String?` and has no @map directive"
+    }
+  ],
+  "typescript": "5.9.3",
+  "tsconfig": "apps/web/tsconfig.json",
+  "ran_at": "2026-12-16T07:23:03.037Z",
+  "scanned_files": 4282,
+  "candidates": 7,
+  "baseline_diagnostics": 958,
+  "totals": {
+    "candidates": 7,
+    "will_break": 4,
+    "not_affected": 3,
+    "unresolved": 0
+  },
+  "will_break": [
+    {
+      "file": "apps/web/utils/actions/assess.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'writingStyle' does not exist on type '{ userId: string; email: string; id: string; createdAt: Date; updatedAt: Date; name: string | null; image: string | null; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'.",
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/ai/reply/reply-memory.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'writingStyle' does not exist on type '{ userId: string; email: string; id: string; createdAt: Date; updatedAt: Date; name: string | null; image: string | null; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/user/get.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'writingStyle' does not exist on type '{ userId: string; email: string; id: string; createdAt: Date; updatedAt: Date; name: string | null; image: string | null; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'."
+      ]
+    }
+  ],
+  "not_affected": [
+    {
+      "file": "apps/web/__tests__/eval/draft-reply-voice.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/automation/automation-tabs-test-helpers.ts"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx"
+    }
+  ],
+  "unresolved": []
+}

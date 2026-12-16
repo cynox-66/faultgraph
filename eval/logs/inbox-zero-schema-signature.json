@@ -1,0 +1,109 @@
+{
+  "oracle": "prisma-field-consumers",
+  "repo_root": "/tmp/cand/elie222_inbox-zero",
+  "schema": "apps/web/prisma/schema.prisma",
+  "model": "EmailAccount",
+  "field": "signature",
+  "change": "rename EmailAccount.signature in apps/web/prisma/schema.prisma and regenerate the client",
+  "premise": [
+    {
+      "check": "EmailAccount.signature carries no @map, so renaming the field renames the column",
+      "result": "the field line reads `signature                      String? // User's email signature from provider or manually set` and has no @map directive"
+    }
+  ],
+  "typescript": "5.9.3",
+  "tsconfig": "apps/web/tsconfig.json",
+  "ran_at": "2026-12-16T07:22:31.088Z",
+  "scanned_files": 4282,
+  "candidates": 17,
+  "baseline_diagnostics": 1214,
+  "totals": {
+    "candidates": 17,
+    "will_break": 7,
+    "not_affected": 10,
+    "unresolved": 0
+  },
+  "will_break": [
+    {
+      "file": "apps/web/utils/actions/signature.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/email/compose-signature.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/email/reply-body.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/email/signature-suggestions.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'.",
+        "Property 'signature' does not exist on type '{ id: string; name: string | null; createdAt: Date; updatedAt: Date; email: string; userId: string; accountId: string; image: string | null; sortOrder: number | null; about: string | null; ... 54 more ...; learnedWritingStyle: string | null; }'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/draft-tracking.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/generate-draft.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    }
+  ],
+  "not_affected": [
+    {
+      "file": "apps/web/__tests__/playwright/emulated/automation/automation-tabs-test-helpers.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/mail/send-as.spec.ts"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/PersonalSignatureSetting.tsx"
+    },
+    {
+      "file": "apps/web/app/(app)/[emailAccountId]/compose/initial-compose-content.ts"
+    },
+    {
+      "file": "apps/web/app/api/outlook/linking/callback/route.test.ts"
+    },
+    {
+      "file": "apps/web/ee/billing/apple/index.test.ts"
+    },
+    {
+      "file": "apps/web/utils/actions/report.ts"
+    },
+    {
+      "file": "apps/web/utils/email/google.ts"
+    },
+    {
+      "file": "apps/web/utils/gmail/signature-settings.ts"
+    },
+    {
+      "file": "apps/web/utils/outlook/oauth.test.ts"
+    }
+  ],
+  "unresolved": []
+}

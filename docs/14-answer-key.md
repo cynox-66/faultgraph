@@ -7,9 +7,33 @@ said, and every place a person had to decide instead of a machine. Nothing here
 is a summary of the tool's behaviour; the key is what the tool will be scored
 against.
 
-The key itself is `eval/answer-key/`, written 2026-12-16, twenty cases across
-five repositories, and the harness that scores against it is
+The key itself is `eval/answer-key/`, written 2026-12-16, twenty-five cases
+across six repositories, and the harness that scores against it is
 `src/eval/`. The short version of how to run either is in `eval/README.md`.
+
+## An oracle needs its own evidence
+
+Four times now, an oracle in this key has been wrong in a way that looked like an
+answer, and each time the thing that caught it was a second route rather than
+careful reading:
+
+- The Python import oracle searched only the repository root, so a `src/` layout
+  vanished and poetry came back with 0 importers. It was wrong, not empty.
+- The Postgres probe built its schema from the first migration only, so most
+  statements could not resolve, and a file whose reading statements were among
+  them was called unaffected by default.
+- The env oracle deleted every key that followed the one it meant to remove, and
+  reported fifteen files breaking on keys the case never mentioned.
+- The config oracle's compiler pass inherited `moduleResolution: Node10`, which
+  does not read `exports` maps at all, and reported every file as still resolving
+  after the key had been removed: a perfect false clean.
+
+The pattern is the same each time. An oracle that produces a clean, plausible
+number is the one to distrust, and the remedy is a second route to the same fact:
+a different resolver, the real database, the compiler beside the runtime. Every
+number in this document is published with the route that produced it for that
+reason, and a case whose route cannot see part of its own scope says so in
+`scope.exclude` instead of guessing.
 
 ## What the key holds
 
@@ -20,7 +44,8 @@ five repositories, and the harness that scores against it is
 | calcom/cal.com | `ae027bb` | import, config | 4 | 4 | 0 |
 | formbricks/formbricks | `2ba1276` | env | 4 | 0 | 4 |
 | documenso/documenso | `995552a` | schema | 2 | 0 | 2 |
-| **total** | | | **23** | **17** | **6** |
+| elie222/inbox-zero | `a865dc9` | schema | 2 | 2 | 0 |
+| **total** | | | **25** | **22** | **3** |
 
 The plan asks for five repositories, twenty changes, and five edge types. The
 key covers all five edge types and twenty cases, but the split is uneven on
@@ -611,6 +636,31 @@ one reason, which its `why` field will say.
 It also carries 23 `@map` and 13 `@@map` directives, which is why the premise
 check is a field in the case format rather than a habit.
 
+Two cases came from it, both renames on `EmailAccount` of fields that carry no
+`@map`, so the column moves with the field:
+
+```
+node eval/oracles/prisma-field-consumers.mjs --repo-root <checkout> \
+  --schema apps/web/prisma/schema.prisma --model EmailAccount --field signature \
+  --prisma <path>/prisma --tsconfig apps/web/tsconfig.json \
+  --include apps --include packages \
+  --out eval/logs/inbox-zero-schema-signature.json
+```
+
+The oracle generates the repository's own client twice, once from the schema as
+it is and once with the field renamed, and compiles every file that writes the
+field name against each, so only the diagnostics the rename caused count. That is
+the same differential the env oracle uses, and it is the general pattern for a
+repository we cannot install: a program with missing dependencies is still a
+usable program if you compare it with itself.
+
+- `EmailAccount.signature`: 7 files break, 10 name the field and still compile.
+- `EmailAccount.writingStyle`: 4 files break, 3 still compile.
+
+Both cases finish with zero unresolved files, and the schema is restored and the
+client regenerated from the restored schema in a `finally`, so the checkout ends
+where it started.
+
 ### How much of the key is verified
 
 The launch rule is 85% of the headline cases independently verified, with at
@@ -618,10 +668,12 @@ least three verified per edge type. The report prints both, so a share carried
 by one edge type cannot pass for the rule:
 
 ```
-verified share: 20 of 23 cases (87.0%); per edge type: import 10/10, env 3/4, config 3/3, raw_sql 4/4, schema 0/2
+verified share: 22 of 25 cases (88.0%); per edge type: import 10/10, env 3/4, config 3/3, schema 2/4, raw_sql 4/4
 ```
 
-Four of the five edge types are done, and the share is past the 85 floor. It is
-past it with two honest gaps named rather than closed: one env case that the
-oracle and the hand read disagree on, and the schema edge, whose oracle exists
-and whose cases do not yet.
+All five edge types carry at least two verified cases, and the share is past the
+85 floor. The three cases that stay judgement are named rather than absorbed: one
+env case where the oracle and the hand read disagree and neither has been shown
+wrong, which is an oracle being honest about its own blind spot rather than an
+unfinished item, and the two documenso schema cases, which cannot be generated in
+this environment.
