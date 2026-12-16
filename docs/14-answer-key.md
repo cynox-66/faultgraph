@@ -353,3 +353,32 @@ The first version of that oracle searched only the repository root, which loses
 a `src/` layout, and poetry came back with 0 importers and 2053 unresolved
 imports. It was wrong, not empty; with the search path matched to what Python
 actually uses it found 19.
+
+## Stage three, first slice: the raw SQL edge
+
+`src/code/sql.ts` reads the edge a column change travels: statements in `.sql`
+files and SQL string literals in application code, with the tables each
+statement names and the columns it references, qualified or bare.
+`npm run code:sql -- <dir> --table t --column c` prints the readers, the
+statements it could not attribute, and its own limits.
+
+Measured on the four immich raw SQL cases, same harness,
+`eval/results/2026-12-16-stage3-sql-edges.*`:
+
+| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| raw SQL | 4 | 18 | 100.0% | 36.0% | 0.0% | 12.3% | 0 |
+
+Recall went from 0% to 100% and precision came in at 36%, which is the honest
+shape of a first pass: every file that really reads the column is found, and 32
+files are named that do not. The over-claim is the attribution rule, not the
+parse: a statement that mentions the table and a column of the same name as the
+changed one is counted as a reader, and in a query that joins `asset` to
+`asset_exif` or `album`, `"deletedAt"` can belong to the other table. Narrowing
+that to a real join resolution is the next step, and until it is done the
+precision number says so.
+
+Import recall fell from 100.0% to 83.5% in the same run, and that is not a
+regression in the tool: the key grew three Python cases in this branch, the tool
+does not read Python, and 29 files are now unanswered. Reported here rather than
+left for a reader to notice.
