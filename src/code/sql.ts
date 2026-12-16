@@ -29,6 +29,8 @@ export interface SqlStatement {
   tables: string[];
   /** Column references found as "table"."column" or "alias"."column". */
   qualified: { qualifier: string; column: string }[];
+  /** Alias or table name -> the table it binds, lower-cased. */
+  bindings: Record<string, string>;
   /** Bare quoted column names, with the qualifier when there was one. */
   columns: string[];
 }
@@ -148,12 +150,16 @@ function analyse(file: string, line: number, text: string): SqlStatement {
     qualified.push({ qualifier: qualifier.toLowerCase(), column });
     columns.add(column);
   }
+  const bindings: Record<string, string> = {};
+  for (const table of tables) bindings[table] = table;
+  for (const [alias, table] of aliases) bindings[alias] = table;
   return {
     file,
     line,
     text,
     tables: [...tables].sort(),
     qualified,
+    bindings,
     columns: [...columns].sort(),
   };
 }
@@ -213,10 +219,17 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string): C
   const ambiguous: { file: string; line: number }[] = [];
   let silent = 0;
   for (const st of scan.statements) {
-    const mentionsTable = st.tables.includes(wanted) || st.qualified.some((q) => q.qualifier === wanted);
-    const mentionsColumn =
-      st.qualified.some((q) => q.column === column) || new RegExp(`"${column}"|\\b${column}\\b`).test(st.text);
-    if (mentionsTable && mentionsColumn) {
+    // A qualified reference is only a read of this table when the qualifier
+    // resolves to it: `e."deletedAt"` is a read of asset_exif when e is an alias
+    // for asset_exif, whatever else the statement mentions.
+    const qualifiedHit = st.qualified.some((q) => q.column === column && st.bindings[q.qualifier] === wanted);
+    // An unqualified column belongs to the only table in scope, and to no
+    // particular table when the statement joins several.
+    const bareMention = new RegExp(`(^|[^.\\w])"?${column}"?(?![.\\w])`).test(st.text);
+    const singleTable = st.tables.length === 1 && st.tables[0] === wanted;
+    const mentionsColumn = qualifiedHit || (bareMention && singleTable);
+    const mentionsTable = st.tables.includes(wanted);
+    if (mentionsColumn) {
       const existing = byFile.get(st.file);
       if (existing) existing.statements += 1;
       else byFile.set(st.file, { statements: 1, first_line: st.line });

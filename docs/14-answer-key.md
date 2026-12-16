@@ -382,3 +382,19 @@ Import recall fell from 100.0% to 83.5% in the same run, and that is not a
 regression in the tool: the key grew three Python cases in this branch, the tool
 does not read Python, and 29 files are now unanswered. Reported here rather than
 left for a reader to notice.
+
+## Resolving the qualifier, and what is left
+
+The first SQL pass counted a statement as reading a column when it named the
+table and a column of that name anywhere in the text. Precision was 36.0%.
+
+The second pass resolves the qualifier: `e."deletedAt"` is a read of
+`asset_exif` when `e` is bound to `asset_exif`, whatever else the statement
+mentions, and an unqualified column is attributed only when exactly one table is
+in scope. Precision on the same four cases: 36.0% -> 41.9%, recall unchanged at
+100.0%.
+
+What is left is the part hand-rolled matching cannot do honestly: a CTE or
+subquery that re-aliases a table, a `USING` join, a column inherited through a
+view. Every one of those needs a real parse, which means a dependency, which is
+a decision rather than an implementation detail.

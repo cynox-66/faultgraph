@@ -1505,11 +1505,6 @@
           "reason": "carries a statement reading asset.deletedAt"
         },
         {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.deletedAt"
-        },
-        {
           "file": "server/src/queries/search.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.deletedAt"
@@ -1543,106 +1538,6 @@
           "file": "server/src/queries/view.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.deletedAt"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/album.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/api.key.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/cluster.group.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/cluster.group.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/library.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/library.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/library.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/memory.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/memory.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/notification.repository.sql",
-          "verdict": "check_these",
-          "reason": "names deletedAt without the table in the same statement"
         }
       ]
     },
@@ -1680,11 +1575,6 @@
           "reason": "carries a statement reading asset.ownerId"
         },
         {
-          "file": "server/src/queries/map.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.ownerId"
-        },
-        {
           "file": "server/src/queries/memory.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.ownerId"
@@ -1696,11 +1586,6 @@
         },
         {
           "file": "server/src/queries/search.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.ownerId"
-        },
-        {
-          "file": "server/src/queries/stack.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.ownerId"
         },
@@ -1728,106 +1613,6 @@
           "file": "server/src/queries/view.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.ownerId"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/access.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/asset.upload.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/asset.upload.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/memory.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/memory.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names ownerId without the table in the same statement"
         }
       ]
     },
@@ -1855,17 +1640,7 @@
           "reason": "carries a statement reading asset.type"
         },
         {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.type"
-        },
-        {
           "file": "server/src/queries/library.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.type"
-        },
-        {
-          "file": "server/src/queries/memory.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.type"
         },
@@ -1876,11 +1651,6 @@
         },
         {
           "file": "server/src/queries/search.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.type"
-        },
-        {
-          "file": "server/src/queries/shared.link.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.type"
         },
@@ -1893,91 +1663,6 @@
           "file": "server/src/queries/user.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.type"
-        },
-        {
-          "file": "server/src/queries/asset.job.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/auth.challenge.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/integrity.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/notification.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/notification.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/shared.link.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/shared.link.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/shared.link.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.checkpoint.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.checkpoint.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.checkpoint.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.repository.sql",
-          "verdict": "check_these",
-          "reason": "names type without the table in the same statement"
         }
       ]
     },
@@ -1990,11 +1675,6 @@
           "reason": "carries a statement reading asset.isFavorite"
         },
         {
-          "file": "server/src/queries/asset.upload.repository.sql",
-          "verdict": "will_break",
-          "reason": "carries a statement reading asset.isFavorite"
-        },
-        {
           "file": "server/src/queries/search.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.isFavorite"
@@ -2003,21 +1683,6 @@
           "file": "server/src/queries/sync.repository.sql",
           "verdict": "will_break",
           "reason": "carries a statement reading asset.isFavorite"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names isFavorite without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/person.repository.sql",
-          "verdict": "check_these",
-          "reason": "names isFavorite without the table in the same statement"
-        },
-        {
-          "file": "server/src/queries/sync.repository.sql",
-          "verdict": "check_these",
-          "reason": "names isFavorite without the table in the same statement"
         }
       ]
     }
