@@ -17,7 +17,7 @@ import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
 import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
 import type { KeyChangeKind } from './keys.js';
-import { readersOfColumn, scanSql } from './sql.js';
+import { readColumnMap, readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import { pyImporters, pyModuleOf, scanPython } from './python.js';
 import type { CodeGraph } from './types.js';
@@ -519,12 +519,13 @@ function runPrismaCommand(argv: string[]): number {
 async function runSqlCommand(argv: string[]): Promise<number> {
   const dir = argv[0];
   if (dir === undefined || dir.startsWith('--')) {
-    console.error('Usage: sql <dir> [--table t --column c] [--out sql.json]');
+    console.error('Usage: sql <dir> [--table t --column c [--migrations dir]] [--out sql.json]');
     return 2;
   }
   let table: string | null = null;
   let column: string | null = null;
   let out: string | null = null;
+  let migrations: string | null = null;
   for (let i = 1; i < argv.length; i += 1) {
     const arg = argv[i];
     const value = argv[i + 1];
@@ -533,6 +534,9 @@ async function runSqlCommand(argv: string[]): Promise<number> {
       i += 1;
     } else if (arg === '--column' && value !== undefined) {
       column = value;
+      i += 1;
+    } else if (arg === '--migrations' && value !== undefined) {
+      migrations = value;
       i += 1;
     } else if (arg === '--out' && value !== undefined) {
       out = value;
@@ -558,7 +562,14 @@ async function runSqlCommand(argv: string[]): Promise<number> {
   for (const limit of scan.limits) console.log(`LIMIT: ${limit}`);
   let readers = null;
   if (table !== null && column !== null) {
-    readers = readersOfColumn(scan, table, column);
+    // The migrations say which tables declare which columns, which is what a
+    // bare column reference needs to be attributed the way the database does.
+    const columnMap = migrations === null ? undefined : readColumnMap(path.resolve(dir, migrations));
+    if (columnMap !== undefined) {
+      console.log(`COLUMN MAP: ${columnMap.tables} table(s) from ${columnMap.files} migration file(s)`);
+      for (const limit of columnMap.limits) console.log(`LIMIT: ${limit}`);
+    }
+    readers = readersOfColumn(scan, table, column, columnMap);
     console.log(`READERS OF ${table}.${column}: ${readers.files.length} file(s)`);
     for (const f of readers.files) console.log(`  ${f.file} (${f.statements} statement(s), first at line ${f.first_line})`);
     if (readers.ambiguous.length > 0) {

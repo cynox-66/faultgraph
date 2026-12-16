@@ -40,6 +40,12 @@ function parseArgs(argv) {
       case '--prefix':
         args.prefix = take();
         break;
+      case '--migrations':
+        // The migrations directory, relative to the repo root. Without it a
+        // bare column reference over a multi-table FROM list cannot be
+        // attributed, and the answer abstains.
+        args.migrations = take();
+        break;
       case '--out':
         args.out = take();
         break;
@@ -59,7 +65,9 @@ const args = parseArgs(process.argv.slice(2));
 const answers = { schema: 'candidate-answers/1', cases: [] };
 
 for (const c of args.cases) {
-  const res = spawnSync(process.execPath, [args.cli, 'sql', args.repoRoot, '--table', c.table, '--column', c.column], {
+  const argv = [args.cli, 'sql', args.repoRoot, '--table', c.table, '--column', c.column];
+  if (args.migrations) argv.push('--migrations', args.migrations);
+  const res = spawnSync(process.execPath, argv, {
     encoding: 'utf8',
   });
   const out = `${res.stdout ?? ''}${res.stderr ?? ''}`;
