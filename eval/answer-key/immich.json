@@ -688,7 +688,17 @@
         "include": [
           "server/src/queries"
         ],
-        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here.",
+        "exclude": [
+          {
+            "file": "server/src/queries/database.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  syntax error at or near \"SHOW\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/person.repository.sql",
+            "reason": "Postgres could not resolve 12 of its statements before the change (ERROR:  relation \"person_user\" does not exist), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "column_renamed",
@@ -706,44 +716,90 @@
         {
           "file": "server/src/queries/access.repository.sql",
           "verdict": "will_break",
-          "reason": "4 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+          "reason": "5 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/activity.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/album.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/asset.job.repository.sql",
           "verdict": "will_break",
-          "reason": "4 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+          "reason": "8 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/asset.repository.sql",
           "verdict": "will_break",
-          "reason": "4 of its statements stop resolving: ERROR:  column \"deletedAt\" does not exist"
+          "reason": "9 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/duplicate.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column \"deletedAt\" does not exist"
+          "reason": "3 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/integrity.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/library.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  syntax error at or near \"select\""
         },
         {
           "file": "server/src/queries/map.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/memory.repository.sql",
+          "verdict": "will_break",
+          "reason": "8 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/search.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+          "reason": "33 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/shared.link.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/stack.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "6 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
         },
         {
           "file": "server/src/queries/trash.repository.sql",
           "verdict": "will_break",
           "reason": "2 of its statements stop resolving: ERROR:  column \"deletedAt\" of relation \"asset\" does not exist"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.deletedAt does not exist"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"deletedAt\" does not exist"
         }
-      ]
+      ],
+      "scope_note": "Postgres resolved every statement in 20 of the 40 query files against a schema rebuilt from all 116 migrations (863 statements applied, 119 failed: the extensions and the vector type this server does not ship). 2 file(s) could not be resolved whole and are listed under scope.exclude, scored neither way. 17 file(s) break and are the expected set."
     },
     {
       "id": "immich-sql-02",
@@ -753,7 +809,17 @@
         "include": [
           "server/src/queries"
         ],
-        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here.",
+        "exclude": [
+          {
+            "file": "server/src/queries/database.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  syntax error at or near \"SHOW\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/integrity.repository.sql",
+            "reason": "Postgres could not resolve 5 of its statements before the change (ERROR:  syntax error at or near \"$2\"), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "column_renamed",
@@ -771,7 +837,7 @@
         {
           "file": "server/src/queries/access.repository.sql",
           "verdict": "will_break",
-          "reason": "2 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+          "reason": "5 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
         },
         {
           "file": "server/src/queries/album.repository.sql",
@@ -779,31 +845,72 @@
           "reason": "1 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
         },
         {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "8 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
           "file": "server/src/queries/asset.repository.sql",
           "verdict": "will_break",
-          "reason": "5 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+          "reason": "10 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
         },
         {
           "file": "server/src/queries/duplicate.repository.sql",
           "verdict": "will_break",
-          "reason": "3 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+          "reason": "5 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/map.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        },
+        {
+          "file": "server/src/queries/memory.repository.sql",
+          "verdict": "will_break",
+          "reason": "6 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/person.repository.sql",
+          "verdict": "will_break",
+          "reason": "3 of its statements stop resolving: ERROR:  syntax error at or near \"begin\""
         },
         {
           "file": "server/src/queries/search.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+          "reason": "36 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
         },
         {
           "file": "server/src/queries/sync.repository.sql",
           "verdict": "will_break",
-          "reason": "3 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+          "reason": "19 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
         },
         {
           "file": "server/src/queries/trash.repository.sql",
           "verdict": "will_break",
           "reason": "2 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/video.stream.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.ownerId does not exist"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"ownerId\" does not exist"
         }
-      ]
+      ],
+      "scope_note": "Postgres resolved every statement in 22 of the 40 query files against a schema rebuilt from all 116 migrations (863 statements applied, 119 failed: the extensions and the vector type this server does not ship). 2 file(s) could not be resolved whole and are listed under scope.exclude, scored neither way. 15 file(s) break and are the expected set."
     },
     {
       "id": "immich-sql-03",
@@ -813,7 +920,25 @@
         "include": [
           "server/src/queries"
         ],
-        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here.",
+        "exclude": [
+          {
+            "file": "server/src/queries/access.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  relation \"person_user\" does not exist), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/database.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  syntax error at or near \"SHOW\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/duplicate.repository.sql",
+            "reason": "Postgres could not resolve 2 of its statements before the change (ERROR:  syntax error at or near \"begin\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/integrity.repository.sql",
+            "reason": "Postgres could not resolve 5 of its statements before the change (ERROR:  syntax error at or near \"$2\"), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "column_renamed",
@@ -831,14 +956,45 @@
         {
           "file": "server/src/queries/asset.job.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.type does not exist"
+          "reason": "6 of its statements stop resolving: ERROR:  column asset.type does not exist"
         },
         {
           "file": "server/src/queries/asset.repository.sql",
           "verdict": "will_break",
+          "reason": "5 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column \"type\" of relation \"asset\" does not exist"
+        },
+        {
+          "file": "server/src/queries/library.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  syntax error at or near \"select\""
+        },
+        {
+          "file": "server/src/queries/person.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "27 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "6 of its statements stop resolving: ERROR:  column asset.type does not exist"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
           "reason": "1 of its statements stop resolving: ERROR:  column asset.type does not exist"
         }
-      ]
+      ],
+      "scope_note": "Postgres resolved every statement in 27 of the 40 query files against a schema rebuilt from all 116 migrations (863 statements applied, 119 failed: the extensions and the vector type this server does not ship). 4 file(s) could not be resolved whole and are listed under scope.exclude, scored neither way. 8 file(s) break and are the expected set."
     },
     {
       "id": "immich-sql-04",
@@ -848,7 +1004,33 @@
         "include": [
           "server/src/queries"
         ],
-        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here."
+        "note": "Only the 40 .sql query files are in scope. A Kysely query written in TypeScript is a separate edge this oracle cannot see, so it is not claimed here.",
+        "exclude": [
+          {
+            "file": "server/src/queries/access.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  relation \"person_user\" does not exist), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/asset.job.repository.sql",
+            "reason": "Postgres could not resolve 4 of its statements before the change (ERROR:  relation \"smart_search\" does not exist), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/database.repository.sql",
+            "reason": "Postgres could not resolve 1 of its statements before the change (ERROR:  syntax error at or near \"SHOW\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/duplicate.repository.sql",
+            "reason": "Postgres could not resolve 2 of its statements before the change (ERROR:  syntax error at or near \"begin\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/integrity.repository.sql",
+            "reason": "Postgres could not resolve 5 of its statements before the change (ERROR:  syntax error at or near \"$2\"), so it is not called unaffected"
+          },
+          {
+            "file": "server/src/queries/person.repository.sql",
+            "reason": "Postgres could not resolve 12 of its statements before the change (ERROR:  relation \"person_user\" does not exist), so it is not called unaffected"
+          }
+        ]
       },
       "change": {
         "kind": "column_renamed",
@@ -864,11 +1046,27 @@
       },
       "expected": [
         {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "2 of its statements stop resolving: ERROR:  column \"isFavorite\" does not exist"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "1 of its statements stop resolving: ERROR:  column \"isFavorite\" of relation \"asset\" does not exist"
+        },
+        {
           "file": "server/src/queries/search.repository.sql",
           "verdict": "will_break",
-          "reason": "1 of its statements stop resolving: ERROR:  column asset.isFavorite does not exist"
+          "reason": "29 of its statements stop resolving: ERROR:  column asset.isFavorite does not exist"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "4 of its statements stop resolving: ERROR:  column asset.isFavorite does not exist"
         }
-      ]
+      ],
+      "scope_note": "Postgres resolved every statement in 29 of the 40 query files against a schema rebuilt from all 116 migrations (863 statements applied, 119 failed: the extensions and the vector type this server does not ship). 6 file(s) could not be resolved whole and are listed under scope.exclude, scored neither way. 4 file(s) break and are the expected set."
     }
   ]
 }

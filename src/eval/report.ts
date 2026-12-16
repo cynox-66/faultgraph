@@ -14,7 +14,17 @@ function padStart(s: string, width: number): string {
   return s.length >= width ? s : ' '.repeat(width - s.length) + s;
 }
 
-const HEADERS = ['edge type', 'cases', 'breaks', 'recall', 'precision', 'false NA', 'abstain', 'unanswered'];
+const HEADERS = [
+  'edge type',
+  'cases',
+  'breaks',
+  'recall',
+  'precision',
+  'false NA',
+  'abstain',
+  'unanswered',
+  'excluded',
+];
 
 function rowFor(label: string, rows: EdgeTypeScore[]): string {
   // One line per edge type; a line is a row of the published table.
@@ -30,10 +40,28 @@ function rowFor(label: string, rows: EdgeTypeScore[]): string {
         padStart(pct(r.falseNotAffectedRate), 8),
         padStart(pct(r.abstention), 7),
         padStart(String(r.unanswered), 10),
+        padStart(String(r.outOfScope), 8),
       ].join(' ')
     )
     .join('\n')
     .replace(/^/, `${pad(label, 0)}`);
+}
+
+/**
+ * How much of the key a route that does not read faultgraph could settle.
+ *
+ * The launch rule is a share of the headline cases independently verified, with
+ * at least three per edge type, so the share and the per-edge count are printed
+ * together: a high share carried by one edge type is not the same claim.
+ */
+export function verifiedShare(report: ScoreReport): string {
+  const total = report.totals.verifiedCases + report.totals.judgementCases;
+  const share = total === 0 ? '-' : pct(report.totals.verifiedCases / total);
+  const perEdge = [...report.verified, ...report.judgement]
+    .filter((r) => r.verifiedCases + r.judgementCases > 0)
+    .map((r) => `${r.edgeType} ${r.verifiedCases}/${r.verifiedCases + r.judgementCases}`)
+    .join(', ');
+  return `verified share: ${report.totals.verifiedCases} of ${total} cases (${share}); per edge type: ${perEdge}`;
 }
 
 export function formatScoreTable(report: ScoreReport): string {
@@ -46,12 +74,15 @@ export function formatScoreTable(report: ScoreReport): string {
     padStart(HEADERS[5] ?? '', 8),
     padStart(HEADERS[6] ?? '', 7),
     padStart(HEADERS[7] ?? '', 10),
+    padStart(HEADERS[8] ?? '', 8),
   ].join(' ');
   const lines: string[] = [];
   lines.push(`key written ${report.keyWrittenAt}`);
   lines.push(
     `cases: ${report.totals.verifiedCases} verified, ${report.totals.judgementCases} judgement, ${report.totals.verifiedWillBreak} will_break files in the verified set`
   );
+  lines.push('');
+  lines.push(verifiedShare(report));
   lines.push('');
   lines.push('VERIFIED (oracle-backed cases only; this is the publishable number)');
   lines.push(header);
@@ -78,6 +109,7 @@ export function formatCaseLines(report: ScoreReport): string {
         `unanswered=${c.unanswered}`,
         `recall=${pct(c.recall)}`,
         `precision=${pct(c.precision)}`,
+        `excluded=${c.outOfScope}`,
       ].join(' ');
     })
     .join('\n');
@@ -88,20 +120,24 @@ export function formatMarkdown(report: ScoreReport): string {
     const active = rows.filter((r) => r.verifiedCases + r.judgementCases > 0);
     if (active.length === 0) return '_No cases._';
     const head =
-      '| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |\n' +
-      '| --- | --- | --- | --- | --- | --- | --- | --- |';
+      '| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered | excluded |\n' +
+      '| --- | --- | --- | --- | --- | --- | --- | --- | --- |';
     const body = active
       .map(
         (r) =>
           `| ${r.edgeType} | ${r[countField]} | ${r.keyWillBreak} | ${pct(r.recall)} | ${pct(r.precision)} | ${pct(
             r.falseNotAffectedRate
-          )} | ${pct(r.abstention)} | ${r.unanswered} |`
+          )} | ${pct(r.abstention)} | ${r.unanswered} | ${r.outOfScope} |`
       )
       .join('\n');
     return `${head}\n${body}`;
   };
   return [
     `Key written ${report.keyWrittenAt}. ${report.totals.verifiedCases} verified cases, ${report.totals.judgementCases} judgement cases.`,
+    '',
+    verifiedShare(report),
+    '',
+    '`excluded` counts answers about files the oracle could not resolve whole, scored neither way. It is the figure to watch: past a small fraction of the answers, an exclusion has stopped being a scoping decision.',
     '',
     '### Verified',
     '',

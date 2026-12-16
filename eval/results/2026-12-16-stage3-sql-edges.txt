@@ -4,7 +4,7 @@ cases: 14 verified, 9 judgement, 194 will_break files in the verified set
 VERIFIED (oracle-backed cases only; this is the publishable number)
 edge type  cases breaks  recall precision false NA abstain unanswered
 import        10    176   83.5%    100.0%     0.0%    0.0%         29
-raw_sql        4     18  100.0%     36.0%     0.0%   12.3%          0
+raw_sql        4     18  100.0%     41.9%     0.0%    0.0%          0
 
 JUDGEMENT (hand-written cases; reported beside the score, never in it)
 edge type  cases breaks  recall precision false NA abstain unanswered
@@ -26,10 +26,10 @@ judgement formbricks-env-04      env      key=4 tp=4 fp=0 fna=0 unanswered=0 rec
 oracle    immich-import-01       import   key=54 tp=54 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
 oracle    immich-import-02       import   key=21 tp=21 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
 oracle    immich-import-03       import   key=43 tp=43 fp=0 fna=0 unanswered=0 recall=100.0% precision=100.0%
-oracle    immich-sql-01          raw_sql  key=8 tp=8 fp=10 fna=0 unanswered=0 recall=100.0% precision=44.4%
-oracle    immich-sql-02          raw_sql  key=7 tp=7 fp=9 fna=0 unanswered=0 recall=100.0% precision=43.8%
-oracle    immich-sql-03          raw_sql  key=2 tp=2 fp=10 fna=0 unanswered=0 recall=100.0% precision=16.7%
-oracle    immich-sql-04          raw_sql  key=1 tp=1 fp=3 fna=0 unanswered=0 recall=100.0% precision=25.0%
+oracle    immich-sql-01          raw_sql  key=8 tp=8 fp=9 fna=0 unanswered=0 recall=100.0% precision=47.1%
+oracle    immich-sql-02          raw_sql  key=7 tp=7 fp=7 fna=0 unanswered=0 recall=100.0% precision=50.0%
+oracle    immich-sql-03          raw_sql  key=2 tp=2 fp=7 fna=0 unanswered=0 recall=100.0% precision=22.2%
+oracle    immich-sql-04          raw_sql  key=1 tp=1 fp=2 fna=0 unanswered=0 recall=100.0% precision=33.3%
 oracle    flask-import-01        import   key=8 tp=0 fp=0 fna=0 unanswered=8 recall=0.0% precision=-
 oracle    fastapi-import-01      import   key=2 tp=0 fp=0 fna=0 unanswered=2 recall=0.0% precision=-
 oracle    poetry-import-01       import   key=19 tp=0 fp=0 fna=0 unanswered=19 recall=0.0% precision=-

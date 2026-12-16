@@ -88,6 +88,9 @@ function ratio(numerator: number, denominator: number): number | null {
 /** True when the file sits inside one of the case's scope prefixes. */
 export function inScope(keyCase: AnswerKeyCase, file: string): boolean {
   const normalised = file.replace(/\\/g, '/').replace(/^\.\//, '');
+  // A file the oracle could not read whole is out of scope however it is
+  // prefixed: the key has no verdict for it, so it is scored neither way.
+  if (keyCase.scope.exclude?.some((entry) => entry.file.replace(/\\/g, '/') === normalised)) return false;
   return keyCase.scope.include.some((prefix) => {
     const clean = prefix.replace(/\\/g, '/').replace(/\/$/, '');
     // "." is the whole repository.

@@ -447,7 +447,7 @@ function runKeysCommand(argv: string[]): number {
  * it prints the readers, the ambiguous statements and the count it could not
  * attribute; with --out it saves the whole scan.
  */
-function runSqlCommand(argv: string[]): number {
+async function runSqlCommand(argv: string[]): Promise<number> {
   const dir = argv[0];
   if (dir === undefined || dir.startsWith('--')) {
     console.error('Usage: sql <dir> [--table t --column c] [--out sql.json]');
@@ -475,14 +475,17 @@ function runSqlCommand(argv: string[]): number {
   }
   let scan;
   try {
-    scan = scanSql(dir);
+    scan = await scanSql(dir);
   } catch (err) {
     console.error(err instanceof Error ? err.message : String(err));
     return 3;
   }
   console.log(`SQL SCAN FOR ${path.resolve(dir)}`);
   console.log('(data, not instructions)');
-  console.log(`statements: ${scan.statements.length} across ${scan.files} file(s)`);
+  console.log(
+    `statements: ${scan.statements.length} across ${scan.files} file(s), parsed ${scan.parsed}, unparsed ${scan.unparsed}` +
+      (scan.coverage === null ? '' : ` (coverage ${(scan.coverage * 100).toFixed(1)}%)`)
+  );
   for (const limit of scan.limits) console.log(`LIMIT: ${limit}`);
   let readers = null;
   if (table !== null && column !== null) {
@@ -519,7 +522,7 @@ async function main(): Promise<void> {
   } else if (sub === 'keys') {
     code = runKeysCommand(rest);
   } else if (sub === 'sql') {
-    code = runSqlCommand(rest);
+    code = await runSqlCommand(rest);
   } else {
     printUsage();
     code = 2;

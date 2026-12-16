@@ -59,11 +59,16 @@ stops resolving after is a file that reads the changed column.
 
 Three honest limits, all in the output:
 
-- The schema is rebuilt from migration files, not from a running system. 264
-  statements applied, 24 failed to apply (the `halfvec` type and the extensions
-  this Postgres build does not ship), and the resulting schema carries the
-  repository's current table and column names because the rename migrations are
-  replayed too.
+- The schema is rebuilt from migration files, not from a running system: every
+  migration's `up` half, in order. For immich that is 116 migration files and
+  863 statements applied, 119 of which fail (the `halfvec` type and the
+  extensions this Postgres build does not ship). The resulting schema carries
+  the repository's current table and column names, including the columns later
+  migrations add.
+- A file is only called unaffected when every statement in it resolved before
+  the change. Where Postgres could not read a statement, the file is listed
+  under `scope.exclude` with the error and is scored neither way: the database
+  could not see that file, so it cannot say the file is safe.
 - A query file with no statement resolving before the change is **excluded**,
   not counted as affected. 12 of the 40 files are excluded for that reason. A
   partial schema therefore costs coverage and cannot invent a false answer.
@@ -382,3 +387,142 @@ Import recall fell from 100.0% to 83.5% in the same run, and that is not a
 regression in the tool: the key grew three Python cases in this branch, the tool
 does not read Python, and 29 files are now unanswered. Reported here rather than
 left for a reader to notice.
+
+## Resolving the qualifier, and what is left
+
+The first SQL pass counted a statement as reading a column when it named the
+table and a column of that name anywhere in the text. Precision was 36.0%.
+
+The second pass resolves the qualifier: `e."deletedAt"` is a read of
+`asset_exif` when `e` is bound to `asset_exif`, whatever else the statement
+mentions, and an unqualified column is attributed only when exactly one table is
+in scope. Precision on the same four cases: 36.0% -> 41.9%, recall unchanged at
+100.0%.
+
+What is left is the part hand-rolled matching cannot do honestly: a CTE or
+subquery that re-aliases a table, a `USING` join, a column inherited through a
+view. Every one of those needs a real parse, which means a dependency, which is
+a decision rather than an implementation detail.
+
+That row was published as provisional, at 41.9%, because a wrong-but-labelled
+number has been worth more than a suppressed one. It is no longer provisional:
+the parse tree below settled the attribution, and the oracle underneath the row
+turned out to be the weaker of the two. What follows is that correction, in the
+order it happened.
+
+### The parser decision, and why the first pick was wrong
+
+Measured against the real corpus (40 `.sql` files, 422 statements in immich):
+
+- `sql-parser-cst` 0.48.0 is **GPL-2.0-or-later**. It was my pick and it is
+  disqualified: a copyleft parser in an MIT product is a licensing problem, and
+  the repository's own licence gate would refuse it.
+- `pgsql-parser` 18.4.11 is **MIT**, 12.6 KB unpacked, and pulls the real
+  Postgres parser (libpg_query) as a WASM payload; the installed tree is 7.6 MB.
+  It parses **398 of 422 statements (94.3%)** of that corpus. Several of the 24
+  failures are the statement splitter, not the parser: a `--` comment inside a
+  statement breaks the split before the parser sees it.
+- `node-sql-parser` 5.4.0 is Apache-2.0 but 92 MB unpacked, which is its own
+  reason not to.
+
+So the faithful parse is affordable and the light one is not licenceable. The
+candidate changed from the one that had been picked, and a WASM payload in a
+bundle that has a size gate is a decision that belongs with the owner, so the
+measurement went back to the owner before the dependency was added. The owner
+chose `pgsql-parser`, on three conditions: load it lazily, fix the splitter
+properly rather than around it, and report the size gate instead of moving it.
+
+## Stage three, second slice: a parse tree, and a key that was blind
+
+`src/code/sql.ts` now reads attribution from libpg_query's tree instead of from
+text. Three things came out of it, in this order.
+
+**The splitter.** A generated file separates statements with a `-- Name` line,
+but the statements themselves contain `--` comments, and a `set`/`where`/
+`values` clause sits at column 0 exactly like a new statement would. The splitter
+now cuts a block only where the next non-comment line begins a statement, and a
+block that still will not parse is cut again at column-0 keyword lines, keeping
+the cut only when every piece parses. Parse coverage over immich's 40 `.sql`
+files: **94.3% (398 of 422) before, 98.5% (455 of 462) after**. The 7 statements
+that remain unparsed are SQL Postgres itself rejects: `update "asset" set where`
+with no assignment, and `"path" in $1`, which is not valid Postgres. They are
+reported as unparsed and their files are Check these, never Not affected.
+
+**What a tree sees that text cannot.** A column written by a statement is not a
+`ColumnRef`: `UPDATE t SET c = ...` and `INSERT INTO t (c, ...)` name it in a
+`ResTarget`, and a rename breaks them the same way a read does. Both are read
+from the tree now. A bare column in a statement that names several tables is
+answered Check these rather than guessed at, because the scan has no schema to
+say which table owns it.
+
+**The dependency.** `pgsql-parser` is loaded with a dynamic `import()` on the
+first SQL scan, so no other path pays for it: the web bundle is 557.7 KiB with
+0 occurrences of the package, and the bundle gate in `npm run verify` passes
+unchanged. It is MIT, added to the licence table in the same commit.
+
+### The oracle was the weaker side
+
+With the tree in place the tool answered precision 100% and recall 89% on the
+same four cases, and the nine files it named that the key did not were the
+interesting ones. They were not wrong. `eval/logs/immich-sql-asset-type.json`
+records `search.repository.sql` resolving **1 of its 47 statements** before the
+change; the other 46 failed with `column asset.checksumAlgorithm does not exist`
+and were excluded from the comparison, so the file was called unaffected by
+default. The schema the probe built had been read from the first migration only,
+which is immich's initial schema: every column added since did not exist, most
+statements could not resolve, and a file whose reading statements were among
+them could not be seen to break.
+
+Three defects, all in the oracle and none in the tool:
+
+- the schema came from the first migration file only, so later columns were
+  missing. It now replays every migration's `up` half, in order.
+- a migration file holds its `down` half too, and those statements drop what the
+  `up` half created. Read whole, the initial migration created 36 tables and
+  then removed them.
+- `PREPARE` takes one statement, and a generated block writes a transaction as
+  `begin` / `delete ...` / `commit` on consecutive lines. The probe now cuts a
+  block at column-0 keyword lines, keeps the cut only when Postgres takes every
+  piece, and drops `begin`/`set` lines, which `PREPARE` never takes.
+
+After the fix, for `deletedAt`: 17 files break (was 8), 22 files are resolved
+whole and unaffected, 2 could not be resolved and are excluded, 1 has no
+resolvable statement. Across the four cases the key went from **18 will_break
+files to 44**.
+
+### Where the raw SQL row stands
+
+Measured against the corrected key, same harness, same four cases,
+`eval/results/2026-12-16-stage3-sql-parsetree.*`:
+
+| edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| raw SQL | 4 | 44 | 97.7% | 100.0% | 0.0% | 2.3% | 0 |
+
+Precision 36.0% -> 41.9% -> 100.0% on the same four cases, and the two earlier
+numbers were mostly measuring the key: 32 of the 41 files the text pass named
+were files the oracle could not see. The one file the tool misses is
+`map.repository.sql`, where `"ownerId" in ($2)` is written without a table in a
+query that joins two, and the tool answers Check these instead of guessing. The
+row is no longer provisional.
+
+Nine of the tool's answers land on files the oracle could not resolve whole.
+They are scored neither way rather than counted as false positives, and the
+report prints that count as `excluded`, per case and per edge type, because an
+exclusion that grows past a small fraction of the answers has stopped being a
+scoping decision and become a place wrong answers go to hide.
+
+### How much of the key is verified
+
+The launch rule is 85% of the headline cases independently verified, with at
+least three verified per edge type. The report prints both, so a share carried
+by one edge type cannot pass for the rule:
+
+```
+verified share: 14 of 23 cases (60.9%); per edge type: import 10/10, raw_sql 4/4, env 0/4, config 0/3, schema 0/2
+```
+
+Two of the five edge types are done. `env`, `config` and `schema` have no
+verified case at all, and `schema` is the Prisma edge stage three has not built
+yet, so the 60.9% is the honest distance to the 85: three edge types still need
+an oracle that does not read faultgraph before they can count.

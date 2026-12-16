@@ -70,6 +70,14 @@ export interface AnswerKeyScope {
    * punish an answer for the key's blindness rather than for being wrong.
    */
   include: string[];
+  /**
+   * Files inside the prefixes the oracle could not read whole. A file lands here
+   * when the oracle could not resolve every statement in it before the change:
+   * it cannot say the file is unaffected, so it says nothing, and an answer
+   * about it is scored neither way. Every entry carries the reason from the
+   * oracle's own log.
+   */
+  exclude?: { file: string; reason: string }[];
   /** Why the scope stops where it does. */
   note: string;
 }
@@ -284,6 +292,21 @@ export function validateAnswerKey(input: unknown): ValidationIssue[] {
       }
       if (!isNonEmptyString(c.scope.note)) {
         push(`${where}.scope.note`, 'required: why the scope stops where it does');
+      }
+      if (c.scope.exclude !== undefined) {
+        if (!Array.isArray(c.scope.exclude)) {
+          push(`${where}.scope.exclude`, 'must be an array when present');
+        } else {
+          (c.scope.exclude as unknown[]).forEach((entry, k) => {
+            const ewhere = `${where}.scope.exclude[${k}]`;
+            if (!isRecord(entry)) {
+              push(ewhere, 'must be an object');
+              return;
+            }
+            if (!isNonEmptyString(entry.file)) push(`${ewhere}.file`, 'required');
+            if (!isNonEmptyString(entry.reason)) push(`${ewhere}.reason`, 'required: why the oracle is blind here');
+          });
+        }
       }
     }
     if (!isRecord(c.change)) {
