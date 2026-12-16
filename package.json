@@ -43,6 +43,7 @@
     "code:diff": "node dist/src/code/cli.js diff",
     "code:typecheck": "node dist/src/code/cli.js typecheck",
     "code:overview": "node dist/src/code/cli.js overview",
+    "code:keys": "node dist/src/code/cli.js keys",
     "build:plugin": "node scripts/build-plugin.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
     "prepare": "node scripts/prepare.mjs",
