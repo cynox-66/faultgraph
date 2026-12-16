@@ -1,6 +1,6 @@
 {
   "schema": "answer-key/1",
-  "written_at": "2026-12-16",
+  "written_at": "2026-12-17",
   "reading": [
     "Formbricks is here for the env edge: its t3-env schema declares every key and its type in one file.",
     "Every env case is a judgement case. No compiler ran on this repo."
@@ -199,6 +199,57 @@
         }
       ],
       "scope_note": "TypeScript 5.9.3 under apps/web/tsconfig.json (moduleResolution Bundler) compiled the env module and the 65 files that import it twice, once as they are and once with ENCRYPTION_KEY deleted from apps/web/lib/env/server-schema.ts; only the diagnostics that appeared the second time count, so a file's unrelated missing dependencies cancel. 4 file(s) break and are the expected set."
+    },
+    {
+      "id": "formbricks-env-05",
+      "repo": "formbricks",
+      "edge_type": "env",
+      "scope": {
+        "include": [
+          "apps",
+          "packages"
+        ],
+        "note": "The whole repo, as the oracle scanned it. A file outside these prefixes is out of scope, not not-affected."
+      },
+      "change": {
+        "kind": "env_key_removed",
+        "summary": "AUTHZED_TOKEN is dropped from the t3-env schema in apps/web/lib/env/server-schema.ts",
+        "detail": "delete AUTHZED_TOKEN from SERVER_ENV_SCHEMA (apps/web/lib/env/server-schema.ts)"
+      },
+      "premise": [
+        {
+          "check": "AUTHZED_TOKEN is declared once, in the schema the change names",
+          "result": "apps/web/lib/env/server-schema.ts line 57 reads `AUTHZED_TOKEN: ZAuthzedToken,`. The same key also appears in ZAuthzedConfigurationEnv in apps/web/lib/env/authorization.ts, so deleting the schema entry is the change being asked about and the tool is asked about the schema key, not every place the name appears."
+        },
+        {
+          "check": "a raw read of the key survives the schema change",
+          "result": "apps/web/lib/env/runtime-values.ts maps `AUTHZED_TOKEN: process.env.AUTHZED_TOKEN`, so the variable is still set and that read keeps its value; it is not_affected, not a break."
+        },
+        {
+          "check": "the destructured read is the shape this case exists for",
+          "result": "apps/web/lib/authzed/client.ts line 259 reads `const { AUTHZED_ENDPOINT: endpoint, AUTHZED_SYSTEM_KEY: systemKey, AUTHZED_TOKEN: token } = env;`, an aliased destructuring of the typed env."
+        }
+      ],
+      "oracle": {
+        "kind": "oracle",
+        "name": "env-schema-consumers",
+        "command": "node eval/oracles/env-schema-consumers.mjs --repo-root <checkout> --schema apps/web/lib/env/server-schema.ts --key AUTHZED_TOKEN --include apps --include packages --tsconfig apps/web/tsconfig.json --out eval/logs/formbricks-env-authzed-token.json",
+        "log": "eval/logs/formbricks-env-authzed-token.json",
+        "recorded_at": "2026-12-17",
+        "note": "The TypeScript compiler over the files that import the env module, with the key deleted from the schema and every other key left in place. 65 consumers, 63 unaffected, 2 new errors naming the key."
+      },
+      "expected": [
+        {
+          "file": "apps/web/lib/authzed/client.ts",
+          "verdict": "will_break",
+          "reason": "destructures the typed env with aliases (const { AUTHZED_ENDPOINT: endpoint, AUTHZED_SYSTEM_KEY: systemKey, AUTHZED_TOKEN: token } = env), so the alias carries the type the schema no longer declares"
+        },
+        {
+          "file": "apps/web/lib/env.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.AUTHZED_TOKEN, which the schema no longer types"
+        }
+      ]
     }
   ]
 }
