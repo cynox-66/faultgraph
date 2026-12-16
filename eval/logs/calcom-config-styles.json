@@ -1,0 +1,4616 @@
+{
+  "oracle": "exports-map-resolve",
+  "repo_root": "/tmp/repos/cal.com",
+  "manifest": "packages/ui/package.json",
+  "package": "@calcom/ui",
+  "subpath": "./styles",
+  "change": "delete exports[\"./styles\"] from packages/ui/package.json",
+  "ran_at": "2026-12-16T07:10:23.703Z",
+  "scanned_files": 5077,
+  "importers": 524,
+  "specifiers_checked": 46,
+  "totals": {
+    "importers": 524,
+    "will_break": 5,
+    "not_affected": 517,
+    "excluded": 2
+  },
+  "compiler": {
+    "tsconfig": "apps/web/tsconfig.json",
+    "note": "TypeScript 5.9.3, moduleResolution Bundler from apps/web/tsconfig.json (Node10 does not read \"exports\", so the pass ran Bundler)",
+    "workspace_links": 20
+  },
+  "disagreements": [],
+  "specifiers": [
+    {
+      "specifier": "@calcom/ui/classNames",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/classNames.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/classNames.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/address",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/address/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/address/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/alert",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/alert/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/alert/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/app-list-card",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/app-list-card/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/app-list-card/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/arrow-button",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/arrow-button/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/arrow-button/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/avatar",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/avatar/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/avatar/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/badge",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/badge/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/badge/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/button",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/button/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/button/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/buttonGroup",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/buttonGroup/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/buttonGroup/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/calendar-switch",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/calendar-switch/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/calendar-switch/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/card",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/card/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/card/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/command",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/command/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/command/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/credits",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/credits/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/credits/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/dialog",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/dialog/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/dialog/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/disconnect-calendar-integration",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/disconnect-calendar-integration/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/disconnect-calendar-integration/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/divider",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/divider/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/divider/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/dropdown",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/dropdown/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/dropdown/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/editable-heading",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/editable-heading/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/editable-heading/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/editor",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/editor/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/editor/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/empty-screen",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/empty-screen/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/empty-screen/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/errorBoundary",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/errorBoundary/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/errorBoundary/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/form",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/form/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/form/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/form/date-range-picker/DateRangePicker",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/form/date-range-picker/DateRangePicker.tsx",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/form/date-range-picker/DateRangePicker.tsx",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/form/wizard/WizardForm",
+      "before": {
+        "ok": false,
+        "target": null,
+        "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+      },
+      "after": {
+        "ok": false,
+        "target": null,
+        "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/icon",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/icon/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/icon/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/icon/icon-names",
+      "before": {
+        "ok": false,
+        "target": null,
+        "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+      },
+      "after": {
+        "ok": false,
+        "target": null,
+        "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/image-uploader",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/image-uploader/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/image-uploader/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/layout",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/layout/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/layout/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/list",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/list/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/list/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/logo",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/logo/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/logo/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/navigation",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/navigation/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/navigation/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/organization-banner",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/organization-banner/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/organization-banner/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/pagination",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/pagination/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/pagination/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/popover",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/popover/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/popover/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/radio",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/radio/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/radio/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/scrollable",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/scrollable/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/scrollable/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/section",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/section/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/section/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/segmented-control",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/segmented-control/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/segmented-control/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/sheet",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/sheet/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/sheet/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/skeleton",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/skeleton/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/skeleton/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/table",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/table/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/table/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/toast",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/toast/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/toast/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/tooltip",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/tooltip/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/tooltip/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/top-banner",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/top-banner/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/top-banner/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/components/unpublished-entity",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/components/unpublished-entity/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": true,
+        "target": "packages/ui/components/unpublished-entity/index.ts",
+        "error": null
+      }
+    },
+    {
+      "specifier": "@calcom/ui/styles",
+      "before": {
+        "ok": true,
+        "target": "packages/ui/styles/index.ts",
+        "error": null
+      },
+      "after": {
+        "ok": false,
+        "target": null,
+        "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+      }
+    }
+  ],
+  "will_break": [
+    {
+      "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+      "newly_failing_specifiers": [
+        {
+          "specifier": "@calcom/ui/styles",
+          "line": 65,
+          "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+        }
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/appearance-view.tsx",
+      "newly_failing_specifiers": [
+        {
+          "specifier": "@calcom/ui/styles",
+          "line": 28,
+          "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+        }
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/useAppTheme.ts",
+      "newly_failing_specifiers": [
+        {
+          "specifier": "@calcom/ui/styles",
+          "line": 6,
+          "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+        }
+      ]
+    },
+    {
+      "file": "apps/web/modules/test-setup.ts",
+      "newly_failing_specifiers": [
+        {
+          "specifier": "@calcom/ui/styles",
+          "line": 169,
+          "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+        }
+      ]
+    },
+    {
+      "file": "packages/features/bookings/Booker/utils/use-brand-colors.tsx",
+      "newly_failing_specifiers": [
+        {
+          "specifier": "@calcom/ui/styles",
+          "line": 3,
+          "error": "ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './styles' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json"
+        }
+      ]
+    }
+  ],
+  "not_affected": [
+    {
+      "file": "apps/web/app/(use-page-wrapper)/(main-nav)/ShellMainAppDirBackButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/(main-nav)/availability/error.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/(main-nav)/event-types/error.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/apps/(homepage)/skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/auth/error/page.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/availability/[schedule]/skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/availability/troubleshoot/layout.tsx",
+      "specifiers": [
+        "@calcom/ui/components/errorBoundary"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/event-types/[type]/error.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/event-types/[type]/skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/refer/DubReferralsPage.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/refer/loading.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/settings/(admin-layout)/AdminLayoutAppDirClient.tsx",
+      "specifiers": [
+        "@calcom/ui/components/errorBoundary"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/playground/page.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/users/[id]/edit/error.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/settings/(admin-layout)/admin/users/page.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/SettingsLayoutAppDirClient.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/errorBoundary",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/app/icons/IconGrid.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/app/icons/page.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/app/layout.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/app/notFoundClient.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/Loader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/components/PageWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/AppPage.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/CalendarListContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/layout",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/DestinationCalendarSettingsWebWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/InstallAppButtonChild.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/MultiDisconnectIntegration.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/alby/AlbyPaymentComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/alby/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/applecalendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/btcpayserver/BtcpayPaymentComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/btcpayserver/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/caldavcalendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/exchange2013calendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/exchange2016calendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/exchangecalendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/hitpay/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/ics-feedcalendar/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/installation/AccountsStepCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/card"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/installation/ConfigureStepCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/installation/EventTypeConferencingAppSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/scrollable"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/layouts/AppsLayout.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/make/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/paypal/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/sendgrid/Setup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/wipemycalother/confirmDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/apps/wipemycalother/wipeMyCalActionButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/auth/BackupCode.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/auth/TwoFactor.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/AcceptBookingButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/BookingListItem.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/popover",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/CancelBooking.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/RejectBookingButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/SkeletonLoader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/actions/BookingActionsDropdown.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/table",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/actions/bookingActions.ts",
+      "specifiers": [
+        "@calcom/ui/components/table"
+      ]
+    },
+    {
+      "file": "apps/web/components/booking/hooks/useBookingConfirmation.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/AddGuestsDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/address",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/CancelBookingDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/ChargeCardDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/EditLocationDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/ReassignDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/RejectionReasonDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/ReportBookingDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/RescheduleDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/dialog/WrongAssignmentDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/error/error-page.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/components/AppConnectionItem.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/components/StepConnectionLoader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/steps-views/ConnectCalendars.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/list"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/steps-views/ConnectedVideoStep.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/list"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/steps-views/SetupAvailability.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/steps-views/UserProfile.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/getting-started/steps-views/UserSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/integrations/SubHeadingTitleWithConnections.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/components/phone-input/PhoneInput.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/components/security/DisableTwoFactorModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/security/EnableTwoFactorModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/security/TwoFactorAuthSection.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/CustomEmailTextField.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/DisableTwoFactorModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/EnableTwoFactorModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/SecondaryEmailConfirmModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/SecondaryEmailModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/settings/TravelScheduleModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form/date-range-picker/DateRangePicker"
+      ]
+    },
+    {
+      "file": "apps/web/components/setup/AdminUser.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/components/setup/StepDone.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/AuthContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/logo"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/LimitedBadges.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/popover"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/LinkIconButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/ModalContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/UsernameAvailability/PremiumTextfield.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/UsernameAvailability/UsernameTextfield.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/form/CheckedSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/components/ui/form/DatePicker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/lib/QueryCell.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/api-keys/api-keys/components/ApiKeyDialogForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/api-keys/api-keys/components/ApiKeyListItem.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/[slug]/slug-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/apps-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/navigation"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/categories/[category]/category-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/categories/categories-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/AdminAppsList.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/AllApps.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/AppCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/AppListCardWebWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/app-list-card",
+        "@calcom/ui/components/app-list-card"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/Categories.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/ConferencingAppsViewWebWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/CredentialActionsDropdown.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/DisconnectIntegration.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/disconnect-calendar-integration",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/SkeletonLoader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/layout",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/components/Slider.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/installation/[[...step]]/step-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/apps/installed/[category]/installed-category-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/layout",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/forgot-password/[id]/forgot-password-single-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/forgot-password/forgot-password-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/hooks/useLastUsed.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/login-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/logout-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/oauth2/authorize-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/signin-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/verify-email-change-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/verify-email-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/auth/verify-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/availability/[schedule]/schedule-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/availability/availability-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/availability/troubleshoot/troubleshoot-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/BlockedEntriesColumns.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/BlockedEntriesTable.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/BlocklistEntryDetailsSheet.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/sheet",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/BookingReportDetailsModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/CreateBlocklistEntryModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/PendingReportsBadge.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/PendingReportsColumns.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/blocklist/components/PendingReportsTable.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/booking-audit/components/BookingHistory.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/AvailableTimeSlots.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/AvailableTimes.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/AvailableTimesHeader.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookEventForm/BookEventForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookEventForm/BookFormAsModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookEventForm/Skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/Booker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/unpublished-entity"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingCalendarContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/segmented-control",
+        "@calcom/ui/components/sheet",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingSuccessCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/BookingsCsvDownload.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/DecoyBookingSuccessCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/JoinMeetingButton.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/OutOfOfficeInSlots.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/OverlayCalendar/OverlayCalendarContinueModal.test.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/OverlayCalendar/OverlayCalendarContinueModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/OverlayCalendar/OverlayCalendarSettingsModal.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/OverlayCalendar/OverlayCalendarSwitch.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/SlotSelectionModalHeader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/UnconfirmedBookingBadge.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/VerifyCodeDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/ViewToggleButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/WeekPicker.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/AvailableEventLocations.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Details.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Duration.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Locations.tsx",
+      "specifiers": [
+        "@calcom/ui/components/tooltip",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Members.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Occurences.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/PriceIcon.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/components/event-meta/Title.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/hooks/useVerifyEmail.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/bookings/views/bookings-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/components/AdditionalCalendarSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/components/CalendarSwitch.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/calendar-switch"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/components/SelectedCalendarsSettingsWebWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/list"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/Calendar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/DateValues/index.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/blocking/BlockedTimeCell.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/event/Empty.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/event/Event.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/event/EventList.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/heading/SchedulerHeading.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/horizontalLines/index.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/spinner/Spinner.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/calendars/weeklyview/components/verticalLines/index.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/connect-and-join/connect-and-join-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/DataTable.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/command",
+        "@calcom/ui/components/popover",
+        "@calcom/ui/components/table"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/DataTablePagination.tsx",
+      "specifiers": [
+        "@calcom/ui/components/pagination"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/DataTableSelectionBar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/DataTableSkeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/table"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/DataTableToolbar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/AddFilterButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/command",
+        "@calcom/ui/components/popover",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/BaseSelectFilterOptions.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/command"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/ClearFiltersButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/ColumnVisibilityButton.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/command",
+        "@calcom/ui/components/popover"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/DateRangeFilter.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/command",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/popover"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/FilterPopover.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/popover"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/NumberFilterOptions.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/filters/TextFilterOptions.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/segment/DeleteSegmentDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/segment/DuplicateSegmentDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/segment/FilterSegmentSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/segment/RenameSegmentDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/data-table/components/segment/SaveFilterSegmentButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/embed/components/Embed.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/AddVerifiedEmail.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/CheckedUserSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/CreateEventTypeDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/DuplicateDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/EventType.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/navigation"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/EventTypeDescription.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup",
+        "@calcom/ui/components/divider",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/EventTypeWebWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/MultiDropdownSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/MultiplePrivateLinksController.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/SkeletonLoader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/dialogs/AssignmentWarningDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/dialogs/DeleteDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/locations/CalVideoSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/tooltip",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/locations/DefaultLocationSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/locations/LocationInput.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/locations/Locations.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/CustomEventTypeModal.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/DisableAllEmailsSetting.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/DisableReschedulingController.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/EventAdvancedTab.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/FormBuilder.test.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/FormBuilder.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/advanced/RequiresConfirmationController.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/apps/EventAppsTab.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/section"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/setup/EventSetupTab.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/components/tabs/webhooks/EventWebhooksTab.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/arrow-button",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/navigation",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/feature-flags/components/AssignFeatureSheet.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/sheet",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/feature-flags/components/FlagAdminList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/card",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/feature-flags/views/flag-listing-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/filters/components/TeamsFilter.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/divider",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/popover",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/form-builder/components/Components.tsx",
+      "specifiers": [
+        "@calcom/ui/components/address",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/form-builder/components/FormBuilderField.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/getting-started/[[...step]]/onboarding-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/card",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/maintenance/maintenance-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/notifications/components/WebPushContext.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/EmailInviteForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/InviteOptions.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/OnboardingCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/OnboardingLayout.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/logo"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/RoleSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/onboarding-browser-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/onboarding-continuation-prompt.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/onboarding-organization-browser-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/components/plan-icon.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/getting-started/onboarding-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/radio"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/hooks/__tests__/useSubmitOnboarding.test.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/hooks/useSubmitOnboarding.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/hooks/useSubmitPersonalOnboarding.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/_components/InstallableAppCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/_components/OnboardingCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/_components/OnboardingLayout.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/logo"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/_components/useAppInstallation.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/calendar/personal-calendar-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/onboarding/personal/settings/personal-settings-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/schedules/components/NewScheduleButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/admin/components/UsersTable.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/table"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/admin/locked-sms-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/admin/oauth-clients-admin-skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/admin/oauth-clients-admin-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/components/BookerLayoutSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/components/TimezoneChangeDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/developer/api-keys-skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/developer/api-keys-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/developer/oauth-clients-skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/developer/oauth-clients-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/appearance-skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/components/AddCalendarButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/components/CompanyEmailOrganizationBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/general-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/holidays-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/profile-skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/profile-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/my-account/push-notifications-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/create/NewOAuthClientButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/create/OAuthClientCreateModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/create/OAuthClientPreviewDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/view/OAuthClientDetailsDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/oauth/view/OAuthClientFormFields.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/outOfOffice/CreateNewOutOfOfficeEntryButton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/outOfOffice/CreateOrEditOutOfOfficeModal.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/outOfOffice/OutOfOfficeEntriesList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/outOfOffice/OutOfOfficeToggleGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/security/password-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/settings/security/two-factor-auth-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/Kbar.tsx",
+      "specifiers": [
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/Shell.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/errorBoundary",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/SideBar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/credits",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/logo",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/TopNav.tsx",
+      "specifiers": [
+        "@calcom/ui/components/logo"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/components/WelcomeToCalcomModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/logo"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/navigation/Navigation.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/navigation/NavigationItem.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/useBottomNavItems.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/user-dropdown/ProfileDropdown.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/dropdown"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/user-dropdown/UserDropdown.test.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/shell/user-dropdown/UserDropdown.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar"
+      ]
+    },
+    {
+      "file": "apps/web/modules/signup-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/AvailabilitySchedulesContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/ConnectedAppsContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/EventScheduleItem.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/Troubleshooter.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/TroubleshooterHeader.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup"
+      ]
+    },
+    {
+      "file": "apps/web/modules/troubleshooter/components/TroubleshooterSidebar.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/upgrade/upgrade-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/AdminPasswordBanner.test.tsx",
+      "specifiers": [
+        "@calcom/ui/components/top-banner"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/AdminPasswordBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/components/top-banner"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/CalendarCredentialBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/components/top-banner"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/InvalidAppCredentialsBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/components/top-banner"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/BulkActions/DeleteBulkUsers.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/BulkActions/DynamicLink.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/BulkActions/EventTypesList.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/command",
+        "@calcom/ui/components/popover",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/DeleteMemberModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/EditSheet/DisplayInfo.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/divider",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/image-uploader",
+        "@calcom/ui/components/sheet",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserSheet.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/sheet",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/EditSheet/SheetFooterControls.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/sheet"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/InviteMemberModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/UserListTableSkeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UserTable/UserTableActions.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/UsersTable.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/table",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/components/VerifyEmailBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/top-banner"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/views/users-add-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/views/users-edit-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "apps/web/modules/users/views/users-public-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/organization-banner",
+        "@calcom/ui/components/unpublished-entity"
+      ]
+    },
+    {
+      "file": "apps/web/modules/videos/views/videos-meeting-ended-single-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "apps/web/modules/videos/views/videos-meeting-not-started-single-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/videos/views/videos-no-meeting-found-single-view.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "apps/web/modules/videos/views/videos-single-view.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "apps/web/modules/webhooks/components/WebhookForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/AppDependencyComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/AppCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/section"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/AppCategoryNavigation.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/navigation"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/AppNotInstalledMessage.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/errorBoundary"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/OmniInstallAppButton.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/app-store/_components/crm/WriteToObjectSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/section",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/app-store/_utils/getAppCategories.ts",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/app-store/alby/components/AlbyPriceComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/app-store/alby/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/app-store/basecamp3/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/btcpayserver/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/btcpayserver/components/KeyInput.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/app-store/databuddy/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/fathom/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/ga4/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/giphy/components/SearchDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/app-store/giphy/components/SelectGifInput.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/app-store/gtm/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/hitpay/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/hitpay/components/KeyInput.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/app-store/hubspot/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/section"
+      ]
+    },
+    {
+      "file": "packages/app-store/insihts/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/matomo/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/metapixel/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/mock-payment-app/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/alert"
+      ]
+    },
+    {
+      "file": "packages/app-store/office365video/components/AccountDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/app-store/paypal/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/plausible/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/posthog/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/qr_code/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/tooltip",
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/salesforce/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/section",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/app-store/salesforce/components/components/FieldRulesSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/section"
+      ]
+    },
+    {
+      "file": "packages/app-store/salesforce/components/components/WriteToObjectSettings.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/section",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/app-store/stripepayment/components/EventTypeAppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/radio"
+      ]
+    },
+    {
+      "file": "packages/app-store/templates/booking-pages-tag/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/templates/event-type-app-card/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/app-store/templates/general-app-settings/components/AppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/app-store/test-setup.ts",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/app-store/twipla/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/types.d.ts",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/app-store/umami/components/EventTypeAppCardInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/vital/components/AppConfiguration.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/app-store/weather_in_your_calendar/components/AppSettingsInterface.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/app-store/zapier/components/TemplateCard.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/features/apps/components/AppList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/app-list-card",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/list",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/features/apps/components/AppSetDefaultLinkDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/features/apps/components/DisconnectIntegrationModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/features/availability/components/SkeletonLoader.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/features/bookings/Booker/utils/getBookerWrapperClasses.ts",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/bookings/components/Header.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/bookings/components/Section.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/bookings/components/TimeFormatToggle.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/calendars/components/DatePicker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/calendars/components/DestinationCalendarSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/calendars/components/NoAvailabilityDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/features/calendars/weeklyview/components/DefaultOutOfOfficeSlot.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/components/controlled-dialog/index.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/features/embed/lib/EmbedTabs.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/AssignAllTeamMembers.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/BulkEditDefaultForEventsModal.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/CheckedTeamSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/avatar",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/buttonGroup",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/CreateEventTypeForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/editor",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/dialogs/HostEditDialogs.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/dialogs/ManagedEventDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/tabs/limits/EventLimitsTab.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/tabs/limits/MaxActiveBookingsPerBookerController.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/eventtypes/components/tabs/recurring/RecurringEventController.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/form/components/CheckboxField.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge"
+      ]
+    },
+    {
+      "file": "packages/features/form/components/LocationSelect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/form/components/Select.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/form-builder/widgets.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/schedules/components/DateOverrideInputDialog.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/features/schedules/components/DateOverrideList.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/features/schedules/components/ScheduleComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/features/schedules/components/ScheduleListItem.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/features/settings/SectionBottomActions.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/features/settings/appDir/SettingsHeader.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/features/timezone/components/TimezoneSelectComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/troubleshooter/components/CalendarToggleContainerComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/troubleshooter/components/EventScheduleItemComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/troubleshooter/components/EventTypeSelectComponent.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/features/troubleshooter/components/TroubleshooterListItemContainer.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/availability/AvailabilitySettings.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/divider",
+        "@calcom/ui/components/editable-heading",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/icon",
+        "@calcom/ui/components/skeleton",
+        "@calcom/ui/components/tooltip"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/cal-provider/BaseCalProvider.tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/connect/OAuthConnect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/connect/apple/AppleConnect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/connect/conferencing-apps/AppListCardPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/app-list-card",
+        "@calcom/ui/components/app-list-card"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/connect/conferencing-apps/ConferencingAppsViewPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/empty-screen",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/connect/stripe/StripeConnect.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/create-schedule/CreateScheduleForm.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/create-schedule/wrappers/CreateSchedulePlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/destination-calendar/DestinationCalendar.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/destination-calendar/DestinationCalendarSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/destination-calendar/DestinationReminderSelector.tsx",
+      "specifiers": [
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/__tests__/EventTypeListItem.test.tsx",
+      "specifiers": [
+        "@calcom/ui/components/toast",
+        "@calcom/ui/components/dialog"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/components/EventTypeListItem.tsx",
+      "specifiers": [
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/dialog",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/hooks/usePlatformTabsNavigations.tsx",
+      "specifiers": [
+        "@calcom/ui/components/navigation"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/hooks/useTabsNavigations.tsx",
+      "specifiers": [
+        "@calcom/ui/components/navigation"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/wrappers/CreateEventTypePlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/button"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/wrappers/EventPaymentsTabPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/event-types/wrappers/ListEventTypesPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/hooks/bookings/useHandleBookEvent.ts",
+      "specifiers": [
+        "@calcom/ui/components/toast"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/list-schedules/wrappers/ListSchedulesPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/components/empty-screen"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/selected-calendars/wrappers/SelectedCalendarsSettingsPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/app-list-card",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/calendar-switch",
+        "@calcom/ui/components/disconnect-calendar-integration",
+        "@calcom/ui/components/dropdown",
+        "@calcom/ui/components/form",
+        "@calcom/ui/components/list"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/src/components/atoms-wrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/troubleshooter/sidebar/TroubleshooterSidebar.tsx",
+      "specifiers": [
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/platform/atoms/troubleshooter/wrappers/TroubleshooterPlatformWrapper.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/platform/examples/base/src/pages/[bookingUid].tsx",
+      "specifiers": [
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/trpc/components/QueryCell.tsx",
+      "specifiers": [
+        "@calcom/ui/components/alert",
+        "@calcom/ui/components/skeleton"
+      ]
+    },
+    {
+      "file": "packages/ui/components/address/AddressInput.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/address/Select.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/address/fields.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/app-list-card/AppListCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/avatar/Avatar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/avatar/AvatarGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/avatar/UserAvatar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/badge/Badge.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/button/Button.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/buttonGroup/ButtonGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/calendar-switch/CalendarSwitch.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/card/Card.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/card/FormCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/card/PanelCard.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/badge",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/icon"
+      ]
+    },
+    {
+      "file": "packages/ui/components/command/Command.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/dialog/Dialog.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/divider/Divider.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/dropdown/Dropdown.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/editor/Editor.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/editor/plugins/AddVariablesPlugin.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/empty-screen/EmptyScreen.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/filter-select/index.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/checkbox/Checkbox.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/checkbox/MultiSelectCheckboxes.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/color-picker/colorpicker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/date-range-picker/Calendar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/date-range-picker/DateRangePicker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/datepicker/DatePicker.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/inputs/Input.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/inputs/Label.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/inputs/MultiOptionInput.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames",
+        "@calcom/ui/components/button",
+        "@calcom/ui/components/form"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/inputs/TextField.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/select/Select.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/select/components.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/step/Steps.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/switch/SettingsToggle.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/switch/Switch.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/toggleGroup/BooleanToggleGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/toggleGroup/ToggleGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/form/wizard/WizardForm.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/hover-card/index.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/icon/Icon.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/layout/ShellSubHeading.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/list/List.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/logo/Logo.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/navigation/tabs/HorizontalTabItem.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/navigation/tabs/VerticalTabItem.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/navigation/tabs/VerticalTabs.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/organization-banner/OrgBanner.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/popover/AnimatedPopover.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/popover/Popover.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/progress-bar/ProgressBar.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/radio/Radio.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/radio/RadioAreaGroup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/scrollable/ScrollableArea.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/segmented-control/SegmentedControl.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/sheet/Sheet.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/skeleton/Skeleton.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/table/Table.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/table/TableNew.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/test-setup.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    },
+    {
+      "file": "packages/ui/components/tooltip/Tooltip.tsx",
+      "specifiers": [
+        "@calcom/ui/classNames"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "file": "apps/web/modules/auth/setup-view.tsx",
+      "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/form/wizard/WizardForm' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+    },
+    {
+      "file": "packages/types/data-table.d.ts",
+      "reason": "node could not resolve 1 of its specifiers before the change (ERR_PACKAGE_PATH_NOT_EXPORTED Package subpath './components/icon/icon-names' is not defined by \"exports\" in /tmp/fg-exports-s3XLR0/node_modules/@calcom/ui/package.json), so it is not called unaffected"
+    }
+  ]
+}

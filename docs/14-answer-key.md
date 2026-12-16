@@ -17,10 +17,10 @@ five repositories, and the harness that scores against it is
 | --- | --- | --- | --- | --- | --- |
 | immich-app/immich | `25b5615` | import, raw SQL | 7 | 7 | 0 |
 | supabase/supabase | `7fd0f7e` | import | 3 | 3 | 0 |
-| calcom/cal.com | `ae027bb` | import, config | 4 | 1 | 3 |
+| calcom/cal.com | `ae027bb` | import, config | 4 | 4 | 0 |
 | formbricks/formbricks | `2ba1276` | env | 4 | 0 | 4 |
 | documenso/documenso | `995552a` | schema | 2 | 0 | 2 |
-| **total** | | | **20** | **11** | **9** |
+| **total** | | | **23** | **17** | **6** |
 
 The plan asks for five repositories, twenty changes, and five edge types. The
 key covers all five edge types and twenty cases, but the split is uneven on
@@ -512,6 +512,51 @@ report prints that count as `excluded`, per case and per edge type, because an
 exclusion that grows past a small fraction of the answers has stopped being a
 scoping decision and become a place wrong answers go to hide.
 
+### The config edge, and a resolver mode that cannot see the answer
+
+`eval/oracles/exports-map-resolve.mjs` answers a config case: a package's
+`exports` map loses a key, so which files stop resolving? Two things answer it,
+and neither is faultgraph. TypeScript's AST finds every file that imports the
+package, including `vi.mock("...")` and `jest.mock("...")` arguments, which are
+specifiers a test runner has to resolve just as an import is. Node's own
+resolver, in a fresh child process, says whether the specifier still resolves
+before and after the key leaves the map. No install is needed: the workspace
+packages are linked into a throwaway `node_modules` the way an install would link
+them, and the links are removed in a `finally`.
+
+It reproduces the hand read exactly on all three calcom cases, 5, 39 and 65
+files, which is the useful part: the judgement verdicts were right and are now
+verified rather than asserted.
+
+Two things it got wrong first, and both are why an oracle needs its own evidence.
+
+**A resolver mode that does not read `exports`.** The first compiler pass ran
+under `moduleResolution: Node10`, because `apps/web/tsconfig.json` extends
+`@calcom/tsconfig/nextjs.json`, which sets `module: esnext` and never pins a
+mode. Node10 does not read `exports` at all: it resolves `@calcom/ui/styles` to
+the directory and calls it fine. So the pass reported every file safe after the
+key had been removed, which is a perfect false clean, and it looked like an
+answer. The same specifier under three modes, same file, same manifest edit:
+
+| mode | before | after |
+| --- | --- | --- |
+| Bundler | `packages/ui/styles/index.ts` | UNRESOLVED |
+| Node16 | `packages/ui/styles/index.ts` | UNRESOLVED |
+| Node10 | `packages/ui/styles/index.ts` | `packages/ui/styles/index.ts` |
+
+The pass now runs Bundler, which is what Next compiles with, and the log records
+the mode it used and why it overrode the inherited one. A file counts as
+breaking only when node and the compiler agree; where they disagree the file is
+recorded and left out of the expected set. They disagree on none of the three
+cases now.
+
+**`vi.mock` is a module specifier.** The first version read imports, exports,
+`require` and dynamic `import` and stopped there. It disagreed with the key by
+exactly three files, and all three were `vi.mock("@calcom/ui/styles", ...)`.
+A mock names a module the runner resolves, so a key that leaves the map breaks
+the test file too. With that added the oracle and the hand read agree file for
+file.
+
 ### How much of the key is verified
 
 The launch rule is 85% of the headline cases independently verified, with at
@@ -519,10 +564,10 @@ least three verified per edge type. The report prints both, so a share carried
 by one edge type cannot pass for the rule:
 
 ```
-verified share: 14 of 23 cases (60.9%); per edge type: import 10/10, raw_sql 4/4, env 0/4, config 0/3, schema 0/2
+verified share: 17 of 23 cases (73.9%); per edge type: import 10/10, config 3/3, raw_sql 4/4, env 0/4, schema 0/2
 ```
 
-Two of the five edge types are done. `env`, `config` and `schema` have no
-verified case at all, and `schema` is the Prisma edge stage three has not built
-yet, so the 60.9% is the honest distance to the 85: three edge types still need
-an oracle that does not read faultgraph before they can count.
+Three of the five edge types are done. `env` and `schema` have no verified case,
+and `schema` is the Prisma edge stage three has not built yet, so the 73.9% is
+the honest distance to the 85: two edge types still need an oracle that does not
+read faultgraph before they can count.
