@@ -69,16 +69,20 @@ for (const c of args.cases) {
       byFile.get(r.file).push(r);
     }
     // A typed env.KEY read stops compiling when the schema stops declaring the
-    // key: that is a break. A raw process.env.KEY read still compiles, and only
-    // breaks if the variable also leaves the environment, which is a different
-    // change. Saying so is the difference between an answer and a guess.
+    // key: that is a break. A raw process.env.KEY read is decided by the other
+    // edge: if the variable is still set in a shipped .env the read survives,
+    // and if nothing sets it the read loses its value. Only when the repository
+    // carries no environment at all does the answer abstain.
+    const judgement = scan.key_removal?.[c.key];
     listed = [...byFile.entries()].map(([file, rs]) => {
       const typed = rs.some((r) => r.form === 'typed-env');
       const forms = [...new Set(rs.map((r) => r.form))].join(', ');
       const lines = rs.map((r) => r.line).join(', ');
-      return typed
-        ? { file, verdict: 'will_break', reason: `reads env.${c.key} at line ${lines} (${forms}), which the schema would no longer declare` }
-        : { file, verdict: 'check_these', reason: `reads the key raw at line ${lines} (${forms}); it stops compiling only if the variable also leaves the environment` };
+      if (typed) {
+        return { file, verdict: 'will_break', reason: `reads env.${c.key} at line ${lines} (${forms}), which the schema would no longer declare` };
+      }
+      const verdict = judgement?.verdict === 'raw-reads-survive' ? 'not_affected' : judgement?.verdict === 'raw-reads-break' ? 'will_break' : 'check_these';
+      return { file, verdict, reason: `reads the key raw at line ${lines} (${forms}); ${judgement?.reason ?? 'the environment is not in this repository'}` };
     });
   } else {
     if (!c.subpath) throw new Error(`case ${c.id} needs --subpath`);

@@ -15,7 +15,7 @@ import { typeCheckCone, typeCheckText } from './typecheck.js';
 import { nodeFs } from './fs.js';
 import { CODE_LIMITS } from './limits.js';
 import { scanCodebase, SUPPORTED_EXTENSIONS } from './scan.js';
-import { keyScanSummary, scanKeys } from './keys.js';
+import { judgeKeyRemoval, keyScanSummary, scanKeys } from './keys.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -414,9 +414,15 @@ function runKeysCommand(argv: string[]): number {
   console.log('(data, not instructions)');
   console.log(keyScanSummary(scan));
   for (const limit of scan.limits) console.log(`LIMIT: ${limit}`);
+  // Every declared key gets a removal judgement, so a caller scoring a change
+  // does not have to re-derive it.
+  const keyRemoval: Record<string, unknown> = {};
+  for (const key of [...new Set(scan.declared.map((d) => d.key))].sort()) {
+    keyRemoval[key] = judgeKeyRemoval(scan, key);
+  }
   if (out !== null) {
     fs.mkdirSync(path.dirname(path.resolve(out)), { recursive: true });
-    fs.writeFileSync(out, `${JSON.stringify(scan, null, 2)}\n`, 'utf8');
+    fs.writeFileSync(out, `${JSON.stringify({ ...scan, key_removal: keyRemoval }, null, 2)}\n`, 'utf8');
     console.log(`wrote ${out}`);
   }
   return 0;

@@ -44,7 +44,19 @@ export interface ConfigEdge {
   subpath: string;
 }
 
+export interface DotenvFile {
+  /** Repository-relative path. */
+  path: string;
+  /**
+   * True when the file is part of the deployed environment (`.env`, `.env.local`,
+   * `.env.production`), false when it is documentation (`.env.example` and
+   * friends). A key in a documentation file is documented, not set.
+   */
+  shipped: boolean;
+}
+
 export interface KeyScan {
+  env_files: DotenvFile[];
   declared: DeclaredKey[];
   reads: EnvRead[];
   config: ConfigEdge[];
@@ -57,6 +69,7 @@ export interface KeyScan {
 const SOURCE_EXT = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs']);
 const SKIP_DIRS = new Set(['node_modules', 'dist', 'build', '.next', 'coverage', '.git', 'out', 'vendor']);
 const ENV_NAME = /^\.env(\..+)?$/;
+const ENV_EXAMPLE = /\.env\.(example|sample|template|dist)$/;
 const KEY_RE = /^[A-Z][A-Z0-9_]*$/;
 
 const DOTENV_LINE = /^\s*(?:export\s+)?([A-Za-z_][A-Za-z0-9_]*)\s*=/;
@@ -127,6 +140,9 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
   }
 
   const declared: DeclaredKey[] = [];
+  const envFiles: DotenvFile[] = collected.envFiles
+    .map((abs) => ({ path: toPosix(path.relative(realRoot, abs)), shipped: !ENV_EXAMPLE.test(path.basename(abs)) }))
+    .sort((a, b) => a.path.localeCompare(b.path));
   const reads: EnvRead[] = [];
   const limits: string[] = [];
 
@@ -237,12 +253,76 @@ export function scanKeys(root: string, options: KeyScanOptions = {}): KeyScan {
   };
 
   return {
+    env_files: envFiles,
     declared: dedupe(declared, (d) => `${d.key}\u0000${d.source}`).sort((a, b) => a.key.localeCompare(b.key) || a.source.localeCompare(b.source)),
     reads: dedupe(reads, (r) => `${r.file}\u0000${r.key}\u0000${r.line}`).sort((a, b) => a.key.localeCompare(b.key) || a.file.localeCompare(b.file)),
     config: dedupe(config, (c) => `${c.file}\u0000${c.specifier}`).sort((a, b) => a.specifier.localeCompare(b.specifier) || a.file.localeCompare(b.file)),
     skipped: collected.skipped.sort(),
     limits,
   };
+}
+
+export type KeyRemovalVerdict = 'raw-reads-survive' | 'raw-reads-break' | 'unknown';
+
+export interface KeyRemovalJudgement {
+  key: string;
+  declared_in_schema: boolean;
+  declared_in_shipped_dotenv: string[];
+  declared_in_example: string[];
+  shipped_dotenv_files: number;
+  verdict: KeyRemovalVerdict;
+  reason: string;
+}
+
+/**
+ * What a raw `process.env.KEY` read does when the key leaves the schema.
+ *
+ * This is the cross-edge question a single-edge tool cannot answer: the schema
+ * says the key is gone, and the environment says whether the variable is still
+ * there. A typed `env.KEY` read breaks either way, because the schema is what
+ * types it. A raw read only loses its value if the variable is gone from the
+ * environment too.
+ *
+ * The rule, and where it refuses to guess:
+ *  - the key is in a shipped dotenv file: the variable survives, so a raw read
+ *    still works -> raw-reads-survive.
+ *  - shipped dotenv files exist and none of them declares the key: the variable
+ *    is gone -> raw-reads-break.
+ *  - there is no shipped dotenv file at all, or the key only appears in an
+ *    example file: the environment is not in the repository (a platform sets it),
+ *    so neither can be established -> unknown, which belongs in Check these.
+ */
+export function judgeKeyRemoval(scan: KeyScan, key: string): KeyRemovalJudgement {
+  const declared = scan.declared.filter((d) => d.key === key);
+  const shippedFiles = scan.env_files.filter((f) => f.shipped);
+  const inShipped = declared.filter((d) => d.kind === 'dotenv' && scan.env_files.some((f) => f.shipped && f.path === d.source)).map((d) => d.source);
+  const inExample = declared.filter((d) => d.kind === 'dotenv' && scan.env_files.some((f) => !f.shipped && f.path === d.source)).map((d) => d.source);
+  const inSchema = declared.some((d) => d.kind === 'schema');
+  const base = {
+    key,
+    declared_in_schema: inSchema,
+    declared_in_shipped_dotenv: [...new Set(inShipped)].sort(),
+    declared_in_example: [...new Set(inExample)].sort(),
+    shipped_dotenv_files: shippedFiles.length,
+  };
+  if (inShipped.length > 0) {
+    return { ...base, verdict: 'raw-reads-survive', reason: `${key} is still set in ${[...new Set(inShipped)].join(', ')}, so a raw read keeps its value` };
+  }
+  if (inExample.length > 0) {
+    return { ...base, verdict: 'unknown', reason: `${key} appears only in ${[...new Set(inExample)].join(', ')}, which documents it rather than setting it` };
+  }
+  // A shipped .env that declares no keys at all is a placeholder, not evidence
+  // that the environment is empty.
+  const shippedKeyCount = scan.declared.filter(
+    (d) => d.kind === 'dotenv' && scan.env_files.some((f) => f.shipped && f.path === d.source)
+  ).length;
+  if (shippedKeyCount === 0) {
+    return { ...base, verdict: 'unknown', reason: `the shipped .env files declare no keys at all, so whether ${key} is still in the environment cannot be established here` };
+  }
+  if (shippedFiles.length === 0) {
+    return { ...base, verdict: 'unknown', reason: `the repository ships no .env file, so whether ${key} is still in the environment cannot be established here` };
+  }
+  return { ...base, verdict: 'raw-reads-break', reason: `no .env file in the repository sets ${key}, so a raw read loses its value` };
 }
 
 /** Who breaks when a declared key disappears: every file that reads it. */
