@@ -1,0 +1,2220 @@
+{
+  "schema": "candidate-answers/1",
+  "cases": [
+    {
+      "id": "immich-import-01",
+      "answers": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/bin/sync-open-api.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/middleware/error.interceptor.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/lock.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/media.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/websocket.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/album.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/api-key.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/api.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset-file.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset-upload.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/duplicate.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/futo-backups.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/maintenance.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/memory.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/metadata.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/notification-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/notification.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/ocr.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/passkey.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/person.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/queue.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/search.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/shared-link.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/smart-info.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/smart-info.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/stack.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/tag.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/workflow.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/misc.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/preferences.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/api.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/maintenance.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-02",
+      "answers": [
+        {
+          "file": "server/src/commands/reset-admin-password.command.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/auth.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/cluster-group.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/oauth.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user-admin.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/user.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/activity.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/album.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/asset-response.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/license.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/partner.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/person.dto.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/user.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cluster-group.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/partner.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "immich-import-03",
+      "answers": [
+        {
+          "file": "server/src/app.common.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/app.module.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/commands/schema-check.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/controllers/video-stream.controller.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/dtos/config.dto.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/maintenance/maintenance-worker.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/asset.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/config.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/database.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/job.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/map.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/repositories/telemetry.repository.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/schema/migrations/1744910873969-InitialMigration.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/asset.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/auth.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/base.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/cli.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database-backup.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/database.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/hls.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/integrity.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/library.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/media.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/server.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/storage.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/transcoding.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/transcoding.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/trash.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/user-admin.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/services/version.service.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/types.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/config.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/fetch.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/fetch.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/media.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/misc.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/ordered.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/utils/profile-image.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/src/workers/microservices.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/test/medium/specs/repositories/asset.repository.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "server/test/medium/specs/services/version.service.spec.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-01",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.test.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/SQLEditor.utils.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/QuerySourceMenu/RowLimitSubMenu.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/UtilityPanel/UtilityActions.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/SQLEditor/useSnippetIdentity.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/layouts/SQLEditorLayout/SQLEditorNavV2/SQLEditorNav.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/EditorPanel.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/EditorPanel/SaveSnippetDialog.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/routes/project/$ref/sql/$id.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/state/explorer-query.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-02",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/Support/SupportLink.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/__tests__/SupportFormPage.test.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/interfaces/Support/dashboard-logs.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/AlertError.test.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/components/ui/HelpPanel/HelpOptionsList.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/lib/breadcrumbs.test.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "apps/studio/lib/sentry-client-options.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "supabase-import-03",
+      "answers": [
+        {
+          "file": "apps/studio/components/interfaces/App/ShellFallback.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "calcom-import-01",
+      "answers": [
+        {
+          "file": "packages/lib/CalEventParser.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/CloseComeUtils.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/OgImages.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/checkIfItFallbackImage.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/getBrandColours.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/getCalcomUrl.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/isOutOfBounds.tsx",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/logger.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/redactError.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/server/username.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        },
+        {
+          "file": "packages/lib/tasker/Tasker.ts",
+          "verdict": "will_break",
+          "reason": "listed by faultgraph as a direct importer (depth 1, imported_by)"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-01",
+      "answers": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL at line 17, 186 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 171 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "apps/web/lib/getPublicUrl.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL at line 4 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/auth/lib/auth-cookies.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL at line 23 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/auth/lib/oauth-urls.ts",
+          "verdict": "will_break",
+          "reason": "reads env.WEBAPP_URL at line 30, 33, 45 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/next.config.mjs",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 214, 216 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "packages/database/migration/20260812110001_eng_2343_backfill_oauth_resource_links/migration.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 117 (process.env); the change removes WEBAPP_URL from the schema only, so process.env still carries it and a raw read keeps its value"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-02",
+      "answers": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET at line 153, 167 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET at line 1150 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET at line 116 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 114 (process.env); the change removes NEXTAUTH_SECRET from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/crypto.ts",
+          "verdict": "will_break",
+          "reason": "reads env.NEXTAUTH_SECRET at line 67 (typed-env), which the schema would no longer declare"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-03",
+      "answers": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.SMTP_HOST at line 118, 126 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 154 (process.env); the change removes SMTP_HOST from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "apps/web/lib/telemetry/usage-update.ts",
+          "verdict": "will_break",
+          "reason": "reads env.SMTP_HOST at line 366 (typed-env), which the schema would no longer declare"
+        }
+      ]
+    },
+    {
+      "id": "formbricks-env-04",
+      "answers": [
+        {
+          "file": "apps/web/lib/constants.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY at line 20 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/env/runtime-values.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 44 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "apps/web/lib/utils/single-use-surveys.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY at line 64 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/lib/utils/single-use-surveys.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY at line 71, 75, 110, 114 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "apps/web/modules/survey/link/lib/single-use-link.test.ts",
+          "verdict": "will_break",
+          "reason": "reads env.ENCRYPTION_KEY at line 67 (typed-env), which the schema would no longer declare"
+        },
+        {
+          "file": "packages/database/migration/20261123120000_encrypt_integration_tokens/migration.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 176 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "packages/database/migration/20261130130000_copy_legacy_two_factor/migration.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 322 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
+        },
+        {
+          "file": "packages/database/src/scripts/seed-contract-fixtures.ts",
+          "verdict": "not_affected",
+          "reason": "reads the key raw at line 1018 (process.env); the change removes ENCRYPTION_KEY from the schema only, so process.env still carries it and a raw read keeps its value"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-01",
+      "answers": [
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, published by packages/ui/package.json as ./styles"
+        },
+        {
+          "file": "apps/web/modules/settings/my-account/appearance-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, published by packages/ui/package.json as ./styles"
+        },
+        {
+          "file": "apps/web/modules/shell/useAppTheme.ts",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, published by packages/ui/package.json as ./styles"
+        },
+        {
+          "file": "packages/features/bookings/Booker/utils/use-brand-colors.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/styles, published by packages/ui/package.json as ./styles"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-02",
+      "answers": [
+        {
+          "file": "apps/web/components/apps/installation/AccountsStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/components/apps/installation/ConfigureStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/components/getting-started/steps-views/UserProfile.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/components/ui/form/CheckedSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/auth/oauth2/authorize-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/booking-audit/components/BookingHistory.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/event-meta/Members.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/CheckedUserSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/feature-flags/components/AssignFeatureSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/filters/components/TeamsFilter.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-organization-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/onboarding/personal/settings/personal-settings-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/settings/admin/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/settings/my-account/profile-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/view/OAuthClientFormFields.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/shell/SideBar.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/shell/user-dropdown/ProfileDropdown.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/shell/user-dropdown/UserDropdown.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserForm.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserForm.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/EditUserSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "apps/web/modules/users/views/users-public-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "packages/features/eventtypes/components/CheckedTeamSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        },
+        {
+          "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/avatar, published by packages/ui/package.json as ./components/avatar"
+        }
+      ]
+    },
+    {
+      "id": "calcom-config-03",
+      "answers": [
+        {
+          "file": "apps/web/app/(use-page-wrapper)/settings/(settings-layout)/SettingsLayoutAppDirClient.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/apps/alby/Setup.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/apps/AppPage.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/apps/installation/EventTypesStepCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/booking/BookingListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/dialog/WrongAssignmentDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/getting-started/components/AppConnectionItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/integrations/SubHeadingTitleWithConnections.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/security/TwoFactorAuthSection.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/settings/CustomEmailTextField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/components/ui/LimitedBadges.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/api-keys/api-keys/components/ApiKeyListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/apps/components/AppCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/BlockedEntriesColumns.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/BlocklistEntryDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/PendingReportsBadge.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/blocklist/components/PendingReportsColumns.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookEventForm/BookFormAsModal.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingDetailsSheet.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingListContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/BookingSuccessCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/DecoyBookingSuccessCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/event-meta/Occurences.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/components/UnconfirmedBookingBadge.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/bookings/views/bookings-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/data-table/components/filters/DateRangeFilter.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/data-table/components/filters/FilterPopover.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/EventTypeDescription.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/EventTypeLayout.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/CalVideoSettings.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/locations/HostLocations.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/MultiplePrivateLinksController.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/advanced/EventAdvancedTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/advanced/FormBuilder.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/components/tabs/availability/EventAvailabilityTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/event-types/views/event-types-listing-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/feature-flags/components/FlagAdminList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/form-builder/components/Components.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/form-builder/components/FormBuilderField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-invite-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/onboarding-migrate-members-browser-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/onboarding/components/RoleSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/onboarding/getting-started/onboarding-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/create/OAuthClientPreviewDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/OAuthClientsList.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/settings/oauth/view/OAuthClientDetailsDialog.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/settings/security/two-factor-auth-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/shell/navigation/NavigationItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/AvailabilitySchedulesContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/ConnectedAppsContainer.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/troubleshooter/components/EventScheduleItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/users/components/UsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/EditSheet/DisplayInfo.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/PlatformManagedUsersTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/users/components/UserTable/UserListTable.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "apps/web/modules/videos/views/videos-single-view.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/calendars/components/DestinationCalendarSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/eventtypes/components/ChildrenEventTypeSelect.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/eventtypes/components/tabs/limits/EventLimitsTab.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/form/components/CheckboxField.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/schedules/components/ScheduleListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/features/troubleshooter/components/CalendarToggleContainerComponent.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/platform/atoms/destination-calendar/DestinationCalendarSelector.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/platform/atoms/event-types/components/EventTypeListItem.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        },
+        {
+          "file": "packages/ui/components/card/PanelCard.tsx",
+          "verdict": "will_break",
+          "reason": "imports @calcom/ui/components/badge, published by packages/ui/package.json as ./components/badge"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-01",
+      "answers": [
+        {
+          "file": "server/src/queries/access.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/activity.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/album.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/integrity.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/library.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/map.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/memory.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/shared.link.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/stack.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/trash.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/schema/migrations/1792213725597-AddAssetFaceAssetState.ts",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.deletedAt"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "check_these",
+          "reason": "names deletedAt without the table in the same statement"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-02",
+      "answers": [
+        {
+          "file": "server/src/queries/access.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/album.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/memory.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/person.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/trash.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/video.stream.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/schema/migrations/1780435471692-DeleteMismatchedAssetFaces.ts",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/schema/migrations/1787148183730-DeleteMismatchedMemoryAssets.ts",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/schema/migrations/1792213725597-AddAssetFaceAssetState.ts",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.ownerId"
+        },
+        {
+          "file": "server/src/queries/access.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/map.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/view.repository.sql",
+          "verdict": "check_these",
+          "reason": "names ownerId without the table in the same statement"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-03",
+      "answers": [
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/duplicate.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/library.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/person.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/queries/user.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/schema/migrations/1782500000000-RestoreLivePhotoStillVisibility.ts",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.type"
+        },
+        {
+          "file": "server/src/controllers/workflow.controller.ts",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.job.repository.sql",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/integrity.repository.sql",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        },
+        {
+          "file": "server/src/services/shared-link.service.ts",
+          "verdict": "check_these",
+          "reason": "names type without the table in the same statement"
+        }
+      ]
+    },
+    {
+      "id": "immich-sql-04",
+      "answers": [
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.isFavorite"
+        },
+        {
+          "file": "server/src/queries/asset.upload.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.isFavorite"
+        },
+        {
+          "file": "server/src/queries/search.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.isFavorite"
+        },
+        {
+          "file": "server/src/queries/sync.repository.sql",
+          "verdict": "will_break",
+          "reason": "carries a statement reading asset.isFavorite"
+        },
+        {
+          "file": "server/src/queries/asset.repository.sql",
+          "verdict": "check_these",
+          "reason": "names isFavorite without the table in the same statement"
+        }
+      ]
+    },
+    {
+      "id": "inbox-zero-schema-01",
+      "answers": [
+        {
+          "file": "apps/web/app/api/user/email-account/route.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/actions/signature.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/actions/user.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/email/compose-signature.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/email/reply-body.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/email/signature-suggestions.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/reply-tracker/draft-tracking.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        },
+        {
+          "file": "apps/web/utils/reply-tracker/generate-draft.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.signature through the generated client"
+        }
+      ]
+    },
+    {
+      "id": "inbox-zero-schema-02",
+      "answers": [
+        {
+          "file": "apps/web/app/api/user/email-account/route.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        },
+        {
+          "file": "apps/web/utils/actions/assess.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        },
+        {
+          "file": "apps/web/utils/actions/user.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        },
+        {
+          "file": "apps/web/utils/ai/reply/reply-memory.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        },
+        {
+          "file": "apps/web/utils/email-accounts.server.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        },
+        {
+          "file": "apps/web/utils/user/get.ts",
+          "verdict": "will_break",
+          "reason": "reads EmailAccount.writingStyle through the generated client"
+        }
+      ]
+    },
+    {
+      "id": "flask-import-01",
+      "answers": [
+        {
+          "file": "src/flask/app.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 38; from .helpers at line 39; from .helpers at line 40; from .helpers at line 41; from .helpers at line 42"
+        },
+        {
+          "file": "src/flask/blueprints.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 9"
+        },
+        {
+          "file": "src/flask/cli.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 24; from .helpers at line 25"
+        },
+        {
+          "file": "src/flask/ctx.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 13"
+        },
+        {
+          "file": "src/flask/sansio/app.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from ..helpers at line 25; from ..helpers at line 26"
+        },
+        {
+          "file": "src/flask/sansio/scaffold.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from ..helpers at line 18"
+        },
+        {
+          "file": "src/flask/templating.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 12"
+        },
+        {
+          "file": "src/flask/wrappers.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from .helpers at line 12"
+        },
+        {
+          "file": "tests/test_helpers.py",
+          "verdict": "will_break",
+          "reason": "imports src/flask/helpers.py's module: from flask.helpers at line 8"
+        }
+      ]
+    },
+    {
+      "id": "fastapi-import-01",
+      "answers": [
+        {
+          "file": "fastapi/openapi/utils.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 27"
+        },
+        {
+          "file": "fastapi/routing.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 68"
+        },
+        {
+          "file": "tests/test_dependencies_utils.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 1"
+        },
+        {
+          "file": "tests/test_multipart_installation.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 5"
+        },
+        {
+          "file": "tests/test_parameter_extraction.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 7"
+        },
+        {
+          "file": "tests/test_upload_file_read_position.py",
+          "verdict": "will_break",
+          "reason": "imports fastapi/dependencies/utils.py's module: from fastapi.dependencies.utils at line 6"
+        }
+      ]
+    },
+    {
+      "id": "poetry-import-01",
+      "answers": [
+        {
+          "file": "src/poetry/config/config.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 283"
+        },
+        {
+          "file": "src/poetry/console/application.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 26; from poetry.utils.helpers at line 27"
+        },
+        {
+          "file": "src/poetry/console/commands/build.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 17"
+        },
+        {
+          "file": "src/poetry/console/commands/self/self_command.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 20"
+        },
+        {
+          "file": "src/poetry/console/commands/self/show/plugins.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 59"
+        },
+        {
+          "file": "src/poetry/console/commands/show.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 298"
+        },
+        {
+          "file": "src/poetry/inspection/info.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 26"
+        },
+        {
+          "file": "src/poetry/installation/chef.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 11"
+        },
+        {
+          "file": "src/poetry/installation/chooser.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 14"
+        },
+        {
+          "file": "src/poetry/installation/executor.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 31; from poetry.utils.helpers at line 32; from poetry.utils.helpers at line 33; from poetry.utils.helpers at line 34"
+        },
+        {
+          "file": "src/poetry/installation/uninstaller.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 43"
+        },
+        {
+          "file": "src/poetry/masonry/builders/editable.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 21"
+        },
+        {
+          "file": "src/poetry/packages/direct_origin.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 15"
+        },
+        {
+          "file": "src/poetry/repositories/http_repository.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 41"
+        },
+        {
+          "file": "src/poetry/utils/cache.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 21"
+        },
+        {
+          "file": "src/poetry/utils/env/base_env.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 24; from poetry.utils.helpers at line 25"
+        },
+        {
+          "file": "src/poetry/utils/env/env_manager.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 36; from poetry.utils.helpers at line 37"
+        },
+        {
+          "file": "src/poetry/utils/env/site_packages.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 15; from poetry.utils.helpers at line 16; from poetry.utils.helpers at line 17"
+        },
+        {
+          "file": "src/poetry/vcs/git/backend.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 32"
+        },
+        {
+          "file": "tests/console/commands/test_build.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 18"
+        },
+        {
+          "file": "tests/utils/env/test_env_manager.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 28"
+        },
+        {
+          "file": "tests/utils/env/test_env.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 29"
+        },
+        {
+          "file": "tests/utils/test_download.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 20"
+        },
+        {
+          "file": "tests/utils/test_helpers.py",
+          "verdict": "will_break",
+          "reason": "imports src/poetry/utils/helpers.py's module: from poetry.utils.helpers at line 16; from poetry.utils.helpers at line 17; from poetry.utils.helpers at line 18; from poetry.utils.helpers at line 19; from poetry.utils.helpers at line 20; from poetry.utils.helpers at line 21"
+        }
+      ]
+    }
+  ]
+}
