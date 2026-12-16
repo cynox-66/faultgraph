@@ -11,7 +11,7 @@ Key written 2026-12-16. 11 verified cases, 9 judgement cases.
 
 | edge type | cases | will_break files | recall | precision | false not-affected | abstention | unanswered |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| env | 4 | 18 | 100.0% | 78.3% | 0.0% | 0.0% | 0 |
+| env | 4 | 14 | 100.0% | 100.0% | 0.0% | 39.1% | 0 |
 | config | 3 | 109 | 97.2% | 100.0% | 0.0% | 0.0% | 3 |
 | schema | 2 | 28 | 0.0% | - | 0.0% | - | 28 |
 

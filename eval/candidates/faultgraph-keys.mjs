@@ -68,11 +68,18 @@ for (const c of args.cases) {
       if (!byFile.has(r.file)) byFile.set(r.file, []);
       byFile.get(r.file).push(r);
     }
-    listed = [...byFile.entries()].map(([file, rs]) => ({
-      file,
-      verdict: 'will_break',
-      reason: `reads env key ${c.key} at line ${rs.map((r) => r.line).join(', ')} (${[...new Set(rs.map((r) => r.form))].join(', ')})`,
-    }));
+    // A typed env.KEY read stops compiling when the schema stops declaring the
+    // key: that is a break. A raw process.env.KEY read still compiles, and only
+    // breaks if the variable also leaves the environment, which is a different
+    // change. Saying so is the difference between an answer and a guess.
+    listed = [...byFile.entries()].map(([file, rs]) => {
+      const typed = rs.some((r) => r.form === 'typed-env');
+      const forms = [...new Set(rs.map((r) => r.form))].join(', ');
+      const lines = rs.map((r) => r.line).join(', ');
+      return typed
+        ? { file, verdict: 'will_break', reason: `reads env.${c.key} at line ${lines} (${forms}), which the schema would no longer declare` }
+        : { file, verdict: 'check_these', reason: `reads the key raw at line ${lines} (${forms}); it stops compiling only if the variable also leaves the environment` };
+    });
   } else {
     if (!c.subpath) throw new Error(`case ${c.id} needs --subpath`);
     const wanted = c.subpath.startsWith('./') ? c.subpath : `./${c.subpath}`;
