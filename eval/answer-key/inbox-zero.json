@@ -25,7 +25,13 @@
           "apps",
           "packages"
         ],
-        "note": "The oracle sees files under apps/ and packages/ that name the field. A field read through a broad include and then destructured elsewhere is the way this can undercount, which is why the candidate set is every file that writes the field name rather than a shorter list."
+        "note": "The oracle sees files under apps/ and packages/ that name the field. A field read through a broad include and then destructured elsewhere is the way this can undercount, which is why the candidate set is every file that writes the field name rather than a shorter list.",
+        "exclude": [
+          {
+            "file": "apps/web/app/(app)/[emailAccountId]/compose/find-signature-id.ts",
+            "reason": "gained a diagnostic that does not name signature (Parameter 'item' implicitly has an 'any' type.), so it is not called unaffected"
+          }
+        ]
       },
       "premise": [
         {
@@ -48,9 +54,19 @@
       },
       "expected": [
         {
+          "file": "apps/web/app/api/user/email-account/route.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
           "file": "apps/web/utils/actions/signature.ts",
           "verdict": "will_break",
           "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/actions/user.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
         },
         {
           "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
@@ -83,7 +99,7 @@
           "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'signature' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
         }
       ],
-      "scope_note": "The client was generated twice with the field line reads `signature                      String? // User's email signature from provider or manually set` and has no @map directive, and the 17 files that name .signature were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 7 file(s) break and are the expected set."
+      "scope_note": "The client was generated twice with the field line reads `signature                      String? // User's email signature from provider or manually set` and has no @map directive, and the 150 files that name .signature were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 9 file(s) break and are the expected set; 1 could not be resolved whole and are listed under scope.exclude."
     },
     {
       "id": "inbox-zero-schema-02",
@@ -117,9 +133,19 @@
       },
       "expected": [
         {
+          "file": "apps/web/app/api/user/email-account/route.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
           "file": "apps/web/utils/actions/assess.ts",
           "verdict": "will_break",
           "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
+          "file": "apps/web/utils/actions/user.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
         },
         {
           "file": "apps/web/utils/ai/assistant/tools/settings/shared.ts",
@@ -132,12 +158,17 @@
           "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
         },
         {
+          "file": "apps/web/utils/email-accounts.server.ts",
+          "verdict": "will_break",
+          "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+        },
+        {
           "file": "apps/web/utils/user/get.ts",
           "verdict": "will_break",
           "reason": "stops compiling against the generated client: Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
         }
       ],
-      "scope_note": "The client was generated twice with the field line reads `writingStyle                   String?` and has no @map directive, and the 7 files that name .writingStyle were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 4 file(s) break and are the expected set."
+      "scope_note": "The client was generated twice with the field line reads `writingStyle                   String?` and has no @map directive, and the 39 files that name .writingStyle were compiled against each under apps/web/tsconfig.json (TypeScript 5.9.3); only the diagnostics the rename caused count, so the app's unrelated missing dependencies cancel. 7 file(s) break and are the expected set."
     }
   ]
 }

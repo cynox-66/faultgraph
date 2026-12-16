@@ -13,22 +13,34 @@
   ],
   "typescript": "5.9.3",
   "tsconfig": "apps/web/tsconfig.json",
-  "ran_at": "2026-12-16T07:23:03.037Z",
+  "ran_at": "2026-12-16T18:38:26.086Z",
   "scanned_files": 4282,
-  "candidates": 7,
-  "baseline_diagnostics": 958,
+  "candidates": 39,
+  "baseline_diagnostics": 1440,
   "totals": {
-    "candidates": 7,
-    "will_break": 4,
-    "not_affected": 3,
+    "candidates": 39,
+    "will_break": 7,
+    "not_affected": 32,
     "unresolved": 0
   },
   "will_break": [
+    {
+      "file": "apps/web/app/api/user/email-account/route.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
     {
       "file": "apps/web/utils/actions/assess.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
         "Property 'writingStyle' does not exist on type '{ userId: string; email: string; id: string; createdAt: Date; updatedAt: Date; name: string | null; image: string | null; about: string | null; multiRuleSelectionEnabled: boolean; ... 55 more ...; accountId: string; }'.",
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
+      ]
+    },
+    {
+      "file": "apps/web/utils/actions/user.ts",
+      "diagnostics": [
         "Object literal may only specify known properties, and 'writingStyle' does not exist in type '((Without<EmailAccountUpdateInput, EmailAccountUncheckedUpdateInput> & EmailAccountUncheckedUpdateInput) | (Without<...> & EmailAccountUpdateInput)) & object'."
       ]
     },
@@ -46,6 +58,12 @@
       ]
     },
     {
+      "file": "apps/web/utils/email-accounts.server.ts",
+      "diagnostics": [
+        "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'."
+      ]
+    },
+    {
       "file": "apps/web/utils/user/get.ts",
       "diagnostics": [
         "Object literal may only specify known properties, and 'writingStyle' does not exist in type 'EmailAccountSelect<DefaultArgs>'.",
@@ -55,13 +73,100 @@
   ],
   "not_affected": [
     {
+      "file": "apps/web/__tests__/ai-regression/reply/draft-follow-up.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/ai-regression/reply/draft-reply.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-core-tools.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-memory-safety.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-progressive-disclosure.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-rule-diagnosis.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/assistant-chat-settings-memory.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/draft-reply-aliases.test.ts"
+    },
+    {
       "file": "apps/web/__tests__/eval/draft-reply-voice.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/draft-reply.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/harness/draft-reply-schema.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/meeting-follow-up-draft.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/reply-guidance-grounding.test.ts"
+    },
+    {
+      "file": "apps/web/__tests__/eval/reply-memory.test.ts"
     },
     {
       "file": "apps/web/__tests__/playwright/emulated/automation/automation-tabs-test-helpers.ts"
     },
     {
+      "file": "apps/web/__tests__/playwright/emulated/automation/settings-controls.spec.ts"
+    },
+    {
+      "file": "apps/web/__tests__/playwright/emulated/setup/auth.setup.ts"
+    },
+    {
       "file": "apps/web/app/(app)/[emailAccountId]/assistant/settings/WritingStyleSetting.tsx"
+    },
+    {
+      "file": "apps/web/utils/actions/persona-background.test.ts"
+    },
+    {
+      "file": "apps/web/utils/actions/user.validation.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/assistant/chat-settings-tools.test.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/helpers.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/meeting-recorder/draft-meeting-follow-up.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/draft-context-metadata.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/draft-follow-up.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/draft-reply.formatting.test.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/draft-reply.ts"
+    },
+    {
+      "file": "apps/web/utils/ai/reply/extract-reply-memories.ts"
+    },
+    {
+      "file": "apps/web/utils/follow-up/generate-draft.ts"
+    },
+    {
+      "file": "apps/web/utils/meeting-recorder/process-meeting.ts"
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/generate-draft.test.ts"
+    },
+    {
+      "file": "apps/web/utils/reply-tracker/generate-draft.ts"
     }
   ],
   "unresolved": []

@@ -139,8 +139,11 @@ for (const root of args.include) {
 }
 
 // A coarse pre-filter: a file that never writes the field's name cannot be
-// broken by renaming it. The compiler decides the rest.
-const fieldPattern = new RegExp(`\\.${args.field}\\b`);
+// broken by renaming it. It matches the bare name, not `.field`: a Prisma select
+// names a field as an object key (`select: { signature: true }`), which has no
+// dot in front of it, and the first version of this filter missed exactly those
+// files. The compiler decides the rest.
+const fieldPattern = new RegExp(`\\b${args.field}\\b`);
 const candidates = [];
 for (const file of scanned) {
   let source;

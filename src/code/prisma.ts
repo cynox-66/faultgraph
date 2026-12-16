@@ -195,6 +195,22 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
     if (!source.includes(field)) continue;
     const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
     const reads: { line: number; shape: string }[] = [];
+    // A select is often built once and reused: `const baseSelect = { signature: true }`
+    // passed later as `select: baseSelect`. The field is named in the declaration,
+    // not at the call, so the declaration is resolved by name.
+    const objectConsts = new Map<string, ts.ObjectLiteralExpression>();
+    const collectConsts = (node: ts.Node): void => {
+      if (
+        ts.isVariableDeclaration(node) &&
+        ts.isIdentifier(node.name) &&
+        node.initializer !== undefined &&
+        ts.isObjectLiteralExpression(node.initializer)
+      ) {
+        objectConsts.set(node.name.text, node.initializer);
+      }
+      ts.forEachChild(node, collectConsts);
+    };
+    collectConsts(sf);
     // The object has to reach a Prisma call, not merely look like one: a test's
     // `expect.objectContaining({ select: { field: true } })` is a description of
     // a call, and renaming the field does not break it.
@@ -210,6 +226,34 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
       return false;
     };
     const visit = (node: ts.Node): void => {
+      // `select: baseSelect` is a property assignment whose value is an identifier.
+      if (ts.isPropertyAssignment(node) && (ts.isIdentifier(node.name) || ts.isStringLiteral(node.name))) {
+        const key = node.name.text;
+        if (PRISMA_ARG_KEYS.has(key) && ts.isIdentifier(node.initializer)) {
+          const declared = objectConsts.get(node.initializer.text);
+          if (declared !== undefined) {
+            let reaches = false;
+            let up: ts.Node | undefined = node.parent;
+            while (up !== undefined) {
+              if (ts.isCallExpression(up)) {
+                reaches = /(prisma|db|tx)\s*\.|\$transaction\s*\(/.test(up.expression.getText());
+                break;
+              }
+              if (ts.isFunctionLike(up) || ts.isSourceFile(up)) break;
+              up = up.parent;
+            }
+            if (reaches) {
+              for (const prop of declared.properties) {
+                if (!ts.isPropertyAssignment(prop)) continue;
+                const name = ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name) ? prop.name.text : null;
+                if (name !== field) continue;
+                const line = sf.getLineAndCharacterOfPosition(prop.getStart()).line + 1;
+                reads.push({ line, shape: `${key}: ${node.initializer.text} (declared at line ${line})` });
+              }
+            }
+          }
+        }
+      }
       if (ts.isObjectLiteralExpression(node)) {
         const parent = node.parent;
         const parentKey =
@@ -218,6 +262,14 @@ export function prismaFieldReaders(root: string, model: string, field: string): 
             : null;
         if (parentKey !== null && PRISMA_ARG_KEYS.has(parentKey) && insidePrismaCall(node)) {
           for (const prop of node.properties) {
+            // `data: { signature }` is a shorthand property: the field is named
+            // once, as the property itself, and a rename breaks it the same way.
+            if (ts.isShorthandPropertyAssignment(prop)) {
+              if (prop.name.text !== field) continue;
+              const line = sf.getLineAndCharacterOfPosition(prop.getStart()).line + 1;
+              reads.push({ line, shape: `${parentKey}: { ${field} } (shorthand)` });
+              continue;
+            }
             if (!ts.isPropertyAssignment(prop)) continue;
             const name = ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name) ? prop.name.text : null;
             if (name !== field) continue;
