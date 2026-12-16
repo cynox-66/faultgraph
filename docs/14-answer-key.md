@@ -508,4 +508,21 @@ row is no longer provisional.
 
 Nine of the tool's answers land on files the oracle could not resolve whole.
 They are scored neither way rather than counted as false positives, and the
-`outOfScope` count in the JSON report says how many.
+report prints that count as `excluded`, per case and per edge type, because an
+exclusion that grows past a small fraction of the answers has stopped being a
+scoping decision and become a place wrong answers go to hide.
+
+### How much of the key is verified
+
+The launch rule is 85% of the headline cases independently verified, with at
+least three verified per edge type. The report prints both, so a share carried
+by one edge type cannot pass for the rule:
+
+```
+verified share: 14 of 23 cases (60.9%); per edge type: import 10/10, raw_sql 4/4, env 0/4, config 0/3, schema 0/2
+```
+
+Two of the five edge types are done. `env`, `config` and `schema` have no
+verified case at all, and `schema` is the Prisma edge stage three has not built
+yet, so the 60.9% is the honest distance to the 85: three edge types still need
+an oracle that does not read faultgraph before they can count.
