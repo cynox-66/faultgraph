@@ -52,6 +52,7 @@ function printUsage(): void {
       '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]\n' +
       '  npm run code:sql -- <dir> [--table t --column c] [--out sql.json]\n' +
       '  npm run check -- <dir> --base <ref> [--json]\n' +
+      '  npm run hook -- [--graph codegraph.json] [--root dir] < tool-call.json\n' +
       '    (exit 0 nothing breaks, 1 a proven break, 6 could not prove either way, 2 usage, 3 bad git/root)'
   );
 }
@@ -340,6 +341,7 @@ export function runTypeCheckCommand(args: string[]): number {
   process.stdout.write(typeCheckText(result, changed));
   return 0;
 }
+
 
 const MAX_FIELD_READER_LOOKUPS = 40;
 const MAX_COLUMN_READER_LOOKUPS = 40;
@@ -927,7 +929,10 @@ async function runPythonCommand(argv: string[]): Promise<number> {
 async function main(): Promise<void> {
   const [sub, ...rest] = process.argv.slice(2);
   let code = 2;
-  if (sub === 'check') {
+  if (sub === 'hook') {
+    const { runHookCommand } = await import('./hookMain.js');
+    code = await runHookCommand(rest);
+  } else if (sub === 'check') {
     code = await runCheckCommand(rest);
   } else if (sub === 'scan') {
     code = await runScanCommand(rest);

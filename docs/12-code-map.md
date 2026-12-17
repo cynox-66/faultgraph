@@ -66,6 +66,14 @@ Exit codes: `0` nothing proven to break and nothing outstanding, `1` at least on
 
 `.github/actions/check` wraps the command for CI: it posts one comment with the verdicts and their `file:line` evidence and fails the job only on a proven break, never on an abstention unless `fail-on-abstain` is set.
 
+## `hook`: the same answer while an agent is still running
+
+`faultgraph-hook` (or `faultgraph hook`) is a PostToolUse hook. It reads the harness's tool-call JSON on stdin, takes the file the call wrote, and prints one note naming the files that import it, read from a graph that already exists. It never scans: a hook that blocks a tool call to do work of its own is worse than no hook.
+
+It is silent by default: not a write, no importers, or a file the graph does not contain all print nothing. A graph older than the edit adds one line saying the answer may be out of date, and a missing graph prints one line on stderr telling the user how to create one. Nothing unresolved is ever hidden: the note states how many imports in the repository did not resolve, so an agent cannot read silence as safety.
+
+The output carries `overwriteResult` (Antigravity's PostToolUse contract) and `hookSpecificOutput.additionalContext` (Claude Code's) with the same text. Cost measured on documenso, 2,500 files and a 13.5 MB graph: 72-75 ms per edit, 20 ms for a call that did not write.
+
 ## What is NOT followed (known blind spots)
 
 Not followed:
