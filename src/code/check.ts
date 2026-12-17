@@ -285,6 +285,44 @@ function checkExportSurface(
   }
 }
 
+/** The changed files a git range touched, as file ids both graphs can name. */
+export function changedFiles(base: CodeGraph, head: CodeGraph): string[] {
+  const baseDigests = new Map<string, string>();
+  for (const file of base.files) baseDigests.set(file.id, file.digest);
+  const out: string[] = [];
+  for (const file of head.files) {
+    if (baseDigests.get(file.id) !== file.digest) out.push(file.id);
+  }
+  const headIds = new Set(head.files.map((f) => f.id));
+  for (const file of base.files) {
+    if (!headIds.has(file.id)) out.push(file.id);
+  }
+  return out.sort();
+}
+
+/**
+ * The edge families this command does not read, but only when the change
+ * actually touches them.
+ *
+ * Saying "Prisma and SQL are not covered" on every run would make exit 0
+ * unreachable, which teaches the user to ignore the verdict. A change that
+ * touches no schema and no SQL has no uncovered family, so it stays a clean 0.
+ */
+export function uncoveredFamilyAbstentions(changed: readonly string[]): string[] {
+  const out: string[] = [];
+  if (changed.some((f) => f.endsWith('.prisma') || /(^|\/)schema\.prisma$/.test(f))) {
+    out.push(
+      'This change touches a Prisma schema. Prisma field removals are read by `prisma` but are not part of this check, so a field consumer is not covered.'
+    );
+  }
+  if (changed.some((f) => f.endsWith('.sql') || /(^|\/)migrations\//.test(f))) {
+    out.push(
+      'This change touches SQL. Raw SQL column renames are read by `sql` but are not part of this check, so a statement reading a renamed column is not covered.'
+    );
+  }
+  return out;
+}
+
 /** Removed env keys and unpublished package subpaths, with the files that still use them. */
 export function checkKeys(
   baseKeys: KeyScan,
@@ -391,9 +429,6 @@ export function checkGraphs(
 
 /** Families this command reads today, and the ones it does not. */
 export const CHECK_COVERED_FAMILIES: readonly CheckFamily[] = ['import', 'export', 'env', 'config'];
-
-export const CHECK_ABSTAIN_LINE =
-  'Not covered by this check, so not proven either way: Prisma field removals, raw SQL column renames, and non-JS/TS languages.';
 
 export function checkExitCode(report: CheckReport): number {
   if (report.findings.some((f) => f.verdict === 'will_break')) return 1;

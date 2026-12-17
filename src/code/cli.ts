@@ -23,11 +23,12 @@ import { readColumnMap, readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import { pyImporters, pyModuleOf, scanPython } from './python.js';
 import {
-  CHECK_ABSTAIN_LINE,
+  changedFiles,
   checkExitCode,
   checkGraphs,
   checkKeys,
   checkReportText,
+  uncoveredFamilyAbstentions,
 } from './check.js';
 import type { CodeGraph } from './types.js';
 import {
@@ -438,8 +439,9 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
     const headKeys = scanKeys(target);
 
     const headIds = new Set(headScan.graph.files.map((f) => f.id));
+    const changed = changedFiles(baseScan.graph, headScan.graph);
     const report = checkGraphs(baseScan.graph, headScan.graph, {
-      abstentions: [CHECK_ABSTAIN_LINE],
+      abstentions: uncoveredFamilyAbstentions(changed),
     });
     const keyFindings = checkKeys(baseKeys, headKeys, headIds);
     if (keyFindings.length > 0) {
@@ -457,7 +459,17 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
 
     if (json) {
       process.stdout.write(
-        `${JSON.stringify({ base: baseSha.out, head: headSha.out, dirty: dirty.out.length > 0, ...report }, null, 2)}\n`
+        `${JSON.stringify(
+          {
+            base: baseSha.out,
+            head: headSha.out,
+            dirty: dirty.out.length > 0,
+            exit_code: checkExitCode(report),
+            ...report,
+          },
+          null,
+          2
+        )}\n`
       );
     } else {
       process.stdout.write(checkReportText(report, header));

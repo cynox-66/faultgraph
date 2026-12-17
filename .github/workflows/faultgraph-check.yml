@@ -1,0 +1,35 @@
+name: faultgraph check
+
+# Runs the same command a reviewer would run by hand, against the pull request's
+# base, and posts one comment with the verdicts and their file:line evidence.
+# The job fails only when a break is proven; when the check cannot prove the
+# change safe it says so in the comment rather than showing a green tick.
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: faultgraph-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: check (base ${{ github.base_ref }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: faultgraph check
+        uses: ./.github/actions/check
+        with:
+          base: origin/${{ github.base_ref }}
+          dir: .
+          comment: 'true'
