@@ -235,9 +235,15 @@ describe('T20 Codebase extractor, resolver, config, limits, and cancellation', (
     assert.equal(validateCodeGraph(graph).ok, true);
     assert.equal(graph.config.workspaces_detected, true);
     assert.equal(graph.config.workspace_packages.includes('@mono/ui'), true);
+    // A workspace package with an index.ts entry now resolves; it is a graph
+    // edge, not an unresolved import.
+    assert.equal(
+      graph.edges.some((e) => e.from === 'src/app.ts' && e.to === 'packages/ui/index.ts'),
+      true
+    );
     assert.equal(
       graph.unresolved.some((u) => u.class === 'workspace-package' && u.specifier === '@mono/ui'),
-      true
+      false
     );
     assert.equal(graph.skipped.symlinks, 1);
     assert.equal(graph.skipped.over_file_cap, 1);
@@ -249,6 +255,108 @@ describe('T20 Codebase extractor, resolver, config, limits, and cancellation', (
     assert.equal(graph.stats.parse_error_files, 1);
     // Broken empty import specifier must NOT produce an empty-specifier edge
     assert.equal(graph.edges.some((e) => e.from === 'src/broken.ts' && e.to === ''), false);
+  });
+
+  it('resolves workspace imports through pnpm-workspace.yaml, the exports map, entry points and .js-to-.ts', async () => {
+    const root = makeTempProject({
+      // No `workspaces` field at all: pnpm-only monorepos declare the list in the yaml.
+      'package.json': JSON.stringify({ name: 'mono-pnpm', private: true }),
+      'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n  - 'apps/*'\n  - '!**/test/**'\n",
+      'packages/ui/package.json': JSON.stringify({
+        name: '@mono/ui',
+        exports: {
+          '.': { types: './src/index.ts', import: './src/index.ts' },
+          './button': { import: './src/button.ts', types: './src/button.ts' },
+          './widgets/*': './src/widgets/*.ts',
+          './dist-only': './dist/missing.js',
+        },
+      }),
+      'packages/ui/src/index.ts': 'export const ui = 1;\n',
+      'packages/ui/src/button.ts': 'export const button = 1;\n',
+      'packages/ui/src/widgets/card.ts': 'export const card = 1;\n',
+      // Entry-point fallback: `main` names a source file, no exports map.
+      'apps/web/package.json': JSON.stringify({ name: '@mono/web', main: './src/index.ts' }),
+      'apps/web/src/index.ts': 'export const web = 1;\n',
+      // Subpath through the package directory, plus the NodeNext `.js` -> `.ts` form.
+      'packages/lib/package.json': JSON.stringify({ name: '@mono/lib', main: './index.ts' }),
+      'packages/lib/index.ts': 'export const lib = 1;\n',
+      'packages/lib/server-only/db.ts': 'export const db = 1;\n',
+      'src/app.ts': [
+        'import { ui } from "@mono/ui";',
+        'import { button } from "@mono/ui/button";',
+        'import { card } from "@mono/ui/widgets/card";',
+        'import { missing } from "@mono/ui/dist-only";',
+        'import { web } from "@mono/web";',
+        'import { lib } from "@mono/lib";',
+        'import { db } from "@mono/lib/server-only/db.js";',
+      ].join('\n') + '\n',
+    });
+
+    const { graph } = await scanCodebase(nodeFs(root), { rootLabel: 'mono-pnpm' });
+    assert.equal(validateCodeGraph(graph).ok, true);
+    assert.equal(graph.config.workspaces_detected, true);
+    assert.equal(graph.config.workspace_packages.includes('@mono/ui'), true);
+    assert.equal(graph.config.workspace_packages.includes('@mono/web'), true);
+    assert.equal(graph.warnings.some((w) => w.includes('pnpm-workspace.yaml')), true);
+
+    const targets = graph.edges.filter((e) => e.from === 'src/app.ts').map((e) => e.to).sort();
+    assert.deepEqual(targets, [
+      'apps/web/src/index.ts',
+      'packages/lib/index.ts',
+      'packages/lib/server-only/db.ts',
+      'packages/ui/src/button.ts',
+      'packages/ui/src/index.ts',
+      'packages/ui/src/widgets/card.ts',
+    ]);
+    // An exports target that names build output the checkout does not contain stays
+    // unresolved: there is no file to point at, and guessing one would be a false edge.
+    assert.equal(
+      graph.unresolved.some(
+        (u) => u.class === 'workspace-package' && u.specifier === '@mono/ui/dist-only'
+      ),
+      true
+    );
+  });
+
+  it('resolves a package\'s own `paths`/`baseUrl` tsconfig for files inside that package', async () => {
+    const root = makeTempProject({
+      'package.json': JSON.stringify({ name: 'mono-nested-config', private: true }),
+      'pnpm-workspace.yaml': "packages:\n  - 'packages/*'\n",
+      // The scan root has no tsconfig; the package does, and its `src/*` alias is
+      // how every import inside it is written.
+      'packages/api/package.json': JSON.stringify({ name: '@mono/api', main: './src/index.ts' }),
+      'packages/api/tsconfig.json': JSON.stringify({
+        compilerOptions: { paths: { 'src/*': ['./src/*'] } },
+        include: ['src'],
+      }),
+      'packages/api/src/index.ts': 'export const api = 1;\n',
+      'packages/api/src/util.ts': 'export const util = 1;\n',
+      'packages/api/src/route.ts': 'import { util } from "src/util.js"; export const route = util;\n',
+      'packages/api/src/index2.ts': 'import { api } from "@mono/api"; export const x = api;\n',
+    });
+
+    const { graph } = await scanCodebase(nodeFs(root), { rootLabel: 'mono-nested-config' });
+    assert.equal(validateCodeGraph(graph).ok, true);
+    assert.equal(
+      graph.edges.some((e) => e.from === 'packages/api/src/route.ts' && e.to === 'packages/api/src/util.ts'),
+      true
+    );
+    assert.equal(
+      graph.edges.some((e) => e.from === 'packages/api/src/index2.ts' && e.to === 'packages/api/src/index.ts'),
+      true
+    );
+    assert.equal(graph.warnings.some((w) => w.includes('packages/api/tsconfig.json')), true);
+  });
+
+  it('says so when a scan resolves no import edge at all instead of looking healthy', async () => {
+    const root = makeTempProject({
+      'src/a.ts': 'import { z } from "zod";\nexport const a = z;\n',
+      'src/b.ts': 'import { y } from "left-pad";\nexport const b = y;\n',
+    });
+    const { graph } = await scanCodebase(nodeFs(root), { rootLabel: 'empty-graph' });
+    assert.equal(validateCodeGraph(graph).ok, true);
+    assert.equal(graph.stats.edges, 0);
+    assert.equal(graph.warnings.some((w) => w.includes('This graph is empty')), true);
   });
 
   it('enforces hard caps (truncated: true), cooperative deadline & AbortSignal in discovery and file loop, and loadability trimming', async () => {

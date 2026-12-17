@@ -8,6 +8,11 @@ import {
 } from './extract.js';
 import { decodeUtf8Text, type ScanFs } from './fs.js';
 import {
+  buildWorkspaceMap,
+  workspaceCandidates,
+  type WorkspaceManifest,
+} from './workspaces.js';
+import {
   CODE_EXTRACTOR_NAME,
   CODE_EXTRACTOR_VERSION,
   CODE_LIMITS,
@@ -359,51 +364,28 @@ export async function scanCodebase(
   const declaredDeps = extractDeclaredDeps(rootPkg);
   const hasNodeModulesAtRoot = scanFs.isDir('node_modules');
 
-  // Detect workspaces ("dir/*" and exact directory patterns only)
-  const workspacePackageSet = new Set<string>();
-  let workspacesDetected = false;
-  if (rootPkg && rootPkg.workspaces !== undefined) {
-    let patterns: string[] = [];
-    if (Array.isArray(rootPkg.workspaces)) {
-      patterns = rootPkg.workspaces.filter((p): p is string => typeof p === 'string');
-    } else if (
-      typeof rootPkg.workspaces === 'object' &&
-      rootPkg.workspaces !== null &&
-      Array.isArray((rootPkg.workspaces as Record<string, unknown>).packages)
-    ) {
-      patterns = ((rootPkg.workspaces as Record<string, unknown>).packages as unknown[]).filter(
-        (p): p is string => typeof p === 'string'
-      );
-    }
-    if (patterns.length > 0) {
-      workspacesDetected = true;
-      for (const rawPat of patterns) {
-        const pat = rawPat.trim().replace(/^\.\//, '').replace(/\/+$/, '');
-        if (!pat || pat.includes('..') || pat.startsWith('/')) continue;
-        if (pat.endsWith('/*')) {
-          const parentDir = pat.slice(0, -2);
-          if (!scanFs.isDir(parentDir)) continue;
-          const entries = scanFs.list(parentDir).sort((a, b) => compareLex(a.name, b.name));
-          for (const entry of entries) {
-            if (entry.kind !== 'dir') continue;
-            const wsPkgPath = parentDir ? `${parentDir}/${entry.name}/package.json` : `${entry.name}/package.json`;
-            const wsPkg = parseJsonSafe(budgetedReadText(wsPkgPath, limits.max_file_bytes));
-            if (wsPkg && typeof wsPkg.name === 'string' && wsPkg.name.trim()) {
-              workspacePackageSet.add(wsPkg.name.trim());
-            }
-          }
-        } else if (!pat.includes('*')) {
-          const wsPkgPath = `${pat}/package.json`;
-          const wsPkg = parseJsonSafe(budgetedReadText(wsPkgPath, limits.max_file_bytes));
-          if (wsPkg && typeof wsPkg.name === 'string' && wsPkg.name.trim()) {
-            workspacePackageSet.add(wsPkg.name.trim());
-          }
-        }
-      }
-      addWarning(
-        'Workspaces detected; cross-package workspace resolution through package.json exports is not followed in v1.'
-      );
-    }
+  // Workspace packages: names, directories and manifests, from both the
+  // package.json `workspaces` field and pnpm-workspace.yaml (immich, formbricks
+  // and supabase declare the list only in the yaml).
+  const workspaceMap = buildWorkspaceMap(
+    {
+      list: (dir) => scanFs.list(dir),
+      readText: (rel) => budgetedReadText(rel, limits.max_file_bytes),
+      isDir: (dir) => scanFs.isDir(dir),
+    },
+    { rootManifest: rootPkg }
+  );
+  const workspacesDetected = workspaceMap.detected;
+  const workspacePackageSet = new Set<string>(workspaceMap.packages.keys());
+  if (workspacesDetected) {
+    addWarning(
+      `Workspaces detected (${workspaceMap.sources.join(' + ')}); workspace imports are resolved through each package's exports map, its types/main entry, or a direct subpath.`
+    );
+  }
+  if (workspaceMap.truncated) {
+    addWarning(
+      'Workspace package list stopped at the directory walk cap; some workspace packages may be missing.'
+    );
   }
 
   // Step 1: Cooperative deterministic directory discovery
@@ -693,6 +675,80 @@ export async function scanCodebase(
     compilerOptions
   );
 
+  // A monorepo's packages each carry their own tsconfig, and that config is
+  // where `baseUrl`/`paths` live: immich's server imports `src/utils/misc.js`,
+  // which only resolves through server/tsconfig.json `paths`. Reading the root
+  // config alone makes every such import unresolvable when the scan root is the
+  // repository root, which is exactly how `scan .` went blind on a monorepo.
+  //
+  // A nested config is used only when it parses without errors, so a config
+  // that extends a workspace package that is not installed (documenso's
+  // `@documenso/tsconfig/*`) leaves the root settings in place instead of
+  // silently resolving with half a config.
+  interface PackageConfig {
+    path: string;
+    options: ts.CompilerOptions;
+    usesNodeNext: boolean;
+    cache: ts.ModuleResolutionCache;
+  }
+  const packageConfigCache = new Map<string, PackageConfig | null>();
+  const packageConfigsApplied = new Set<string>();
+
+  const parsePackageConfig = (relConfigPath: string): PackageConfig | null => {
+    const virtualPath = toVirtualPath(relConfigPath);
+    const readRes = ts.readConfigFile(virtualPath, parseConfigHost.readFile);
+    if (readRes.error || !readRes.config) return null;
+    const dir = path.posix.dirname(relConfigPath);
+    const parsed = ts.parseJsonConfigFileContent(
+      readRes.config,
+      parseConfigHost,
+      toVirtualPath(dir === '.' ? '' : dir),
+      undefined,
+      virtualPath
+    );
+    for (const diag of parsed.errors) {
+      if (diag.code === 18003) continue;
+      return null;
+    }
+    const options: ts.CompilerOptions = {
+      ...parsed.options,
+      allowJs: true,
+      noEmit: true,
+    };
+    if (!options.paths && !options.baseUrl) return null;
+    return {
+      path: relConfigPath,
+      options,
+      usesNodeNext:
+        options.moduleResolution === ts.ModuleResolutionKind.Node16 ||
+        options.moduleResolution === ts.ModuleResolutionKind.NodeNext,
+      cache: ts.createModuleResolutionCache(
+        VIRTUAL_ROOT,
+        (f) => f,
+        options
+      ),
+    };
+  };
+
+  const getPackageConfig = (relDir: string): PackageConfig | null => {
+    const cached = packageConfigCache.get(relDir);
+    if (cached !== undefined) return cached;
+    let result: PackageConfig | null = null;
+    let cur = relDir;
+    while (cur) {
+      const candidate = `${cur}/tsconfig.json`;
+      if (scanFs.exists(candidate) && !scanFs.isDir(candidate)) {
+        result = parsePackageConfig(candidate);
+        break;
+      }
+      const slash = cur.lastIndexOf('/');
+      cur = slash === -1 ? '' : cur.slice(0, slash);
+    }
+    packageConfigCache.set(relDir, result);
+    if (result) packageConfigsApplied.add(result.path);
+    return result;
+  };
+
   // Step 3: Read each discovered file ONCE (digest + decode + AST extract)
   const files: CodeGraphFile[] = [];
   const fileSet = new Set<string>();
@@ -795,6 +851,33 @@ export async function scanCodebase(
     edgeDedup.set(key, edge);
   };
 
+  // A workspace import names a package, not a path. Turn it into the files it
+  // could mean and take the first one this scan actually read, so a candidate
+  // that is not in the graph can never become an edge. Cached per specifier:
+  // a monorepo repeats the same import thousands of times.
+  const workspaceResolutionCache = new Map<string, string | null>();
+  const resolveWorkspaceImport = (
+    spec: string,
+    pkg: WorkspaceManifest
+  ): string | null => {
+    const cacheKey = `${pkg.dir}\u0000${spec}`;
+    const cached = workspaceResolutionCache.get(cacheKey);
+    if (cached !== undefined) return cached;
+    let hit: string | null = null;
+    for (const candidate of workspaceCandidates(spec, pkg)) {
+      if (fileSet.has(candidate)) {
+        hit = candidate;
+        break;
+      }
+      if (scanFs.exists(candidate) && !scanFs.isDir(candidate)) {
+        hit = candidate;
+        break;
+      }
+    }
+    workspaceResolutionCache.set(cacheKey, hit);
+    return hit;
+  };
+
   for (let i = 0; i < files.length; i++) {
     if (i > 0 && i % 50 === 0) {
       await yieldEventLoop();
@@ -886,8 +969,12 @@ export async function scanCodebase(
         break;
       }
 
+      const packageConfig = getPackageConfig(relDir);
+      const fileCompilerOptions = packageConfig ? packageConfig.options : compilerOptions;
+      const fileUsesNodeNext = packageConfig ? packageConfig.usesNodeNext : usesNodeNext;
+
       let resolutionMode: ts.ResolutionMode = undefined;
-      if (usesNodeNext) {
+      if (fileUsesNodeNext) {
         if (file.ext === '.cts' || file.ext === '.cjs' || ref.kind === 'require' || ref.kind === 'import-equals') {
           resolutionMode = ts.ModuleKind.CommonJS;
         } else if (file.ext === '.mts' || file.ext === '.mjs') {
@@ -903,9 +990,9 @@ export async function scanCodebase(
       const resolved = ts.resolveModuleName(
         spec,
         containingVirtual,
-        compilerOptions,
+        fileCompilerOptions,
         resolutionHost,
-        moduleResolutionCache,
+        packageConfig ? packageConfig.cache : moduleResolutionCache,
         undefined,
         resolutionMode
       );
@@ -971,7 +1058,29 @@ export async function scanCodebase(
       const pkgName = extractPackageName(spec);
 
       // (9) Workspace package (checked BEFORE declared/undeclared)
-      if (workspacePackageSet.has(pkgName)) {
+      const workspacePkg = workspaceMap.packages.get(pkgName);
+      if (workspacePkg) {
+        const resolvedRel = resolveWorkspaceImport(spec, workspacePkg);
+        if (resolvedRel !== null) {
+          if (fileSet.has(resolvedRel)) {
+            recordEdge({
+              from: file.id,
+              to: resolvedRel,
+              kind: ref.kind,
+              type_only: ref.type_only,
+              line: ref.line,
+            });
+            continue;
+          }
+          if (isDeclarationFileName(resolvedRel)) {
+            declarationImports += 1;
+            continue;
+          }
+          if (resolvedRel.toLowerCase().endsWith('.json')) {
+            jsonImports += 1;
+            continue;
+          }
+        }
         recordUnresolved(file.id, spec, 'workspace-package', ref.line);
         continue;
       }
@@ -988,6 +1097,31 @@ export async function scanCodebase(
       recordExternal(pkgName, file.id, 'undeclared');
       recordUnresolved(file.id, spec, 'bare-undeclared', ref.line);
     }
+  }
+
+  if (packageConfigsApplied.size > 0) {
+    const applied = [...packageConfigsApplied].sort(compareLex);
+    addWarning(
+      `Resolution used ${applied.length} package tsconfig(s) in addition to the scan root: ${applied.slice(0, 5).join(', ')}${applied.length > 5 ? ', ...' : ''}.`
+    );
+  }
+
+  // An empty graph must not look like a healthy one. A scan that resolved no
+  // edge at all says so, because "nothing depends on anything" is never the
+  // right reading of a graph that could not follow a single import.
+  const resolvedEdgeCount = edgeDedup.size;
+  if (files.length > 0 && resolvedEdgeCount === 0 && unresolvedList.length > 0) {
+    addWarning(
+      `No import edge resolved across ${files.length} scanned file(s) (${unresolvedList.length} import(s) unresolved). This graph is empty: it means the imports could not be followed, not that nothing depends on anything.`
+    );
+  } else if (
+    files.length >= 50 &&
+    resolvedEdgeCount > 0 &&
+    resolvedEdgeCount * 20 < files.length
+  ) {
+    addWarning(
+      `Only ${resolvedEdgeCount} import edge(s) resolved across ${files.length} scanned file(s) (${unresolvedList.length} unresolved). Coverage is low; treat this graph as incomplete.`
+    );
   }
 
   if (overFileCapSkipped > 0) {

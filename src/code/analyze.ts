@@ -923,7 +923,7 @@ export function coverageSummary(graph: CodeGraph): string {
     }
     if (unresolvedCounts['workspace-package'] > 0) {
       parts.push(
-        `workspace-package=${unresolvedCounts['workspace-package']} (workspace package not followed in v1)`
+        `workspace-package=${unresolvedCounts['workspace-package']} (workspace package: no entry point or subpath file found in the checkout)`
       );
     }
     if (unresolvedCounts['computed-dynamic'] > 0) {
