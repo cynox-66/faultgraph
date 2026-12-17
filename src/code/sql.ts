@@ -442,6 +442,10 @@ export async function scanSql(root: string): Promise<SqlScan> {
 /** Which files read a column, given the table it belongs to. */
 export function readersOfColumn(scan: SqlScan, table: string, column: string, columnMap?: ColumnMap): ColumnReaders {
   const wanted = table.toLowerCase();
+  // The column map is lower-cased, so a caller that names a column from it
+  // passes "ownerid" while the statement says "ownerId". SQL identifiers are
+  // case-insensitive unless quoted, so the comparison is too.
+  const wantedColumn = column.toLowerCase();
   const byFile = new Map<string, { statements: number; first_line: number }>();
   const ambiguous: { file: string; line: number }[] = [];
   let silent = 0;
@@ -453,9 +457,11 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string, co
       }
       continue;
     }
-    const qualifiedHit = st.refs.some((r) => r.column === column && r.qualifier !== null && st.bindings[r.qualifier] === wanted);
+    const qualifiedHit = st.refs.some(
+      (r) => r.column.toLowerCase() === wantedColumn && r.qualifier !== null && st.bindings[r.qualifier] === wanted
+    );
     const singleTable = st.tables.length === 1 && st.tables[0] === wanted;
-    const bareHit = st.refs.some((r) => r.column === column && r.qualifier === null) && singleTable;
+    const bareHit = st.refs.some((r) => r.column.toLowerCase() === wantedColumn && r.qualifier === null) && singleTable;
     if (qualifiedHit || bareHit) {
       const existing = byFile.get(st.file);
       if (existing) existing.statements += 1;
@@ -467,7 +473,7 @@ export function readersOfColumn(scan: SqlScan, table: string, column: string, co
     // decides it: the column belongs to the one table in the block that has it.
     // If two tables have it, or the map does not know the column, the answer is
     // Check these rather than a guess.
-    if (st.refs.some((r) => r.column === column && r.qualifier === null) && st.tables.length > 1) {
+    if (st.refs.some((r) => r.column.toLowerCase() === wantedColumn && r.qualifier === null) && st.tables.length > 1) {
       const sole = columnMap === undefined ? null : soleTableFor(columnMap, st.tables, column);
       if (sole !== null && sole === wanted) {
         const existing = byFile.get(st.file);

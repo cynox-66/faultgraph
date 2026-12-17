@@ -22,13 +22,17 @@ import type { KeyChangeKind } from './keys.js';
 import { readColumnMap, readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import { pyImporters, pyModuleOf, scanPython } from './python.js';
+import type { PrismaReadReport, SqlReadReport } from './check.js';
 import {
   changedFiles,
   checkExitCode,
+  prismaFindings,
+  removedPrismaFields,
+  removedSqlColumns,
+  sqlFindings,
   checkGraphs,
   checkKeys,
   checkReportText,
-  uncoveredFamilyAbstentions,
 } from './check.js';
 import type { CodeGraph } from './types.js';
 import {
@@ -337,6 +341,30 @@ export function runTypeCheckCommand(args: string[]): number {
   return 0;
 }
 
+const MAX_FIELD_READER_LOOKUPS = 40;
+const MAX_COLUMN_READER_LOOKUPS = 40;
+
+/** Where a repository keeps its migrations, checked in a fixed order. */
+const MIGRATION_CANDIDATES = [
+  'prisma/migrations',
+  'packages/prisma/migrations',
+  'migrations',
+  'db/migrations',
+  'src/migrations',
+];
+
+function findMigrationsDir(root: string, explicit: string | null = null): string | null {
+  if (explicit !== null) {
+    const abs = path.resolve(root, explicit);
+    return fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? abs : null;
+  }
+  for (const candidate of MIGRATION_CANDIDATES) {
+    const abs = path.join(root, candidate);
+    if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) return abs;
+  }
+  return null;
+}
+
 function git(args: string[], cwd: string): { ok: boolean; out: string; err: string } {
   const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
   return {
@@ -362,6 +390,7 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
   let baseRef: string | null = null;
   let json = false;
   let keepWorktree = false;
+  let migrationsRel: string | null = null;
 
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
@@ -377,6 +406,14 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
       json = true;
     } else if (arg === '--keep-worktree') {
       keepWorktree = true;
+    } else if (arg === '--migrations') {
+      const value = argv[i + 1];
+      if (value === undefined) {
+        console.error('--migrations needs a path, relative to the scanned directory');
+        return 2;
+      }
+      migrationsRel = value;
+      i += 1;
     } else if (arg.startsWith('--')) {
       console.error(`Unknown flag "${arg}"`);
       return 2;
@@ -440,12 +477,98 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
 
     const headIds = new Set(headScan.graph.files.map((f) => f.id));
     const changed = changedFiles(baseScan.graph, headScan.graph);
-    const report = checkGraphs(baseScan.graph, headScan.graph, {
-      abstentions: uncoveredFamilyAbstentions(changed),
-    });
-    const keyFindings = checkKeys(baseKeys, headKeys, headIds);
-    if (keyFindings.length > 0) {
-      report.findings = [...report.findings, ...keyFindings];
+    const report = checkGraphs(baseScan.graph, headScan.graph);
+    if (changed.length === 0) {
+      report.abstentions.push('The base and head scans are identical; there is nothing to check.');
+    }
+    const extraFindings = checkKeys(baseKeys, headKeys, headIds);
+
+    // Prisma: a field the change removed, and the code that still reads it.
+    const baseSchemas = readPrismaSchemas(baseDir);
+    const headSchemas = readPrismaSchemas(target);
+    const removedFields = removedPrismaFields(baseSchemas, headSchemas);
+    if (removedFields.length > MAX_FIELD_READER_LOOKUPS) {
+      report.abstentions.push(
+        `This change removes ${removedFields.length} Prisma fields; only the first ${MAX_FIELD_READER_LOOKUPS} were traced to their readers.`
+      );
+    }
+    const prismaReads: PrismaReadReport = { proven: [], unproven: [] };
+    for (const gone of removedFields.slice(0, MAX_FIELD_READER_LOOKUPS)) {
+      const readers = prismaFieldReaders(target, gone.model, gone.field);
+      for (const entry of readers.files) {
+        for (const read of entry.reads) {
+          prismaReads.proven.push({
+            model: gone.model,
+            field: gone.field,
+            file: entry.file,
+            line: read.line,
+            shape: read.shape,
+          });
+        }
+      }
+      for (const entry of readers.ambiguous) {
+        prismaReads.unproven.push({
+          model: gone.model,
+          field: gone.field,
+          file: entry.file,
+          line: entry.line,
+        });
+      }
+    }
+    extraFindings.push(...prismaFindings(baseSchemas, headSchemas, prismaReads));
+
+    // SQL: a column the migrations dropped, and the statements that still read it.
+    const migrations = findMigrationsDir(baseDir, migrationsRel);
+    const headMigrations = findMigrationsDir(target, migrationsRel);
+    const touchesSql =
+      migrationsRel !== null ||
+      changed.some((f) => f.endsWith('.sql') || /(^|\/)migrations\//.test(f));
+    if (migrations === null || headMigrations === null) {
+      // Only a change that touches SQL can be unproven by a missing migrations
+      // directory. Saying it on every run would make exit 0 unreachable.
+      if (touchesSql) {
+        report.abstentions.push(
+          'No migrations directory was found, so SQL columns could not be compared. Pass --migrations to point at one.'
+        );
+      }
+    } else {
+      const baseMap = readColumnMap(migrations);
+      const headMap = readColumnMap(headMigrations);
+      const baseSql = await scanSql(baseDir);
+      const headSql = await scanSql(target);
+      const sqlReads: SqlReadReport = { proven: [], unproven: [] };
+      for (const gone of removedSqlColumns(baseMap, headMap).slice(0, MAX_COLUMN_READER_LOOKUPS)) {
+        const readers = readersOfColumn(headSql, gone.table, gone.column, headMap);
+        for (const entry of readers.files) {
+          sqlReads.proven.push({
+            table: gone.table,
+            column: gone.column,
+            file: entry.file,
+            line: entry.first_line,
+            statements: entry.statements,
+          });
+        }
+        for (const entry of readers.ambiguous) {
+          sqlReads.unproven.push({
+            table: gone.table,
+            column: gone.column,
+            file: entry.file,
+            line: entry.line,
+          });
+        }
+      }
+      extraFindings.push(
+        ...sqlFindings(baseMap, headMap, sqlReads, migrationsRel ?? path.relative(target, headMigrations))
+      );
+      if (headSql.unparsed > 0) {
+        report.abstentions.push(
+          `${headSql.unparsed} SQL statement(s) could not be parsed at head, so a statement reading a dropped column can hide there.`
+        );
+      }
+    }
+
+    if (extraFindings.length > 0) {
+      report.findings = [...report.findings, ...extraFindings];
       report.findings.sort((a, b) => {
         const v = a.verdict === b.verdict ? 0 : a.verdict === 'will_break' ? -1 : 1;
         if (v !== 0) return v;

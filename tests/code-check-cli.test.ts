@@ -42,19 +42,21 @@ async function capture(argv: string[]): Promise<{ code: number; out: string }> {
   }
 }
 
-function makeRepo(): string {
+function makeRepo(files: Record<string, string> = {}): string {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'faultgraph-check-cli-'));
   tempDirs.push(root);
   git(root, ['init', '--quiet', '--initial-branch=main']);
   git(root, ['config', 'user.email', 'devj2311@gmail.com']);
   git(root, ['config', 'user.name', 'Dev Jaiswal']);
   git(root, ['config', 'commit.gpgsign', 'false']);
-  write(root, 'src/lib.ts', 'export const formatDate = (value: Date): string => String(value);\n');
-  write(
-    root,
-    'src/user.ts',
-    'import { formatDate } from "./lib";\nexport const stamp = (value: Date): string => formatDate(value);\n'
-  );
+  const initial = Object.keys(files).length
+    ? files
+    : {
+        'src/lib.ts': 'export const formatDate = (value: Date): string => String(value);\n',
+        'src/user.ts':
+          'import { formatDate } from "./lib";\nexport const stamp = (value: Date): string => formatDate(value);\n',
+      };
+  for (const [rel, content] of Object.entries(initial)) write(root, rel, content);
   git(root, ['add', '-A']);
   git(root, ['commit', '--quiet', '-m', 'base: formatDate exists']);
   return root;
@@ -89,6 +91,42 @@ describe('check --base over a real git range', () => {
     assert.equal(clean.code, 0, clean.out);
     assert.match(clean.out, /WILL BREAK \(0\)/);
     assert.match(clean.out, /VERDICT: nothing in the changed surface breaks a consumer in this scan\. Exit 0\./);
+  });
+
+  it('proves a break when a Prisma field the change removed is still read', async () => {
+    const root = makeRepo({
+      'prisma/schema.prisma':
+        'model User {\n  id    String @id\n  email String\n}\n',
+      'src/app.ts':
+        'import { PrismaClient } from "@prisma/client";\nconst prisma = new PrismaClient();\nexport const load = () => prisma.user.findMany({ select: { email: true } });\n',
+    });
+
+    write(root, 'prisma/schema.prisma', 'model User {\n  id String @id\n}\n');
+    git(root, ['add', '-A']);
+    git(root, ['commit', '--quiet', '-m', 'drop User.email']);
+
+    const result = await capture([root, '--base', 'HEAD~1']);
+    assert.equal(result.code, 1, result.out);
+    assert.match(result.out, /WILL BREAK \(1\)/);
+    assert.match(result.out, /src\/app\.ts:3 \[schema\]/);
+    assert.match(result.out, /User\.email/);
+  });
+
+  it('proves a break when a SQL column the migrations dropped is still read', async () => {
+    const root = makeRepo({
+      'migrations/001_init.sql': 'CREATE TABLE "asset" (\n  "id" uuid,\n  "ownerId" uuid\n);\n',
+      'queries/list.sql': 'select "id", "ownerId" from "asset";\n',
+    });
+
+    write(root, 'migrations/002_drop_owner.sql', 'ALTER TABLE "asset" DROP COLUMN "ownerId";\n');
+    git(root, ['add', '-A']);
+    git(root, ['commit', '--quiet', '-m', 'drop asset.ownerId']);
+
+    const result = await capture([root, '--base', 'HEAD~1']);
+    assert.equal(result.code, 1, result.out);
+    assert.match(result.out, /WILL BREAK \(1\)/);
+    assert.match(result.out, /queries\/list\.sql:1 \[sql\]/);
+    assert.match(result.out, /asset\.ownerid/i);
   });
 
   it('refuses a directory that is not a git repository, and an unknown ref', async () => {
