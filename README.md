@@ -6,15 +6,17 @@
 
 **Change one file. See what moves.**
 
-You are about to edit a file and you do not know what else uses it. faultgraph reads the static imports in a JavaScript or TypeScript codebase and answers that one question: every file that imports the one you picked, directly and indirectly, with the import path behind each.
+</div>
+
+You are about to change a file and you do not know what else uses it. faultgraph reads the static imports in a JavaScript or TypeScript codebase, keeps that graph on disk, and answers one question from it: what reaches this file, directly and indirectly, with the import path behind each answer.
+
+It is built to run on every edit, beside a coding agent, and to answer in the same turn. The agent does not have to decide to ask.
 
 It is read-only. It never runs, installs or uploads the code it reads.
 
 ```sh
 npx github:cynox-66/faultgraph scan .
 ```
-
-</div>
 
 ![The faultgraph workbench: file list on the left, focus graph in the middle, change reach on the right](https://github.com/user-attachments/assets/5ccf1dc7-378c-45c3-b722-6aff1a9f7ec7)
 
@@ -30,34 +32,52 @@ Below the three lists: what the file imports, any import cycle it sits in, and t
 
 The graph view puts the file in the middle, its importers on the left and its imports on the right. Every answer can be checked by reading the path it came from.
 
-## Why run it
+## On every edit
 
-- **Before a rename or a refactor.** See what a change reaches before you touch it, not after the build fails.
-- **On a PR you did not write.** Pick the changed files and read what else imports them.
-- **On a repo you just cloned.** Get the hubs, the cycles and the unresolved imports from one scan.
-- **From your AI tool.** The same questions as read-only MCP tools, so the agent can check before it edits.
+This is the shape faultgraph is built for. A hook fires after the write the agent just made, looks the file up in a graph that already exists, and prints one short note naming the files that import it. No server call, no model call, no extra turn: the note goes into the context the agent already has.
 
-## Install
-
-### One command
+Install it once, and build the graph once:
 
 ```sh
-npx github:cynox-66/faultgraph scan .
+npm install --no-save github:cynox-66/faultgraph
+npx github:cynox-66/faultgraph scan . --out .faultgraph/codegraph.json
 ```
 
-Scans the current folder, writes `codegraph.json`, starts a local workbench and opens it on `127.0.0.1`. Nothing is installed into your project. Needs Node 20.19+ or 22.12+.
+Then point the hook at the package's hook entry. Antigravity (`.agents/hooks.json`):
 
-### In the browser
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "node node_modules/faultgraph/dist/src/code/hookMain.js" } ] }
+    ]
+  }
+}
+```
 
-[Open the workbench](https://faultgraph-io.vercel.app/app/), try the built-in sample, or paste a public `github.com` URL. Files are read in your browser and never uploaded.
+Claude Code (`.claude/settings.json`), same command:
 
-### In your AI coding tool
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Write|Edit|MultiEdit", "hooks": [ { "type": "command", "command": "node node_modules/faultgraph/dist/src/code/hookMain.js" } ] }
+    ]
+  }
+}
+```
 
-Three read-only MCP tools: `scan_codebase`, `code_reach` and `code_overview`. Setup for Claude Code, Codex and other MCP clients is on the [setup page](https://faultgraph-io.vercel.app/setup.html). The [docs](https://faultgraph-io.vercel.app/docs) cover the data format and the limits.
+A local install, not `npx`, because the hook runs on every write and resolving a package per edit costs more than the hook itself.
 
-### Offline
+It reads the tool-call JSON on stdin. If the call did not write, or the file has no importers, or the graph does not contain the file, it prints nothing at all. If the graph is missing or older than the edit it says so in one line on stderr and exits 0: it never scans, never resolves, never runs a server and never phones home. Run it by hand to see that:
 
-The [latest release](https://github.com/cynox-66/faultgraph/releases/latest) also ships the whole workbench as one self-contained HTML file. Open it and it runs with no server.
+```sh
+echo '{"tool_name":"Write","tool_input":{"file_path":"src/index.ts","content":""}}' | node node_modules/faultgraph/dist/src/code/hookMain.js
+```
+
+Measured on documenso (2,500 files, 12,687 edges, a 13.5 MB graph): **72-75 ms** per edit, of which about 70 ms is parsing the graph; a tool call that is not a write returns in **20 ms** with no output.
+
+The output carries both shapes with the same text: `overwriteResult` for Antigravity's PostToolUse, and `hookSpecificOutput.additionalContext` for Claude Code. Antigravity is the contract this was built to and the shape the tests assert; Claude Code and Cursor are matched on their documented hook output, not verified against a live harness.
 
 ## When you have a diff
 
@@ -118,30 +138,6 @@ The program is rooted at the files that import the changed ones, capped at 2000 
 
 `check` is the command a pull request should run. The action in this repository wraps it, so the only thing a repository has to add is a workflow:
 
-```yaml
-name: faultgraph check
-on: pull_request
-permissions:
-  contents: read
-  pull-requests: write
-jobs:
-  check:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - uses: cynox-66/faultgraph/.github/actions/check@main
-        with:
-          base: origin/${{ github.base_ref }}
-```
-
-It builds faultgraph from source on the runner, scans the base ref in a temporary `git worktree` and the pull request tree in place, posts one comment with the verdicts and their `file:line` evidence, and fails the job when a break is proven.
-
-What it never does: run code from your repository, upload your source anywhere, or call a hosted service. It needs no token beyond the one GitHub gives the workflow (`pull-requests: write` to post the comment), and no account, key or plan.
-
-Three outcomes, and only one of them is a green tick:
-
 | Exit | Comment | Job |
 |---|---|---|
 | `0` | nothing in the changed surface breaks a consumer this scan can see | passes |
@@ -156,53 +152,65 @@ The same check runs locally against any ref:
 npx github:cynox-66/faultgraph check . --base origin/main
 ```
 
-## While an agent is running: the PostToolUse hook
+## What it measures
 
-`check` answers at pull request time. The hook answers during the loop, on the edit the agent just made.
+Two kinds of number appear in this README, and only one of them is measured here.
 
-```sh
-npx faultgraph scan . --out .faultgraph/codegraph.json   # once
-```
+**Measured, in this repository, on the hardware and repositories named:**
 
-Then wire the hook. Antigravity (`.agents/hooks.json`):
+| Number | Where it comes from |
+|---|---|
+| 72-75 ms per edit on a 2,500-file repo | the hook on documenso, 12,687 edges, 13.5 MB graph |
+| 20 ms for a tool call that is not a write | same run, no output |
+| exit `6` instead of a green tick when the answer is unknown | the `check` exit contract above |
 
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      { "matcher": "*", "hooks": [ { "type": "command", "command": "npx faultgraph-hook" } ] }
-    ]
-  }
-}
-```
+**Not measured, and therefore not claimed:** whether an agent that runs this writes fewer broken tests, uses fewer tokens, or reaches a passing build faster. No controlled before-and-after has been run on it. Nothing in this repository publishes a percentage for those, and it will not until a harness has produced one that someone else can re-run: same agent, same tasks, with and without the hook, reporting broken tests, tokens and wall clock.
 
-Claude Code (`.claude/settings.json`), same command:
+If a number like that appears in this README later, the method and the raw output will be beside it.
 
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      { "matcher": "Write|Edit|MultiEdit", "hooks": [ { "type": "command", "command": "npx faultgraph-hook" } ] }
-    ]
-  }
-}
-```
-
-It reads the tool-call JSON on stdin, looks the written file up in the graph that already exists, and prints one short note naming the files that import it. If the call did not write, or the file has no importers, or the graph does not contain the file, it prints nothing at all. If the graph is missing or older than the edit it says so in one line on stderr and exits 0: it never scans, never resolves, never runs a server and never phones home.
-
-Measured on documenso (2,500 files, 12,687 edges, a 13.5 MB graph): **72-75 ms** per edit, of which about 70 ms is parsing the graph; a tool call that is not a write returns in **20 ms** with no output.
-
-The output carries both shapes with the same text: `overwriteResult` for Antigravity's PostToolUse, and `hookSpecificOutput.additionalContext` for Claude Code. Antigravity is the contract this was built to and the shape the tests assert; Claude Code and Cursor are matched on their documented hook output, not verified against a live harness.
-
-## Honest limits
+## What it does not do
 
 - Static import analysis only. Computed dynamic imports, bundler and test-runner aliases, `import.meta.glob` and plugin registries are not followed.
 - JavaScript and TypeScript only. Imports that cannot be resolved are counted and listed by class, never guessed at.
+- **It does not read the edges that are not imports.** A config key renamed in a `.env`, a column renamed in SQL or in a Prisma schema, an env var read by string: none of those are edges in this graph. On a five-repository test against a hand-counted answer key it found none of the 199 links that were not imports. Treat a clean answer as a statement about imports, not about the change.
 - **It cannot tell a body-only edit from a signature change.** Without a diff every bucket is a statement about the import graph, not about your change. That is why the condition line sits above the lists.
 - **It cannot tell which export you touched.** A file that imports this one is listed as a whole file. Namespace imports and property access (`import * as x` then `x.thing`) are not resolved to a specific export, so that file lands in the list, not a symbol.
 - **No path means no path found in this scan.** An unresolved import can hide one, which is why that count sits beside the list.
 - A body-only edit is invisible to `diff`, and a pre-existing type error inside the cone is reported by `typecheck` as if it were the change's.
 - It does not predict outages and it does not call a file safe. It shows the import graph and the path behind each answer, and leaves the judgement to you.
+
+## Verify it
+
+Every claim above is checkable without trusting this README:
+
+1. Run `scan` on a repository you know and read the paths it prints for one file. The path is the evidence; if it is wrong, the answer is wrong.
+2. Compare the unresolved count with the imports you can see. That count is the size of the hole.
+3. Run `check` against a base ref and read the file and line it binds each break to.
+4. Time the hook on your own repository, at your own file count. The number above is one machine and one repository, not a promise.
+
+## Install
+
+### One command
+
+```sh
+npx github:cynox-66/faultgraph scan .
+```
+
+Scans the current folder, writes `codegraph.json`, starts a local workbench and opens it on `127.0.0.1`. Nothing is installed into your project. Needs Node 20.19+ or 22.12+.
+
+The npm package name `faultgraph` is not published yet, so every command here uses the GitHub form. Once it is published, `npx faultgraph` will be the same binary.
+
+### In the browser
+
+[Open the workbench](https://faultgraph-io.vercel.app/app/), try the built-in sample, or paste a public `github.com` URL. Files are read in your browser and never uploaded.
+
+### In your AI coding tool
+
+Three read-only MCP tools: `scan_codebase`, `code_reach` and `code_overview`. Setup for Claude Code, Codex and other MCP clients is on the [setup page](https://faultgraph-io.vercel.app/setup.html). The [docs](https://faultgraph-io.vercel.app/docs) cover the data format and the limits.
+
+### Offline
+
+The [latest release](https://github.com/cynox-66/faultgraph/releases/latest) also ships the whole workbench as one self-contained HTML file. Open it and it runs with no server.
 
 ## Development
 
