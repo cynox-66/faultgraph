@@ -1,5 +1,7 @@
 import type { CodeGraph, CodeGraphFile, ModuleExport } from './types.js';
 import type { KeyScan } from './keys.js';
+import type { PrismaSchema } from './prisma.js';
+import type { ColumnMap } from './sql.js';
 
 /**
  * `check --base`: a git range to a verdict, per finding, with the file and line
@@ -15,7 +17,7 @@ import type { KeyScan } from './keys.js';
  * command layer owns those, so this can be tested on synthetic graphs.
  */
 
-export type CheckFamily = 'import' | 'export' | 'env' | 'config';
+export type CheckFamily = 'import' | 'export' | 'env' | 'config' | 'schema' | 'sql';
 
 export type CheckVerdict = 'will_break' | 'check';
 
@@ -300,28 +302,6 @@ export function changedFiles(base: CodeGraph, head: CodeGraph): string[] {
   return out.sort();
 }
 
-/**
- * The edge families this command does not read, but only when the change
- * actually touches them.
- *
- * Saying "Prisma and SQL are not covered" on every run would make exit 0
- * unreachable, which teaches the user to ignore the verdict. A change that
- * touches no schema and no SQL has no uncovered family, so it stays a clean 0.
- */
-export function uncoveredFamilyAbstentions(changed: readonly string[]): string[] {
-  const out: string[] = [];
-  if (changed.some((f) => f.endsWith('.prisma') || /(^|\/)schema\.prisma$/.test(f))) {
-    out.push(
-      'This change touches a Prisma schema. Prisma field removals are read by `prisma` but are not part of this check, so a field consumer is not covered.'
-    );
-  }
-  if (changed.some((f) => f.endsWith('.sql') || /(^|\/)migrations\//.test(f))) {
-    out.push(
-      'This change touches SQL. Raw SQL column renames are read by `sql` but are not part of this check, so a statement reading a renamed column is not covered.'
-    );
-  }
-  return out;
-}
 
 /** Removed env keys and unpublished package subpaths, with the files that still use them. */
 export function checkKeys(
@@ -365,6 +345,175 @@ export function checkKeys(
     });
   }
 
+  return findings;
+}
+
+/**
+ * A field a change removed from a Prisma model, and the code that still reads it.
+ *
+ * Proven: the model and the field are both named at the read site, so the
+ * generated client will no longer have the property. A read that names the
+ * field but never the model is `check`, because the scan has no types to say
+ * which model the object belongs to.
+ */
+export interface PrismaReadReport {
+  /** Removed field -> the files that still read it. */
+  proven: Array<{ model: string; field: string; file: string; line: number; shape: string }>;
+  unproven: Array<{ model: string; field: string; file: string; line: number }>;
+}
+
+/** Fields a change removed from a Prisma model. */
+export function removedPrismaFields(
+  baseSchemas: readonly PrismaSchema[],
+  headSchemas: readonly PrismaSchema[]
+): Array<{ model: string; field: string; file: string }> {
+  const headFields = new Map<string, Set<string>>();
+  for (const schema of headSchemas) {
+    for (const model of schema.models) {
+      const set = headFields.get(model.name) ?? new Set<string>();
+      for (const field of model.fields) set.add(field.name);
+      headFields.set(model.name, set);
+    }
+  }
+
+  const removed: Array<{ model: string; field: string; file: string }> = [];
+  const seen = new Set<string>();
+  for (const schema of baseSchemas) {
+    for (const model of schema.models) {
+      const after = headFields.get(model.name);
+      for (const field of model.fields) {
+        const id = `${model.name}.${field.name}`;
+        if (seen.has(id)) continue;
+        if (after !== undefined && after.has(field.name)) continue;
+        seen.add(id);
+        removed.push({ model: model.name, field: field.name, file: schema.file });
+      }
+    }
+  }
+  return removed;
+}
+
+export function prismaFindings(
+  baseSchemas: readonly PrismaSchema[],
+  headSchemas: readonly PrismaSchema[],
+  readers: PrismaReadReport
+): CheckFinding[] {
+  const findings: CheckFinding[] = [];
+  for (const gone of removedPrismaFields(baseSchemas, headSchemas)) {
+    const id = `${gone.model}.${gone.field}`;
+    for (const read of readers.proven) {
+      if (`${read.model}.${read.field}` !== id) continue;
+      pushFinding(findings, {
+        family: 'schema',
+        verdict: 'will_break',
+        file: read.file,
+        line: read.line,
+        binding: id,
+        source: gone.file,
+        reason: `reads ${id} through the Prisma client (${read.shape}), and this change no longer declares that field.`,
+      });
+    }
+    for (const read of readers.unproven) {
+      if (`${read.model}.${read.field}` !== id) continue;
+      pushFinding(findings, {
+        family: 'schema',
+        verdict: 'check',
+        file: read.file,
+        line: read.line,
+        binding: id,
+        source: gone.file,
+        reason: `reads a field named "${gone.field}" in a Prisma argument without naming the model, and this change removes ${id}. Whether this site breaks cannot be read from the file.`,
+      });
+    }
+    if (
+      !readers.proven.some((r) => `${r.model}.${r.field}` === id) &&
+      !readers.unproven.some((r) => `${r.model}.${r.field}` === id)
+    ) {
+      pushFinding(findings, {
+        family: 'schema',
+        verdict: 'check',
+        file: gone.file,
+        line: 0,
+        binding: id,
+        source: gone.file,
+        reason: `${id} was removed and nothing inside this scan reads it; a consumer outside the scan root would still break.`,
+      });
+    }
+  }
+  return findings;
+}
+
+/** A column the migrations dropped or renamed, and the statements that still read it. */
+export interface SqlReadReport {
+  proven: Array<{ table: string; column: string; file: string; line: number; statements: number }>;
+  unproven: Array<{ table: string; column: string; file: string; line: number }>;
+}
+
+/** Columns the migrations dropped or renamed. */
+export function removedSqlColumns(
+  baseMap: ColumnMap,
+  headMap: ColumnMap
+): Array<{ table: string; column: string }> {
+  const dropped: Array<{ table: string; column: string }> = [];
+  for (const [column, tables] of baseMap.column) {
+    for (const table of tables) {
+      const after = headMap.column.get(column);
+      if (after !== undefined && after.has(table)) continue;
+      dropped.push({ table, column });
+    }
+  }
+  dropped.sort((a, b) => a.table.localeCompare(b.table) || a.column.localeCompare(b.column));
+  return dropped;
+}
+
+export function sqlFindings(
+  baseMap: ColumnMap,
+  headMap: ColumnMap,
+  readers: SqlReadReport,
+  migrationsFile: string
+): CheckFinding[] {
+  const findings: CheckFinding[] = [];
+  for (const gone of removedSqlColumns(baseMap, headMap)) {
+    const id = `${gone.table}.${gone.column}`;
+    let hit = false;
+    for (const read of readers.proven) {
+      if (read.table !== gone.table || read.column !== gone.column) continue;
+      hit = true;
+      pushFinding(findings, {
+        family: 'sql',
+        verdict: 'will_break',
+        file: read.file,
+        line: read.line,
+        binding: id,
+        source: migrationsFile,
+        reason: `has a statement that reads ${id} (${read.statements} statement(s) in this file), and the migrations no longer declare that column.`,
+      });
+    }
+    for (const read of readers.unproven) {
+      if (read.table !== gone.table || read.column !== gone.column) continue;
+      hit = true;
+      pushFinding(findings, {
+        family: 'sql',
+        verdict: 'check',
+        file: read.file,
+        line: read.line,
+        binding: id,
+        source: migrationsFile,
+        reason: `names "${gone.column}" in a statement that could not be parsed against ${gone.table}, and the migrations no longer declare ${id}.`,
+      });
+    }
+    if (!hit) {
+      pushFinding(findings, {
+        family: 'sql',
+        verdict: 'check',
+        file: migrationsFile,
+        line: 0,
+        binding: id,
+        source: migrationsFile,
+        reason: `${id} was dropped and nothing inside this scan reads it; a statement outside the scan root would still break.`,
+      });
+    }
+  }
   return findings;
 }
 
@@ -428,7 +577,14 @@ export function checkGraphs(
 }
 
 /** Families this command reads today, and the ones it does not. */
-export const CHECK_COVERED_FAMILIES: readonly CheckFamily[] = ['import', 'export', 'env', 'config'];
+export const CHECK_COVERED_FAMILIES: readonly CheckFamily[] = [
+  'import',
+  'export',
+  'env',
+  'config',
+  'schema',
+  'sql',
+];
 
 export function checkExitCode(report: CheckReport): number {
   if (report.findings.some((f) => f.verdict === 'will_break')) return 1;
