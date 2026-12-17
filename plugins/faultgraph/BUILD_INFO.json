@@ -9,13 +9,14 @@
     "src/code/modules.ts",
     "src/code/scan.ts",
     "src/code/validate.ts",
+    "src/code/workspaces.ts",
     "src/core/mapSession.ts",
     "src/m4/cli.ts",
     "src/m4/codeTools.ts",
     "src/m4/handlers.ts",
     "src/m4/server.ts"
   ],
-  "sha256": "e1eadfc6681a0c31c667dded637cfdbc3c38975ba00fbae34c38fff2333296a3",
+  "sha256": "19cef88aa7efc6224abe2b2c215f5dac6eb7fc7f0fdc90c37d10bc346d5d8b86",
   "outputs": [
     {
       "path": "THIRD_PARTY_LICENSES.md",
@@ -55,7 +56,7 @@
     },
     {
       "path": "dist/src/m4/cli.mjs",
-      "sha256": "75745cacd4464d0564dd119794a9571934dd35ec926ebc6f815ee7acaa475b40"
+      "sha256": "7267a7474c35c9945f572ecc3b6b44a6b846ccd4941ac4b308ff806a9e52e579"
     },
     {
       "path": "dist/src/m4/compare.html",

@@ -78,7 +78,7 @@ function describeUnresolvedClass(cls: UnresolvedClass, graph: CodeGraph): string
     case 'bare-undeclared':
       return 'unknown bare specifier not in root package.json';
     case 'workspace-package':
-      return 'workspace package not followed in v1';
+      return 'workspace package: no entry point or subpath file found in the checkout';
     case 'computed-dynamic':
       return 'non-literal dynamic import, not followed';
     case 'absolute':

@@ -42,13 +42,24 @@ Default hard caps (`src/code/limits.ts`):
 
 **Cooperative deadline caveat**: JavaScript runs single-threaded. The scanner yields to the event loop (`setImmediate`) and checks the deadline and `AbortSignal` every 50 directories/files and every 200 directory entries. A single slow filesystem read or TypeScript module-resolution call can finish after the nominal deadline before the next check runs. Whenever any limit or deadline is hit, `stats.truncated` is set to `true` and a prominent **TRUNCATED** notice is shown in CLI, MCP, and web views.
 
+## Workspace packages (monorepos)
+
+A monorepo imports its own packages by name, not by relative path, so the scan reads the workspace list and resolves those specifiers itself. Both declaration styles are read: `workspaces` in the root `package.json`, and `pnpm-workspace.yaml` (immich, formbricks and supabase declare the list only in the yaml and have no `workspaces` field at all). Glob patterns (`packages/*`, `packages/**`) are expanded within the scan limits, and negated patterns (`!**/test/**`) are ignored.
+
+For a specifier that names a workspace package, the scan tries, in order: the `exports` map entry for that exact subpath (including `./*` wildcards, with `import`/`module`/`node`/`require`/`default` preferred over `types` so a runtime file is found rather than a declaration), then the package's `types`/`module`/`main` entry for a root import, then the subpath itself. Each candidate is expanded into the extension variants it could mean (`.ts`, `.tsx`, `.mts`, `.cts`, `.d.ts`, `.js`, `.jsx`, `.mjs`, `.cjs`, directory `index` files, and the NodeNext `.js`-to-`.ts` substitution), and the first candidate that is a file **the scan actually read** becomes an edge. A candidate that does not exist can never become an edge.
+
+Two consequences are deliberate. A package whose entry points all name build output that is not in the checkout (`dist/`, `build/`, a generated SDK, `prisma generate` output) stays `workspace-package` unresolved rather than being guessed at `src/index.ts`. And the count of `workspace-package` in `unresolved[]` therefore means "no file in this checkout answers that import", not "not followed".
+
+Each file is resolved with the nearest `tsconfig.json` between it and the scan root when that config parses cleanly and declares `baseUrl` or `paths`, because in a monorepo those live in the package, not at the root: immich's `server` imports `src/utils/misc.js`, which only resolves through `server/tsconfig.json` `paths`. Without this, scanning a monorepo from its repository root resolves almost nothing. A config that fails to parse (for example one extending a workspace package that is not installed) leaves the root settings in place, and the configs used are listed in `warnings`.
+
+An empty graph says so: if a scan reads files but resolves no import edge at all, a warning states that the graph is empty because the imports could not be followed, not because nothing depends on anything.
+
 ## What is NOT followed (known blind spots)
 
 Not followed:
 - Computed dynamic imports (for example, `import(\`./plugins/${name}.js\`)`), recorded as `computed-dynamic`
 - Bundler or test-runner config aliases/virtual modules (Vite, Webpack, Jest, Vitest custom resolvers)
 - `import.meta.glob`, plugin registries, dependency-injection containers, string-based routing
-- Cross-package workspace resolution through `package.json` `exports` (recorded as `workspace-package`)
 - TypeScript project `references` (listed in `config.project_references_not_followed`, root config only in v1)
 - Symlinks (skipped and counted in `skipped.symlinks`, never followed)
 - Declaration files (`.d.ts`, `.d.mts`, `.d.cts`) and `.json` imports (counted, not graph edges)
