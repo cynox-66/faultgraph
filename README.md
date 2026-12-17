@@ -156,6 +156,44 @@ The same check runs locally against any ref:
 npx github:cynox-66/faultgraph check . --base origin/main
 ```
 
+## While an agent is running: the PostToolUse hook
+
+`check` answers at pull request time. The hook answers during the loop, on the edit the agent just made.
+
+```sh
+npx faultgraph scan . --out .faultgraph/codegraph.json   # once
+```
+
+Then wire the hook. Antigravity (`.agents/hooks.json`):
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "*", "hooks": [ { "type": "command", "command": "npx faultgraph-hook" } ] }
+    ]
+  }
+}
+```
+
+Claude Code (`.claude/settings.json`), same command:
+
+```json
+{
+  "hooks": {
+    "PostToolUse": [
+      { "matcher": "Write|Edit|MultiEdit", "hooks": [ { "type": "command", "command": "npx faultgraph-hook" } ] }
+    ]
+  }
+}
+```
+
+It reads the tool-call JSON on stdin, looks the written file up in the graph that already exists, and prints one short note naming the files that import it. If the call did not write, or the file has no importers, or the graph does not contain the file, it prints nothing at all. If the graph is missing or older than the edit it says so in one line on stderr and exits 0: it never scans, never resolves, never runs a server and never phones home.
+
+Measured on documenso (2,500 files, 12,687 edges, a 13.5 MB graph): **72-75 ms** per edit, of which about 70 ms is parsing the graph; a tool call that is not a write returns in **20 ms** with no output.
+
+The output carries both shapes with the same text: `overwriteResult` for Antigravity's PostToolUse, and `hookSpecificOutput.additionalContext` for Claude Code. Antigravity is the contract this was built to and the shape the tests assert; Claude Code and Cursor are matched on their documented hook output, not verified against a live harness.
+
 ## Honest limits
 
 - Static import analysis only. Computed dynamic imports, bundler and test-runner aliases, `import.meta.glob` and plugin registries are not followed.
