@@ -114,6 +114,48 @@ TYPE CHECK (reverse cone of src/core/config.ts)
 
 The program is rooted at the files that import the changed ones, capped at 2000 by default, and only diagnostics inside that slice are reported. A whole-repo program is never built.
 
+## In CI: one comment per pull request, and a red job when something provably breaks
+
+`check` is the command a pull request should run. The action in this repository wraps it, so the only thing a repository has to add is a workflow:
+
+```yaml
+name: faultgraph check
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: cynox-66/faultgraph/.github/actions/check@main
+        with:
+          base: origin/${{ github.base_ref }}
+```
+
+It builds faultgraph from source on the runner, scans the base ref in a temporary `git worktree` and the pull request tree in place, posts one comment with the verdicts and their `file:line` evidence, and fails the job when a break is proven.
+
+What it never does: run code from your repository, upload your source anywhere, or call a hosted service. It needs no token beyond the one GitHub gives the workflow (`pull-requests: write` to post the comment), and no account, key or plan.
+
+Three outcomes, and only one of them is a green tick:
+
+| Exit | Comment | Job |
+|---|---|---|
+| `0` | nothing in the changed surface breaks a consumer this scan can see | passes |
+| `1` | the proven breaks, with the file and line that binds each one | **fails** |
+| `6` | "could not prove this change safe", with the reasons | passes unless `fail-on-abstain: true` |
+
+Exit `6` exists because a false "safe" is the one failure this tool cannot afford: an import that did not resolve, a truncated scan, or a change to a Prisma schema or SQL file it does not read all mean the answer is unknown, not clean. Set `fail-on-abstain: true` if you would rather block those too.
+
+The same check runs locally against any ref:
+
+```sh
+npx github:cynox-66/faultgraph check . --base origin/main
+```
+
 ## Honest limits
 
 - Static import analysis only. Computed dynamic imports, bundler and test-runner aliases, `import.meta.glob` and plugin registries are not followed.

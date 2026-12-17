@@ -1,0 +1,104 @@
+name: faultgraph check
+description: >-
+  Fail a pull request when a change provably breaks a consumer, and say so
+  plainly when the check cannot prove the change safe. Static analysis only:
+  no code from the repository is executed, nothing is uploaded, and there is no
+  hosted service to pay for.
+author: Dev Jaiswal
+
+branding:
+  icon: shield
+  color: gray-dark
+
+inputs:
+  base:
+    description: Git ref or SHA to compare against, usually the pull request base branch.
+    required: true
+  dir:
+    description: Directory to scan, relative to the repository root.
+    required: false
+    default: '.'
+  comment:
+    description: Post one comment on the pull request with the verdicts.
+    required: false
+    default: 'true'
+  fail-on-abstain:
+    description: Also fail the job when the check could not prove the change safe (exit 6).
+    required: false
+    default: 'false'
+
+outputs:
+  exit_code:
+    description: 0 nothing breaks, 1 a proven break, 6 could not prove safe.
+    value: ${{ steps.check.outputs.exit_code }}
+  comment_file:
+    description: Path to the generated Markdown comment.
+    value: ${{ steps.check.outputs.comment_file }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Node
+      uses: actions/setup-node@v4
+      with:
+        node-version: '22'
+
+    - name: Build faultgraph
+      shell: bash
+      run: |
+        cd "${{ github.action_path }}"
+        npm ci --no-audit --no-fund --prefer-offline
+        npm run build
+
+    - name: Check the range
+      id: check
+      shell: bash
+      env:
+        FG_BASE: ${{ inputs.base }}
+        FG_DIR: ${{ inputs.dir }}
+        FG_ACTION_PATH: ${{ github.action_path }}
+      run: |
+        set +e
+        node "$FG_ACTION_PATH/dist/src/code/cli.js" check "$FG_DIR" --base "$FG_BASE" --json > "$RUNNER_TEMP/faultgraph-check.json"
+        code=$?
+        set -e
+        echo "exit_code=$code" >> "$GITHUB_OUTPUT"
+        echo "comment_file=$RUNNER_TEMP/faultgraph-comment.md" >> "$GITHUB_OUTPUT"
+        node "$FG_ACTION_PATH/scripts/check-comment.mjs" "$RUNNER_TEMP/faultgraph-check.json" > "$RUNNER_TEMP/faultgraph-comment.md"
+        cat "$RUNNER_TEMP/faultgraph-comment.md" >> "$GITHUB_STEP_SUMMARY"
+        case "$code" in
+          0|1|6) ;;
+          *) echo "faultgraph check could not run (exit $code). See the log above."; exit "$code" ;;
+        esac
+
+    - name: Post the verdict
+      if: inputs.comment == 'true' && github.event.pull_request.number != ''
+      shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        if [ -z "$PR_NUMBER" ]; then
+          echo "Not a pull request; the verdict is in the job summary only."
+          exit 0
+        fi
+        gh api --method POST \
+          "repos/${{ github.repository }}/issues/$PR_NUMBER/comments" \
+          -f body="$(cat "$RUNNER_TEMP/faultgraph-comment.md")" > /dev/null
+        echo "Posted the verdict on #$PR_NUMBER."
+
+    - name: Fail when a break is proven
+      shell: bash
+      env:
+        EXIT_CODE: ${{ steps.check.outputs.exit_code }}
+        FAIL_ON_ABSTAIN: ${{ inputs.fail-on-abstain }}
+      run: |
+        if [ "$EXIT_CODE" = "1" ]; then
+          echo "faultgraph proved at least one break. See the comment or the job summary."
+          exit 1
+        fi
+        if [ "$EXIT_CODE" = "6" ] && [ "$FAIL_ON_ABSTAIN" = "true" ]; then
+          echo "faultgraph could not prove the change safe and fail-on-abstain is set."
+          exit 1
+        fi
+        exit 0
