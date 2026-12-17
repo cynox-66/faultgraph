@@ -54,6 +54,16 @@ Each file is resolved with the nearest `tsconfig.json` between it and the scan r
 
 An empty graph says so: if a scan reads files but resolves no import edge at all, a warning states that the graph is empty because the imports could not be followed, not because nothing depends on anything.
 
+## `check --base`: a git range to verdicts
+
+`npm run check -- <dir> --base <ref>` answers what a change breaks, not just what changed. The base tree is read from a temporary `git worktree` at the ref (the user's checkout is never touched) and the head tree is the working tree as it stands, so uncommitted work is included and the header says when the tree is dirty.
+
+Each finding names the file that has to change, the line that binds it, and the exact binding: an import specifier, an exported name, an env key or a published subpath. Families read today: removed or renamed files still imported (proven), removed exports still imported (proven, with a rename hint when the file gained exactly one new export), changed export signatures (unproven, `check`), removed env keys still read (proven), unpublished package subpaths still imported (proven).
+
+Exit codes: `0` nothing proven to break and nothing outstanding, `1` at least one proven break, `6` no proven break but the check could not prove the change safe, `2` usage, `3` not a git repository or unknown ref.
+
+`6` is the point of the command. A false "safe" is the one failure this tool cannot afford, so anything it cannot read is reported as an abstention rather than folded into a clean result: a truncated scan, any import that did not resolve in the head graph (a consumer can hide there), a base graph with no export surface, and the families it does not read at all (Prisma field removals, raw SQL column renames, non-JS/TS languages).
+
 ## What is NOT followed (known blind spots)
 
 Not followed:

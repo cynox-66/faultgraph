@@ -1,5 +1,7 @@
+import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
@@ -20,6 +22,13 @@ import type { KeyChangeKind } from './keys.js';
 import { readColumnMap, readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import { pyImporters, pyModuleOf, scanPython } from './python.js';
+import {
+  CHECK_ABSTAIN_LINE,
+  checkExitCode,
+  checkGraphs,
+  checkKeys,
+  checkReportText,
+} from './check.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -36,7 +45,9 @@ function printUsage(): void {
       '  npm run code:typecheck -- <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
       '  npm run code:overview -- <codegraph.json> [--top N]\n' +
       '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]\n' +
-      '  npm run code:sql -- <dir> [--table t --column c] [--out sql.json]'
+      '  npm run code:sql -- <dir> [--table t --column c] [--out sql.json]\n' +
+      '  npm run check -- <dir> --base <ref> [--json]\n' +
+      '    (exit 0 nothing breaks, 1 a proven break, 6 could not prove either way, 2 usage, 3 bad git/root)'
   );
 }
 
@@ -323,6 +334,143 @@ export function runTypeCheckCommand(args: string[]): number {
   const result = typeCheckCone(rootDir, graph, changed, { maxFiles });
   process.stdout.write(typeCheckText(result, changed));
   return 0;
+}
+
+function git(args: string[], cwd: string): { ok: boolean; out: string; err: string } {
+  const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
+  return {
+    ok: res.status === 0,
+    out: (res.stdout ?? '').trim(),
+    err: (res.stderr ?? '').trim(),
+  };
+}
+
+/**
+ * `check <dir> --base <ref> [--json] [--keep-worktree]`
+ *
+ * A git range to verdicts. The base tree is read from a temporary worktree, so
+ * the user's checkout is never touched, and the head tree is the working tree as
+ * it stands. Every edge this reports comes from the scan, diff and reach
+ * machinery that already exists; nothing here re-resolves a module.
+ *
+ * Exit codes: 0 nothing proven to break, 1 a proven break, 6 could not prove
+ * either way, 2 usage, 3 not a git repository or unknown ref.
+ */
+export async function runCheckCommand(argv: string[]): Promise<number> {
+  let dir = '.';
+  let baseRef: string | null = null;
+  let json = false;
+  let keepWorktree = false;
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '--base') {
+      const value = argv[i + 1];
+      if (value === undefined) {
+        console.error('--base needs a git ref');
+        return 2;
+      }
+      baseRef = value;
+      i += 1;
+    } else if (arg === '--json') {
+      json = true;
+    } else if (arg === '--keep-worktree') {
+      keepWorktree = true;
+    } else if (arg.startsWith('--')) {
+      console.error(`Unknown flag "${arg}"`);
+      return 2;
+    } else {
+      dir = arg;
+    }
+  }
+
+  if (baseRef === null) {
+    printUsage();
+    return 2;
+  }
+
+  const target = path.resolve(dir);
+  if (!fs.existsSync(target) || !fs.statSync(target).isDirectory()) {
+    console.error(`Not a directory: ${target}`);
+    return 3;
+  }
+
+  const top = git(['rev-parse', '--show-toplevel'], target);
+  if (!top.ok) {
+    console.error(`check needs a git repository: ${top.err || 'git rev-parse failed'}`);
+    return 3;
+  }
+  const repoRoot = top.out;
+  const rel = path.relative(repoRoot, target);
+  if (rel.startsWith('..')) {
+    console.error('The scanned directory is outside its own git repository.');
+    return 3;
+  }
+
+  const baseSha = git(['rev-parse', '--verify', `${baseRef}^{commit}`], repoRoot);
+  if (!baseSha.ok) {
+    console.error(`Unknown base ref "${baseRef}": ${baseSha.err || 'git rev-parse failed'}`);
+    return 3;
+  }
+  const headSha = git(['rev-parse', '--verify', 'HEAD^{commit}'], repoRoot);
+  const dirty = git(['status', '--porcelain'], repoRoot);
+  const headLabel = headSha.ok ? headSha.out.slice(0, 12) : 'HEAD';
+  const headNote = dirty.ok && dirty.out.length > 0 ? ' (working tree has uncommitted changes)' : '';
+
+  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'faultgraph-check-'));
+  const worktree = path.join(tmpRoot, 'base');
+  const added = git(['worktree', 'add', '--detach', '--quiet', worktree, baseSha.out], repoRoot);
+  if (!added.ok) {
+    fs.rmSync(tmpRoot, { recursive: true, force: true });
+    console.error(`Could not create a worktree at ${baseSha.out.slice(0, 12)}: ${added.err}`);
+    return 3;
+  }
+
+  try {
+    const baseDir = rel ? path.join(worktree, rel) : worktree;
+    if (!fs.existsSync(baseDir)) {
+      console.error(`The scanned directory ${rel} does not exist at the base ref.`);
+      return 3;
+    }
+    const baseScan = await scanCodebase(nodeFs(baseDir), { rootLabel: path.basename(target) });
+    const headScan = await scanCodebase(nodeFs(target), { rootLabel: path.basename(target) });
+    const baseKeys = scanKeys(baseDir);
+    const headKeys = scanKeys(target);
+
+    const headIds = new Set(headScan.graph.files.map((f) => f.id));
+    const report = checkGraphs(baseScan.graph, headScan.graph, {
+      abstentions: [CHECK_ABSTAIN_LINE],
+    });
+    const keyFindings = checkKeys(baseKeys, headKeys, headIds);
+    if (keyFindings.length > 0) {
+      report.findings = [...report.findings, ...keyFindings];
+      report.findings.sort((a, b) => {
+        const v = a.verdict === b.verdict ? 0 : a.verdict === 'will_break' ? -1 : 1;
+        if (v !== 0) return v;
+        return a.file === b.file ? a.line - b.line : a.file < b.file ? -1 : 1;
+      });
+    }
+
+    const header = [
+      `CHECK ${rel || '.'} against ${baseRef} (${baseSha.out.slice(0, 12)}) .. ${headLabel}${headNote}`,
+    ];
+
+    if (json) {
+      process.stdout.write(
+        `${JSON.stringify({ base: baseSha.out, head: headSha.out, dirty: dirty.out.length > 0, ...report }, null, 2)}\n`
+      );
+    } else {
+      process.stdout.write(checkReportText(report, header));
+    }
+    return checkExitCode(report);
+  } finally {
+    if (!keepWorktree) {
+      git(['worktree', 'remove', '--force', worktree], repoRoot);
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    } else {
+      console.error(`worktree kept at ${worktree}`);
+    }
+  }
 }
 
 export function runDiffCommand(args: string[]): number {
@@ -644,7 +792,9 @@ async function runPythonCommand(argv: string[]): Promise<number> {
 async function main(): Promise<void> {
   const [sub, ...rest] = process.argv.slice(2);
   let code = 2;
-  if (sub === 'scan') {
+  if (sub === 'check') {
+    code = await runCheckCommand(rest);
+  } else if (sub === 'scan') {
     code = await runScanCommand(rest);
   } else if (sub === 'reach') {
     code = runReachCommand(rest);
