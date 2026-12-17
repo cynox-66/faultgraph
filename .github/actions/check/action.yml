@@ -45,8 +45,11 @@ runs:
 
     - name: Build faultgraph
       shell: bash
+      # github.action_path is this action's own directory, for a local `uses: ./...`
+      # and for a remote one alike, so the repository root is three levels up.
       run: |
-        cd "${{ github.action_path }}"
+        root="${{ github.action_path }}/../../.."
+        cd "$root"
         npm ci --no-audit --no-fund --prefer-offline
         npm run build
 
@@ -56,15 +59,15 @@ runs:
       env:
         FG_BASE: ${{ inputs.base }}
         FG_DIR: ${{ inputs.dir }}
-        FG_ACTION_PATH: ${{ github.action_path }}
+        FG_ROOT: ${{ github.action_path }}/../../..
       run: |
         set +e
-        node "$FG_ACTION_PATH/dist/src/code/cli.js" check "$FG_DIR" --base "$FG_BASE" --json > "$RUNNER_TEMP/faultgraph-check.json"
+        node "$FG_ROOT/dist/src/code/cli.js" check "$FG_DIR" --base "$FG_BASE" --json > "$RUNNER_TEMP/faultgraph-check.json"
         code=$?
         set -e
         echo "exit_code=$code" >> "$GITHUB_OUTPUT"
         echo "comment_file=$RUNNER_TEMP/faultgraph-comment.md" >> "$GITHUB_OUTPUT"
-        node "$FG_ACTION_PATH/scripts/check-comment.mjs" "$RUNNER_TEMP/faultgraph-check.json" > "$RUNNER_TEMP/faultgraph-comment.md"
+        node "$FG_ROOT/scripts/check-comment.mjs" "$RUNNER_TEMP/faultgraph-check.json" > "$RUNNER_TEMP/faultgraph-comment.md"
         cat "$RUNNER_TEMP/faultgraph-comment.md" >> "$GITHUB_STEP_SUMMARY"
         case "$code" in
           0|1|6) ;;
