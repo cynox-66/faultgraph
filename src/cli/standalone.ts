@@ -22,7 +22,12 @@ import { fileURLToPath } from 'node:url';
 import { nodeFs } from '../code/fs.js';
 import { scanCodebase } from '../code/scan.js';
 import { coverageSummary } from '../code/analyze.js';
-import { runDiffCommand, runReachCommand, runTypeCheckCommand } from '../code/cli.js';
+import {
+  runBriefCommand,
+  runDiffCommand,
+  runReachCommand,
+  runTypeCheckCommand,
+} from '../code/cli.js';
 import { validateCodeGraph, formatCodeGraphErrorSummary } from '../code/validate.js';
 import { parseAllowedRootsArgs } from '../code/allowedRoots.js';
 import { DEFAULT_SERVER_PORT, startCompanionServer } from '../server/server.js';
@@ -46,13 +51,15 @@ function printUsage(): void {
       '  faultgraph reach <codegraph.json> <file> [--symbol NAME] [--depth N] [--no-type-only]\n' +
       '  faultgraph diff <old.codegraph.json> <new.codegraph.json>\n' +
       '  faultgraph typecheck <dir> <codegraph.json> <changed-file>... [--max-files N]\n' +
+      '  faultgraph brief <dir> --base <ref> [--json] [--full]\n' +
       '\n' +
       'scan: statically maps the JS/TS imports under <dir> (code is never executed),\n' +
       '  writes codegraph.json, starts the local workbench and opens it.\n' +
       'serve: only starts the local workbench server (bound to 127.0.0.1).\n' +
       'reach: who imports a file, or one exported symbol, with the reason for each answer.\n' +
       'diff: the export-surface change between two scans, with the references it breaks.\n' +
-      'typecheck: type-check only the files that import the changed ones.\n'
+      'typecheck: type-check only the files that import the changed ones.\n' +
+      'brief: what a git range touches, labelled, plus the test command. Advisory: it never blocks anything.\n'
   );
 }
 
@@ -100,6 +107,10 @@ async function main(): Promise<void> {
   }
 
   // Offline analysis commands share the implementation with the repo CLI.
+  if (argv[0] === 'brief') {
+    process.exit(await runBriefCommand(argv.slice(1)));
+  }
+
   if (argv[0] === 'reach' || argv[0] === 'diff' || argv[0] === 'typecheck') {
     const sub = argv[0];
     const subRest = argv.slice(1);

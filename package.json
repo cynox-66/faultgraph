@@ -45,6 +45,7 @@
     "code:overview": "node dist/src/code/cli.js overview",
     "code:keys": "node dist/src/code/cli.js keys",
     "check": "node dist/src/code/cli.js check",
+    "brief": "node dist/src/code/cli.js brief",
     "hook": "node dist/src/code/hookMain.js",
     "build:plugin": "node scripts/build-plugin.mjs",
     "build:standalone": "node scripts/build-standalone.mjs",
