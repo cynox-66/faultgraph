@@ -3,11 +3,17 @@
   "sources": [
     "src/code/allowedRoots.ts",
     "src/code/analyze.ts",
+    "src/code/brief.ts",
+    "src/code/check.ts",
     "src/code/extract.ts",
     "src/code/fs.ts",
+    "src/code/keys.ts",
     "src/code/limits.ts",
     "src/code/modules.ts",
+    "src/code/prisma.ts",
+    "src/code/range.ts",
     "src/code/scan.ts",
+    "src/code/sql.ts",
     "src/code/validate.ts",
     "src/code/workspaces.ts",
     "src/core/mapSession.ts",
@@ -16,11 +22,11 @@
     "src/m4/handlers.ts",
     "src/m4/server.ts"
   ],
-  "sha256": "19cef88aa7efc6224abe2b2c215f5dac6eb7fc7f0fdc90c37d10bc346d5d8b86",
+  "sha256": "3b78f4aa774a1cd077e90f9f359ea5ffb6aff76d743c672f39d57047871b5a3f",
   "outputs": [
     {
       "path": "THIRD_PARTY_LICENSES.md",
-      "sha256": "e20b189b6ef7e84e6ce40f5a0bea629267bb91e4fa12d0c3d4a9874a302e1ccc"
+      "sha256": "2a2f5b2a8f82ad4f7aebdf456cc9abf16b2a423e41650ff6f926530747bccce1"
     },
     {
       "path": "dist/src/m4/app/index.html",
@@ -56,7 +62,7 @@
     },
     {
       "path": "dist/src/m4/cli.mjs",
-      "sha256": "7267a7474c35c9945f572ecc3b6b44a6b846ccd4941ac4b308ff806a9e52e579"
+      "sha256": "425fc0582cc10554760137f7b55406611d846e5cd497c79e8090e0c36f11fd35"
     },
     {
       "path": "dist/src/m4/compare.html",

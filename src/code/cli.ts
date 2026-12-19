@@ -1,7 +1,5 @@
-import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import {
@@ -22,18 +20,8 @@ import type { KeyChangeKind } from './keys.js';
 import { readColumnMap, readersOfColumn, scanSql } from './sql.js';
 import { prismaFieldReaders, readPrismaSchemas } from './prisma.js';
 import { pyImporters, pyModuleOf, scanPython } from './python.js';
-import type { PrismaReadReport, SqlReadReport } from './check.js';
-import {
-  changedFiles,
-  checkExitCode,
-  prismaFindings,
-  removedPrismaFields,
-  removedSqlColumns,
-  sqlFindings,
-  checkGraphs,
-  checkKeys,
-  checkReportText,
-} from './check.js';
+import { checkExitCode, checkReportText } from './check.js';
+import { analyseRange, buildRangeBrief, type RangeOptions } from './range.js';
 import type { CodeGraph } from './types.js';
 import {
   formatCodeGraphErrorSummary,
@@ -52,6 +40,8 @@ function printUsage(): void {
       '  npm run code:keys -- <dir> [--out keys.json] [--include subdir]\n' +
       '  npm run code:sql -- <dir> [--table t --column c] [--out sql.json]\n' +
       '  npm run check -- <dir> --base <ref> [--json]\n' +
+      '  npm run brief -- <dir> --base <ref> [--json] [--full]\n' +
+      '    (brief is advisory: it prints what the change touches and always exits 0)\n' +
       '  npm run hook -- [--graph codegraph.json] [--root dir] < tool-call.json\n' +
       '    (exit 0 nothing breaks, 1 a proven break, 6 could not prove either way, 2 usage, 3 bad git/root)'
   );
@@ -343,54 +333,128 @@ export function runTypeCheckCommand(args: string[]): number {
 }
 
 
-const MAX_FIELD_READER_LOOKUPS = 40;
-const MAX_COLUMN_READER_LOOKUPS = 40;
-
-/** Where a repository keeps its migrations, checked in a fixed order. */
-const MIGRATION_CANDIDATES = [
-  'prisma/migrations',
-  'packages/prisma/migrations',
-  'migrations',
-  'db/migrations',
-  'src/migrations',
-];
-
-function findMigrationsDir(root: string, explicit: string | null = null): string | null {
-  if (explicit !== null) {
-    const abs = path.resolve(root, explicit);
-    return fs.existsSync(abs) && fs.statSync(abs).isDirectory() ? abs : null;
-  }
-  for (const candidate of MIGRATION_CANDIDATES) {
-    const abs = path.join(root, candidate);
-    if (fs.existsSync(abs) && fs.statSync(abs).isDirectory()) return abs;
-  }
-  return null;
-}
-
-function git(args: string[], cwd: string): { ok: boolean; out: string; err: string } {
-  const res = spawnSync('git', args, { cwd, encoding: 'utf8' });
-  return {
-    ok: res.status === 0,
-    out: (res.stdout ?? '').trim(),
-    err: (res.stderr ?? '').trim(),
-  };
-}
-
 /**
  * `check <dir> --base <ref> [--json] [--keep-worktree]`
  *
- * A git range to verdicts. The base tree is read from a temporary worktree, so
- * the user's checkout is never touched, and the head tree is the working tree as
- * it stands. Every edge this reports comes from the scan, diff and reach
- * machinery that already exists; nothing here re-resolves a module.
+ * A git range to verdicts, printed and exited. The pipeline lives in `range.ts` so
+ * `brief` reads the same answer; this command owns only the flags, the text and the
+ * exit code.
  *
  * Exit codes: 0 nothing proven to break, 1 a proven break, 6 could not prove
  * either way, 2 usage, 3 not a git repository or unknown ref.
  */
 export async function runCheckCommand(argv: string[]): Promise<number> {
+  const parsed = parseRangeArgs(argv);
+  if (!parsed.ok) {
+    if (parsed.usage === true) printUsage();
+    console.error(parsed.message);
+    return 2;
+  }
+
+  const result = await analyseRange(parsed.options);
+  if (!result.ok) {
+    console.error(result.message);
+    return result.code;
+  }
+
+  try {
+    const analysis = result.analysis;
+    const header = [
+      `CHECK ${analysis.rel || '.'} against ${analysis.baseRef} (${analysis.baseSha.slice(0, 12)}) .. ${analysis.headSha.slice(0, 12) || 'HEAD'}${analysis.dirty ? ' (working tree has uncommitted changes)' : ''}`,
+    ];
+
+    if (parsed.json) {
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            base: analysis.baseSha,
+            head: analysis.headSha,
+            dirty: analysis.dirty,
+            exit_code: checkExitCode(analysis.report),
+            ...analysis.report,
+          },
+          null,
+          2
+        )}\n`
+      );
+    } else {
+      process.stdout.write(checkReportText(analysis.report, header));
+    }
+    return checkExitCode(analysis.report);
+  } finally {
+    result.dispose();
+  }
+}
+
+/**
+ * `brief <dir> --base <ref> [--json] [--full]`
+ *
+ * The advisory brief: what the change touches, labelled, plus the test command.
+ *
+ * Exit 0, always. This command is not a check and must never be wired into one: a
+ * finding here is a reason to look, and a tool that fails a build on a reason to look
+ * is a tool people turn off. The only non-zero codes are the ones that mean the
+ * command could not run at all: 2 usage, 3 not a git repository or unknown ref.
+ */
+export async function runBriefCommand(argv: string[]): Promise<number> {
+  const parsed = parseRangeArgs(argv);
+  if (!parsed.ok) {
+    if (parsed.usage === true) printUsage();
+    console.error(parsed.message);
+    return 2;
+  }
+
+  const result = await analyseRange(parsed.options);
+  if (!result.ok) {
+    console.error(result.message);
+    return result.code;
+  }
+
+  try {
+    const brief = buildRangeBrief(result.analysis, { full: parsed.full });
+    if (parsed.json) {
+      const analysis = result.analysis;
+      process.stdout.write(
+        `${JSON.stringify(
+          {
+            base: analysis.baseSha,
+            head: analysis.headSha,
+            dirty: analysis.dirty,
+            advisory: true,
+            ...brief,
+          },
+          null,
+          2
+        )}\n`
+      );
+    } else if (brief.text.length > 0) {
+      process.stdout.write(brief.text);
+    }
+    return 0;
+  } finally {
+    result.dispose();
+  }
+}
+
+interface RangeArgs {
+  ok: true;
+  options: RangeOptions;
+  json: boolean;
+  full: boolean;
+}
+
+interface RangeArgsError {
+  ok: false;
+  message: string;
+  usage?: boolean;
+}
+
+/** Flags shared by `check` and `brief`, so the two cannot drift on what `--base` means. */
+function parseRangeArgs(argv: string[]): RangeArgs | RangeArgsError {
   let dir = '.';
   let baseRef: string | null = null;
   let json = false;
+  let full = false;
   let keepWorktree = false;
   let migrationsRel: string | null = null;
 
@@ -398,216 +462,37 @@ export async function runCheckCommand(argv: string[]): Promise<number> {
     const arg = argv[i];
     if (arg === '--base') {
       const value = argv[i + 1];
-      if (value === undefined) {
-        console.error('--base needs a git ref');
-        return 2;
-      }
+      if (value === undefined) return { ok: false, message: '--base needs a git ref' };
       baseRef = value;
       i += 1;
     } else if (arg === '--json') {
       json = true;
+    } else if (arg === '--full') {
+      full = true;
     } else if (arg === '--keep-worktree') {
       keepWorktree = true;
     } else if (arg === '--migrations') {
       const value = argv[i + 1];
       if (value === undefined) {
-        console.error('--migrations needs a path, relative to the scanned directory');
-        return 2;
+        return { ok: false, message: '--migrations needs a path, relative to the scanned directory' };
       }
       migrationsRel = value;
       i += 1;
     } else if (arg.startsWith('--')) {
-      console.error(`Unknown flag "${arg}"`);
-      return 2;
+      return { ok: false, message: `Unknown flag "${arg}"` };
     } else {
       dir = arg;
     }
   }
 
-  if (baseRef === null) {
-    printUsage();
-    return 2;
-  }
+  if (baseRef === null) return { ok: false, message: '', usage: true };
 
-  const target = path.resolve(dir);
-  if (!fs.existsSync(target) || !fs.statSync(target).isDirectory()) {
-    console.error(`Not a directory: ${target}`);
-    return 3;
-  }
-
-  const top = git(['rev-parse', '--show-toplevel'], target);
-  if (!top.ok) {
-    console.error(`check needs a git repository: ${top.err || 'git rev-parse failed'}`);
-    return 3;
-  }
-  const repoRoot = top.out;
-  const rel = path.relative(repoRoot, target);
-  if (rel.startsWith('..')) {
-    console.error('The scanned directory is outside its own git repository.');
-    return 3;
-  }
-
-  const baseSha = git(['rev-parse', '--verify', `${baseRef}^{commit}`], repoRoot);
-  if (!baseSha.ok) {
-    console.error(`Unknown base ref "${baseRef}": ${baseSha.err || 'git rev-parse failed'}`);
-    return 3;
-  }
-  const headSha = git(['rev-parse', '--verify', 'HEAD^{commit}'], repoRoot);
-  const dirty = git(['status', '--porcelain'], repoRoot);
-  const headLabel = headSha.ok ? headSha.out.slice(0, 12) : 'HEAD';
-  const headNote = dirty.ok && dirty.out.length > 0 ? ' (working tree has uncommitted changes)' : '';
-
-  const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), 'faultgraph-check-'));
-  const worktree = path.join(tmpRoot, 'base');
-  const added = git(['worktree', 'add', '--detach', '--quiet', worktree, baseSha.out], repoRoot);
-  if (!added.ok) {
-    fs.rmSync(tmpRoot, { recursive: true, force: true });
-    console.error(`Could not create a worktree at ${baseSha.out.slice(0, 12)}: ${added.err}`);
-    return 3;
-  }
-
-  try {
-    const baseDir = rel ? path.join(worktree, rel) : worktree;
-    if (!fs.existsSync(baseDir)) {
-      console.error(`The scanned directory ${rel} does not exist at the base ref.`);
-      return 3;
-    }
-    const baseScan = await scanCodebase(nodeFs(baseDir), { rootLabel: path.basename(target) });
-    const headScan = await scanCodebase(nodeFs(target), { rootLabel: path.basename(target) });
-    const baseKeys = scanKeys(baseDir);
-    const headKeys = scanKeys(target);
-
-    const headIds = new Set(headScan.graph.files.map((f) => f.id));
-    const changed = changedFiles(baseScan.graph, headScan.graph);
-    const report = checkGraphs(baseScan.graph, headScan.graph);
-    if (changed.length === 0) {
-      report.abstentions.push('The base and head scans are identical; there is nothing to check.');
-    }
-    const extraFindings = checkKeys(baseKeys, headKeys, headIds);
-
-    // Prisma: a field the change removed, and the code that still reads it.
-    const baseSchemas = readPrismaSchemas(baseDir);
-    const headSchemas = readPrismaSchemas(target);
-    const removedFields = removedPrismaFields(baseSchemas, headSchemas);
-    if (removedFields.length > MAX_FIELD_READER_LOOKUPS) {
-      report.abstentions.push(
-        `This change removes ${removedFields.length} Prisma fields; only the first ${MAX_FIELD_READER_LOOKUPS} were traced to their readers.`
-      );
-    }
-    const prismaReads: PrismaReadReport = { proven: [], unproven: [] };
-    for (const gone of removedFields.slice(0, MAX_FIELD_READER_LOOKUPS)) {
-      const readers = prismaFieldReaders(target, gone.model, gone.field);
-      for (const entry of readers.files) {
-        for (const read of entry.reads) {
-          prismaReads.proven.push({
-            model: gone.model,
-            field: gone.field,
-            file: entry.file,
-            line: read.line,
-            shape: read.shape,
-          });
-        }
-      }
-      for (const entry of readers.ambiguous) {
-        prismaReads.unproven.push({
-          model: gone.model,
-          field: gone.field,
-          file: entry.file,
-          line: entry.line,
-        });
-      }
-    }
-    extraFindings.push(...prismaFindings(baseSchemas, headSchemas, prismaReads));
-
-    // SQL: a column the migrations dropped, and the statements that still read it.
-    const migrations = findMigrationsDir(baseDir, migrationsRel);
-    const headMigrations = findMigrationsDir(target, migrationsRel);
-    const touchesSql =
-      migrationsRel !== null ||
-      changed.some((f) => f.endsWith('.sql') || /(^|\/)migrations\//.test(f));
-    if (migrations === null || headMigrations === null) {
-      // Only a change that touches SQL can be unproven by a missing migrations
-      // directory. Saying it on every run would make exit 0 unreachable.
-      if (touchesSql) {
-        report.abstentions.push(
-          'No migrations directory was found, so SQL columns could not be compared. Pass --migrations to point at one.'
-        );
-      }
-    } else {
-      const baseMap = readColumnMap(migrations);
-      const headMap = readColumnMap(headMigrations);
-      const baseSql = await scanSql(baseDir);
-      const headSql = await scanSql(target);
-      const sqlReads: SqlReadReport = { proven: [], unproven: [] };
-      for (const gone of removedSqlColumns(baseMap, headMap).slice(0, MAX_COLUMN_READER_LOOKUPS)) {
-        const readers = readersOfColumn(headSql, gone.table, gone.column, headMap);
-        for (const entry of readers.files) {
-          sqlReads.proven.push({
-            table: gone.table,
-            column: gone.column,
-            file: entry.file,
-            line: entry.first_line,
-            statements: entry.statements,
-          });
-        }
-        for (const entry of readers.ambiguous) {
-          sqlReads.unproven.push({
-            table: gone.table,
-            column: gone.column,
-            file: entry.file,
-            line: entry.line,
-          });
-        }
-      }
-      extraFindings.push(
-        ...sqlFindings(baseMap, headMap, sqlReads, migrationsRel ?? path.relative(target, headMigrations))
-      );
-      if (headSql.unparsed > 0) {
-        report.abstentions.push(
-          `${headSql.unparsed} SQL statement(s) could not be parsed at head, so a statement reading a dropped column can hide there.`
-        );
-      }
-    }
-
-    if (extraFindings.length > 0) {
-      report.findings = [...report.findings, ...extraFindings];
-      report.findings.sort((a, b) => {
-        const v = a.verdict === b.verdict ? 0 : a.verdict === 'will_break' ? -1 : 1;
-        if (v !== 0) return v;
-        return a.file === b.file ? a.line - b.line : a.file < b.file ? -1 : 1;
-      });
-    }
-
-    const header = [
-      `CHECK ${rel || '.'} against ${baseRef} (${baseSha.out.slice(0, 12)}) .. ${headLabel}${headNote}`,
-    ];
-
-    if (json) {
-      process.stdout.write(
-        `${JSON.stringify(
-          {
-            base: baseSha.out,
-            head: headSha.out,
-            dirty: dirty.out.length > 0,
-            exit_code: checkExitCode(report),
-            ...report,
-          },
-          null,
-          2
-        )}\n`
-      );
-    } else {
-      process.stdout.write(checkReportText(report, header));
-    }
-    return checkExitCode(report);
-  } finally {
-    if (!keepWorktree) {
-      git(['worktree', 'remove', '--force', worktree], repoRoot);
-      fs.rmSync(tmpRoot, { recursive: true, force: true });
-    } else {
-      console.error(`worktree kept at ${worktree}`);
-    }
-  }
+  return {
+    ok: true,
+    options: { dir, baseRef, migrationsRel, keepWorktree },
+    json,
+    full,
+  };
 }
 
 export function runDiffCommand(args: string[]): number {
@@ -934,6 +819,8 @@ async function main(): Promise<void> {
     code = await runHookCommand(rest);
   } else if (sub === 'check') {
     code = await runCheckCommand(rest);
+  } else if (sub === 'brief') {
+    code = await runBriefCommand(rest);
   } else if (sub === 'scan') {
     code = await runScanCommand(rest);
   } else if (sub === 'reach') {

@@ -1,5 +1,6 @@
 import { describe, it, after } from 'node:test';
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -74,7 +75,7 @@ describe('T23 MCP codebase tools (scan_codebase, code_reach, code_overview)', ()
     const noRootConn = await connectClient({ allowedRoots: [] });
     try {
       const tools = await noRootConn.client.listTools();
-      for (const name of ['scan_codebase', 'code_reach', 'code_overview']) {
+      for (const name of ['scan_codebase', 'code_reach', 'code_overview', 'code_change_brief']) {
         const t = tools.tools.find((x) => x.name === name);
         assert.ok(t, `Missing tool ${name}`);
         assert.equal(t.annotations?.readOnlyHint, true);
@@ -267,4 +268,64 @@ describe('T23 MCP codebase tools (scan_codebase, code_reach, code_overview)', ()
       await connBusy.close();
     }
   });
+  it('answers code_change_brief from a git range, advisory, and never errors on a proven break', async () => {
+    const base = makeTempDir();
+    const repo = path.join(base, 'repo');
+    writeFiles(repo, {
+      'package.json': JSON.stringify({ name: 'fixture', devDependencies: { vitest: '^1.0.0' } }, null, 2),
+      'src/lib.ts': 'export const formatDate = (value: Date): string => String(value);\n',
+      'src/user.ts':
+        'import { formatDate } from "./lib";\nexport const stamp = (value: Date): string => formatDate(value);\n',
+      'tests/user.test.ts':
+        'import { formatDate } from "../src/lib";\nexport const ok = formatDate(new Date());\n',
+    });
+    const run = (args: string[]): void => {
+      const res = spawnSync('git', args, { cwd: repo, encoding: 'utf8' });
+      if (res.status !== 0) throw new Error(`git ${args.join(' ')}: ${res.stderr ?? ''}`);
+    };
+    run(['init', '--quiet', '--initial-branch=main']);
+    run(['config', 'user.email', 'devj2311@gmail.com']);
+    run(['config', 'user.name', 'Dev Jaiswal']);
+    run(['config', 'commit.gpgsign', 'false']);
+    run(['add', '-A']);
+    run(['commit', '--quiet', '-m', 'base']);
+    fs.writeFileSync(
+      path.join(repo, 'src/lib.ts'),
+      'export const formatDateValue = (value: Date): string => String(value);\n',
+      'utf8'
+    );
+    run(['add', '-A']);
+    run(['commit', '--quiet', '-m', 'rename the export']);
+
+    const conn = await connectClient({ allowedRoots: [base] });
+    try {
+      const res = await conn.client.callTool({
+        name: 'code_change_brief',
+        arguments: { path: 'repo', base_ref: 'HEAD~1' },
+      });
+      assert.notEqual(res.isError, true);
+      const text = getText(res);
+      assert.match(text, /^faultgraph brief: advisory, it never blocks a merge/);
+      assert.match(text, /BREAKS/);
+      assert.match(text, /Verify: npx vitest run tests\/user\.test\.ts/);
+      const structured = res.structuredContent as {
+        advisory: boolean;
+        breaks: number;
+        test_files: string[];
+      };
+      assert.equal(structured.advisory, true);
+      assert.equal(structured.breaks, 2);
+      assert.deepEqual(structured.test_files, ['tests/user.test.ts']);
+
+      const unknownRef = await conn.client.callTool({
+        name: 'code_change_brief',
+        arguments: { path: 'repo', base_ref: 'no-such-ref' },
+      });
+      assert.equal(unknownRef.isError, true);
+      assert.match(getText(unknownRef), /Unknown base ref/);
+    } finally {
+      await conn.close();
+    }
+  });
+
 });

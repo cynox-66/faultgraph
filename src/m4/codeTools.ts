@@ -19,6 +19,7 @@ import {
   type ReachDirection,
 } from '../code/analyze.js';
 import { nodeFs } from '../code/fs.js';
+import { analyseRange, buildRangeBrief } from '../code/range.js';
 import { CODE_LIMITS } from '../code/limits.js';
 import {
   scanCodebase,
@@ -434,6 +435,91 @@ export function registerCodeTools(
           content: [{ type: 'text', text }],
           structuredContent: structured as unknown as Record<string, unknown>,
         };
+      } catch (err) {
+        return {
+          content: [{ type: 'text', text: formatSafeToolError(err) }],
+          isError: true,
+        };
+      }
+    }
+  );
+
+  server.registerTool(
+    'code_change_brief',
+    {
+      title: 'Advisory Change Brief For A Git Range',
+      description:
+        'Read-only, advisory: what a git range touches, labelled BREAKS or MAYBE by what the edit did to the module export surface, plus the test command that maps to it. It never blocks a merge, fails a build or claims to prove what will break; the label is a reason to look. A comment-only change produces no output at all. Static import analysis over JS/TS; env, config, Prisma and SQL findings are listed as MAYBE because the labels were measured on export-surface edits.',
+      inputSchema: {
+        path: z
+          .string()
+          .describe('Project folder path (relative to an allowed root or absolute inside one)'),
+        root_index: z
+          .number()
+          .int()
+          .min(0)
+          .optional()
+          .describe('Index into configured allowed roots when path is relative (default: 0)'),
+        base_ref: z
+          .string()
+          .describe('Git ref to compare against, for example origin/main or HEAD~1'),
+        full: z
+          .boolean()
+          .optional()
+          .describe('Show every affected site instead of the first five (default: false)'),
+      },
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+        openWorldHint: false,
+      },
+    },
+    async (args) => {
+      if (allowedRoots.length === 0) {
+        return {
+          content: [{ type: 'text', text: NO_ALLOWED_ROOTS_MESSAGE }],
+          isError: true,
+        };
+      }
+
+      try {
+        const { targetReal } = resolveRequestedScanDir(args.path, args.root_index, allowedRoots);
+        const result = await analyseRange({ dir: targetReal, baseRef: args.base_ref });
+        if (!result.ok) {
+          return {
+            content: [{ type: 'text', text: result.message }],
+            isError: true,
+          };
+        }
+
+        try {
+          const brief = buildRangeBrief(result.analysis, { full: args.full === true });
+          const text =
+            brief.text.length > 0
+              ? brief.text
+              : 'faultgraph brief: nothing to report. Every file this range changed is a comment-only edit, so this brief is silent rather than saying "nothing found".\n';
+          const structured = {
+            base: result.analysis.baseSha,
+            head: result.analysis.headSha,
+            advisory: true,
+            findings_shown: brief.findings_shown,
+            findings_total: brief.findings_total,
+            breaks: brief.breaks,
+            maybe: brief.maybe,
+            test_files: brief.test_files,
+            verify: brief.verify,
+            tokens_estimate: brief.tokens_estimate,
+            changes: result.analysis.changed,
+          };
+          assertWithinSizeLimit({ text, structured });
+          return {
+            content: [{ type: 'text', text }],
+            structuredContent: structured as unknown as Record<string, unknown>,
+          };
+        } finally {
+          result.dispose();
+        }
       } catch (err) {
         return {
           content: [{ type: 'text', text: formatSafeToolError(err) }],
